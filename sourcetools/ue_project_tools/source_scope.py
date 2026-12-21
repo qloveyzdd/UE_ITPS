@@ -425,7 +425,7 @@ class SourceScope:
                 if offset == 0:
                     details["controls"] = refs["controls"]
                     details["statements"] = refs["statements"]
-                    lines = self.paths[raw["file"]][1].splitlines()
+                    lines = self.paths[str(raw["file"]).casefold()][1].splitlines()
                     details["source_excerpt"] = "\n".join(lines[raw["line"] - 1:raw["end_line"]])
             elif select in groups:
                 details["selection"] = groups[select]["item"]

@@ -160,7 +160,7 @@ def scan_cxx_gameplay_messages(project_file: Path) -> dict[str, Any]:
                 "severity": "warning",
                 "code": "tree-sitter-cpp-syntax-warning",
                 "path": relative_by_file.get(
-                    str(diagnostic["file"]), str(diagnostic["file"])
+                    str(diagnostic["file"]).casefold(), str(diagnostic["file"])
                 ),
                 "line": int(diagnostic["line"]),
                 "message": str(diagnostic["message"]),
@@ -168,7 +168,7 @@ def scan_cxx_gameplay_messages(project_file: Path) -> dict[str, Any]:
         )
     for function in definitions:
         file_key = str(function["file"])
-        relative = relative_by_file.get(file_key, file_key)
+        relative = relative_by_file.get(file_key.casefold(), file_key)
         known_tags = {
             **global_tags,
             **local_tags.get(file_key, {}),

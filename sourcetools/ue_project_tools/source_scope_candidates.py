@@ -32,13 +32,13 @@ class ScopeCandidateIndex:
         self.definition_ids = {item["raw"]["occurrence_id"]: key for key, item in scope.functions.items()}
         for unit_id, loaded in scope.units.items():
             for path, _ in loaded["parsed_files"]:
-                self.units[path.as_posix().casefold()] = unit_id
+                self.units[path.resolve().as_posix().casefold()] = unit_id
 
     def _resolver(self, unit_id):
         if unit_id not in self.resolvers:
             def visible(item):
                 local = item.get("anonymous_namespace") or (not item.get("owner") and item.get("linkage") == "internal")
-                return not local or self.units[item["file"]] == unit_id
+                return not local or self.units[str(item["file"]).casefold()] == unit_id
             self.resolvers[unit_id] = LocalNameResolver({key: [item for item in items if visible(item)]
                                                         for key, items in self.model.items()})
         return self.resolvers[unit_id]
@@ -81,7 +81,7 @@ class ScopeCandidateIndex:
     def analyze(self, record):
         public, call = record["public"], record["call"]
         function = self.scope.functions[public["source"]]["raw"]
-        source_unit = self.units[function["file"]]
+        source_unit = self.units[str(function["file"]).casefold()]
         resolver = self._resolver(source_unit)
         fact = public["fact"]
         if public["kind"] == "symbol" and fact["kind"] == "macro":
@@ -147,7 +147,7 @@ class ScopeCandidateIndex:
         result["receiver_types"] = receiver_types
         for item in sorted(candidates, key=lambda f: (f["file"], f["start_offset"])):
             target = {"name": item["qualified_name"], "signature": item["signature"], "role": item["role"],
-                      "unit": self.units[item["file"]],
+                      "unit": self.units[str(item["file"]).casefold()],
                       "evidence": self.scope._evidence(item["file"], item["line"], item["column"])}
             target["evidence"]["byte_offset"] = item["start_offset"]
             if item["occurrence_id"] in self.definition_ids:

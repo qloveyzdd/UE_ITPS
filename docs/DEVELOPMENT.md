@@ -2,7 +2,7 @@
 
 ## 环境
 
-需要 Python 3.10+。先准备本地语法子模块，再安装依赖：
+需要 Python 3.11+。先准备本地语法子模块，再安装依赖：
 
 ```bash
 git submodule update --init parsers/tree-sitter-ue-cpp
@@ -41,5 +41,28 @@ npm ci
 - SQLite 结构或语义改变时，同步 `information_pool/`、`show/` 的读取校验与测试。
 - 参考工程、Engine、第三方许可证与独立语法子模块不混入普通工具变更。
 - 保留已有用户改动；提交前检查差异与必要测试，不自动提交或推送。
+
+## 语法子模块在 Linux / macOS 上的安装
+
+`parsers/tree-sitter-ue-cpp` 在 Windows x64 上可使用仓库内预构建的 `_binding.pyd`。Linux 与 macOS 需要从源码编译扩展，请先准备：
+
+- C11 编译器（Linux：`build-essential` / `gcc`；macOS：Xcode Command Line Tools）
+- Python 开发头文件（Linux：`python3-dev`；macOS：随所用 Python 发行版提供）
+
+Debian/Ubuntu 示例：
+
+```bash
+sudo apt-get install -y build-essential python3-dev
+python -m pip install ./parsers/tree-sitter-ue-cpp
+```
+
+编译失败时，安装过程会给出缺少编译器或 Python 头文件的提示。更完整的说明见 `parsers/tree-sitter-ue-cpp/README.md`。
+
+可选的 Lyra 全量解析检查（Lyra 为外部镜像，不随仓库提供）：
+
+```bash
+export UE_ITPS_LYRA_PROJECT=/path/to/LyraStarterGame.uproject
+python scripts/lyra_full_parse_check.py
+```
 
 测试入口和各层验收口径见 [TESTING.md](TESTING.md)。

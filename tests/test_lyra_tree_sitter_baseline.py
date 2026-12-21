@@ -135,7 +135,7 @@ class LyraTreeSitterBaselineTests(unittest.TestCase):
                       "ue_test_class_declaration", "ue_test_spec_declaration"}
         for path in files:
             source = path.read_bytes()
-            file_key = path.resolve().as_posix().casefold()
+            file_key = path.resolve().as_posix()
             tree = parser.parse(source)
             self.assertFalse(tree.root_node.has_error, path.as_posix())
             stack = [tree.root_node]

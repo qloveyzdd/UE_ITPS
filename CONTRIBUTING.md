@@ -4,7 +4,7 @@
 
 ## 开始之前
 
-准备 Python 3.10+，并初始化语法子模块：
+准备 Python 3.11+，并初始化语法子模块：
 
 ```bash
 git submodule update --init --recursive

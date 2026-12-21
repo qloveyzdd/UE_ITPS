@@ -38,7 +38,7 @@ def registration_macros_for_source(
     results = []
     for macro in model["macros"]:
         if (
-            macro["file"] != source_key
+            str(macro["file"]).casefold() != source_key
             or macro["name"] not in _SUPPORTED_REGISTRATION_MACROS
         ):
             continue

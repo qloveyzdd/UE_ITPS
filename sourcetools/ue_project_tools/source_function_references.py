@@ -36,7 +36,7 @@ def _callable_parts(loaded: dict[str, Any]) -> list[dict[str, Any]]:
     return [
         item
         for item in loaded["cpp_model"]["functions"]
-        if item["file"] in unit_files
+        if str(item["file"]).casefold() in unit_files
     ]
 
 

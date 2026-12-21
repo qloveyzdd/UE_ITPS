@@ -90,7 +90,12 @@ def _parser() -> Parser:
 
 
 def _normal_key(value: str | Path) -> str:
-    return normalized(Path(value).resolve()).casefold()
+    """Preserve original path case for file identity.
+
+    Call sites that need case-insensitive matching must casefold() only
+    for comparison or dict lookup keys, never as a path to open or emit.
+    """
+    return normalized(Path(value).resolve())
 
 
 def _text(node: Node, source: bytes) -> str:

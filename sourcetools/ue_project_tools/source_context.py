@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from .common import normalized, read_json, result_document
-from .cpp_frontend import load_cpp_unit, syntax_projection
+from .cpp_frontend import _normal_key, load_cpp_unit, syntax_projection
 from .descriptor import resolve_internal_directories
 from .discovery import find_nearest_uproject
 from .engine import engine_resolution_status, resolve_engine
@@ -178,7 +178,7 @@ def load_source_context(
             path,
             {
                 "path": normalized(path),
-                "text": cpp_model["source_texts"][path.as_posix().casefold()],
+                "text": cpp_model["source_texts"][_normal_key(path)],
                 "problems": [],
                 "syntax_tree": syntax_projection(cpp_model, path),
             },
@@ -225,7 +225,7 @@ def load_source_context(
     }
     if load_includes:
         for include in cpp_model["includes"]:
-            including_file = unit_by_key.get(include["source_file"])
+            including_file = unit_by_key.get(str(include["source_file"]).casefold())
             if including_file is None:
                 continue
             fact, problem = _public_include(

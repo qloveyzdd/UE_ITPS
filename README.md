@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0 license" /></a>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white" alt="Python 3.10 or newer" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white" alt="Python 3.11 or newer" /></a>
   <a href="show/README.md"><img src="https://img.shields.io/badge/node.js-22.13%2B-339933.svg?logo=node.js&logoColor=white" alt="Node.js 22.13 or newer" /></a>
 </p>
 
@@ -32,7 +32,7 @@ UE ITPS 用于回答“这个 Unreal Engine 工程里有什么、它们如何关
 
 ### 环境
 
-- Python 3.10 或更高版本
+- Python 3.11 或更高版本
 - Node.js 22.13 或更高版本（仅运行 `show/` 时需要）
 - Git，以及可用的 `parsers/tree-sitter-ue-cpp` 子模块
 
