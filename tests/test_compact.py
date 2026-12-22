@@ -380,5 +380,98 @@ class CompactUnitTests(unittest.TestCase):
         self.assertNotIn("edge", out["edges"][0])
 
 
+class CompactInspectEvidenceTests(unittest.TestCase):
+    @staticmethod
+    def _doc(operation: str, result: dict) -> dict:
+        return {
+            "schema_version": "ue_query_knowledge_graph",
+            "operation": operation,
+            "result": result,
+            "validation": {"status": "ok", "problems": []},
+        }
+
+    def test_evidence_keeps_relation_names_kind_and_line(self) -> None:
+        doc = _load(EVAL_DESIGN / "q_evid.json")
+        out = project(doc, limit=None, max_bytes=None)
+        self.assertEqual(out["op"], "evidence")
+        nodes = out["nodes"]
+        self.assertEqual(
+            [n["name"] for n in nodes],
+            [
+                "ULyraEquipmentManagerComponent::EquipItem",
+                "ULyraEquipmentInstance::OnEquipped",
+            ],
+        )
+        rel = out["relations"][0]
+        self.assertEqual(nodes[rel["from"]]["id"], doc["result"]["relations"][0]["source_id"])
+        self.assertEqual(nodes[rel["to"]]["id"], doc["result"]["relations"][0]["target_id"])
+        self.assertEqual(rel["kind"], "CALLS_FUNCTION")
+        self.assertEqual(rel["certainty"], "candidate")
+        self.assertEqual(rel["why"], ["virtual_dispatch"])
+        self.assertEqual(
+            out["evidence"][0]["at"],
+            "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp:156",
+        )
+        self.assertNotIn("producer", dumps(out))
+        self.assertEqual(primary_fact_certainties(doc), primary_projected_certainties(out))
+
+    def test_inspect_keeps_entity_degree_and_reports_folded_relations(self) -> None:
+        doc = _load(EVAL_DESIGN / "q_inspect.json")
+        out = project(doc, limit=None, max_bytes=None)
+        self.assertEqual(out["op"], "inspect")
+        ent = out["entities"][0]
+        self.assertEqual(ent["nodes"][0]["name"], "ULyraEquipmentManagerComponent::EquipItem")
+        self.assertEqual(ent["nodes"][0]["at"], "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp")
+        self.assertEqual(ent["degree"], {"incoming": 1, "outgoing": 2, "total": 3})
+        # The source inspect folds CALLS_FUNCTION for functions; the fold stays visible.
+        self.assertEqual(ent["relations_not_shown"], 3)
+
+    def test_inspect_relations_use_node_indexes_and_keep_evidence_ids(self) -> None:
+        doc = self._doc(
+            "inspect",
+            {
+                "entities": {
+                    "node:c": {
+                        "entity": {
+                            "node_id": "node:c",
+                            "kind": "cxx_class",
+                            "name": "UCam",
+                            "canonical_key": "p|cxx_class|UCam",
+                            "properties": {"qualified_name": "UCam"},
+                        },
+                        "neighbors": [
+                            {
+                                "node_id": "node:a",
+                                "kind": "cxx_class",
+                                "name": "AChar",
+                                "canonical_key": "p|cxx_class|AChar",
+                                "properties": {"qualified_name": "AChar"},
+                            }
+                        ],
+                        "relations": [
+                            {
+                                "relation_id": "relation:1",
+                                "source_id": "node:a",
+                                "target_id": "node:c",
+                                "kind": "USES_TYPE",
+                                "certainty": "confirmed",
+                                "evidence_ids": ["evidence:1"],
+                            }
+                        ],
+                        "degree": {"incoming": 1, "outgoing": 0, "total": 1},
+                    }
+                }
+            },
+        )
+        out = project(doc, limit=None, max_bytes=None)
+        ent = out["entities"][0]
+        self.assertEqual([n["id"] for n in ent["nodes"]], ["node:c", "node:a"])
+        rel = ent["relations"][0]
+        self.assertEqual((rel["from"], rel["to"]), (1, 0))
+        self.assertEqual(rel["kind"], "USES_TYPE")
+        self.assertEqual(rel["evidence_ids"], ["evidence:1"])
+        self.assertNotIn("relations_not_shown", ent)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,7 +10,7 @@ from typing import Any, Mapping, Sequence
 
 from . import limits_catalog
 from .encode import dumps
-from .locations import from_canonical_key, from_evidence, from_node
+from .locations import format_loc, from_canonical_key, from_evidence, from_node
 from .paging import (
     apply_byte_budget,
     apply_page,
@@ -93,6 +93,26 @@ def project_knowledge_query(
         )
     if operation == "uncertainty":
         return _project_uncertainty(
+            document,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
+    if operation == "evidence":
+        return _project_evidence(
+            document,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
+    if operation == "inspect":
+        return _project_inspect(
             document,
             detail=detail,
             limit=limit,
@@ -304,6 +324,322 @@ def _neighbors_index_nodes(
         rebuilt["nodes"] = node_list
     rebuilt["edges"] = edges
     return rebuilt
+
+
+def _node_entry(node_id: Any, node: Mapping[str, Any] | None, fallback_name: str = "") -> dict[str, Any]:
+    item: dict[str, Any] = {"id": node_id}
+    name = _qn_node(node) if node else fallback_name
+    if name:
+        item["name"] = name
+    if node and node.get("kind"):
+        item["kind"] = node.get("kind")
+    loc = from_node(node) if node else None
+    if loc:
+        item["at"] = loc
+    return item
+
+
+def _evidence_at(item: Mapping[str, Any]) -> str | None:
+    line = item.get("line")
+    end_line = item.get("end_line")
+    return format_loc(
+        item.get("path"),
+        line if isinstance(line, int) else None,
+        end_line if isinstance(end_line, int) else None,
+    )
+
+
+def _compact_evidence_item(item: Mapping[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {"id": item.get("evidence_id"), "rel_id": item.get("relation_id")}
+    at = _evidence_at(item)
+    if at:
+        out["at"] = at
+    if item.get("member"):
+        out["member"] = item.get("member")
+    return out
+
+
+def _relation_entry(
+    rel: Mapping[str, Any],
+    index: Mapping[Any, int],
+    *,
+    detail: str,
+) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "from": index.get(rel.get("source_id"), rel.get("source_id")),
+        "to": index.get(rel.get("target_id"), rel.get("target_id")),
+        "rel_id": rel.get("relation_id"),
+        "kind": rel.get("kind") or "?",
+    }
+    certainty = rel.get("certainty") or "confirmed"
+    if certainty != "confirmed":
+        entry["certainty"] = certainty
+        reasons = (rel.get("properties") or {}).get("resolution_reasons")
+        if reasons:
+            entry["why"] = list(reasons)
+    if detail == "full":
+        props = rel.get("properties") or {}
+        if props:
+            entry["properties"] = dict(props)
+    return entry
+
+
+def _snapshot_of(document: Mapping[str, Any]) -> str | None:
+    return str(document.get("snapshot") or document.get("source_graph") or "")[:64] or None
+
+
+def _project_evidence(
+    document: Mapping[str, Any],
+    *,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    """Compact evidence: relations with endpoint names plus source locations (file:line)."""
+    result = document.get("result") or {}
+    nodes = {n["node_id"]: n for n in (result.get("nodes") or []) if "node_id" in n}
+    relations = list(result.get("relations") or [])
+    evidence = list(result.get("evidence") or [])
+    by_relation: dict[Any, list[Mapping[str, Any]]] = {}
+    for item in evidence:
+        by_relation.setdefault(item.get("relation_id"), []).append(item)
+
+    # Page by relation so each relation keeps all of its evidence locations.
+    snapshot = _snapshot_of(document)
+    window, page = apply_page(
+        relations, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+    )
+
+    def build(rels: Sequence[Mapping[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        order: list[Any] = []
+        fallback: dict[Any, str] = {}
+        for rel in rels:
+            for id_key, name_key in (("source_id", "source_name"), ("target_id", "target_name")):
+                nid = rel.get(id_key)
+                if nid is not None and nid not in order:
+                    order.append(nid)
+                if nid is not None and rel.get(name_key):
+                    fallback.setdefault(nid, str(rel[name_key]))
+        index = {nid: i for i, nid in enumerate(order)}
+        node_list = [_node_entry(nid, nodes.get(nid), fallback.get(nid, "")) for nid in order]
+        rel_list: list[dict[str, Any]] = []
+        ev_list: list[dict[str, Any]] = []
+        for rel in rels:
+            entry = _relation_entry(rel, index, detail=detail)
+            items = by_relation.get(rel.get("relation_id"), [])
+            if not items and rel.get("evidence_ids"):
+                entry["evidence_ids"] = list(rel["evidence_ids"])
+            rel_list.append(entry)
+            ev_list.extend(_compact_evidence_item(item) for item in items)
+        return node_list, rel_list, ev_list
+
+    node_list, rel_list, ev_list = build(window)
+    out: dict[str, Any] = {
+        "op": "evidence",
+        "nodes": node_list,
+        "relations": rel_list,
+        "evidence": ev_list,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    if not relations and evidence:
+        # Evidence without relations: still return the locations.
+        out["evidence"] = [_compact_evidence_item(item) for item in evidence]
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+
+    if max_bytes is not None:
+        from .encode import size_bytes
+        from .paging import clamp_max_bytes, encode_cursor
+
+        budget = clamp_max_bytes(max_bytes)
+        if size_bytes(dumps(out)) > budget:
+            offset, _ = decode_cursor(cursor)
+            chosen = 0
+            for count in range(len(window) - 1, -1, -1):
+                cand_nodes, cand_rels, cand_ev = build(window[:count])
+                cand = dict(out)
+                cand.update({"nodes": cand_nodes, "relations": cand_rels, "evidence": cand_ev})
+                cand_page = dict(page)
+                cand_page["returned"] = count
+                cand_page["next_cursor"] = encode_cursor(offset=offset + count, snapshot=snapshot)
+                cand["page"] = cand_page
+                cand["truncated"] = True
+                if size_bytes(dumps(cand)) <= budget:
+                    chosen = count
+                    break
+            cand_nodes, cand_rels, cand_ev = build(window[:chosen])
+            out.update({"nodes": cand_nodes, "relations": cand_rels, "evidence": cand_ev})
+            out_page = dict(page)
+            out_page["returned"] = chosen
+            out_page["next_cursor"] = encode_cursor(offset=offset + chosen, snapshot=snapshot)
+            out["page"] = out_page
+            out["truncated"] = True
+    return out
+
+
+def _project_inspect(
+    document: Mapping[str, Any],
+    *,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    """Compact inspect: each selected entity with its displayed relations.
+
+    inspect itself carries no evidence records, only evidence_ids; locations of
+    those relations are available through operation=evidence with rel_id.
+    Relations folded by the source query are not invented here; degree keeps
+    the full incident count so the fold is visible.
+    """
+    result = document.get("result") or {}
+    entities = result.get("entities") or {}
+    snapshot = _snapshot_of(document)
+
+    projected: list[dict[str, Any]] = []
+    for key, ent in entities.items():
+        entity = ent.get("entity") or {}
+        entity_id = entity.get("node_id") or key
+        related = {n["node_id"]: n for n in (ent.get("neighbors") or []) if "node_id" in n}
+        related.setdefault(entity_id, entity)
+        # Identity (name, kind, at) lives once, in nodes[0].
+        item: dict[str, Any] = {"id": entity_id}
+        if ent.get("degree"):
+            item["degree"] = dict(ent["degree"])
+        relations = list(ent.get("relations") or [])
+        order: list[Any] = [entity_id]
+        fallback: dict[Any, str] = {}
+        for rel in relations:
+            for id_key, name_key in (("source_id", "source_name"), ("target_id", "target_name")):
+                nid = rel.get(id_key)
+                if nid is not None and nid not in order:
+                    order.append(nid)
+                if nid is not None and rel.get(name_key):
+                    fallback.setdefault(nid, str(rel[name_key]))
+        index = {nid: i for i, nid in enumerate(order)}
+        item["nodes"] = [_node_entry(nid, related.get(nid), fallback.get(nid, "")) for nid in order]
+        rel_entries = []
+        for rel in relations:
+            entry = _relation_entry(rel, index, detail=detail)
+            if rel.get("evidence_ids"):
+                entry["evidence_ids"] = list(rel["evidence_ids"])
+            rel_entries.append(entry)
+        window, page = apply_page(
+            rel_entries, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+        )
+        if len(window) < len(rel_entries) or cursor:
+            item["_relation_offset"] = decode_cursor(cursor)[0]
+            used = {0}
+            for edge in window:
+                for side in ("from", "to"):
+                    if isinstance(edge.get(side), int):
+                        used.add(edge[side])
+            remap = {old: new for new, old in enumerate(sorted(used))}
+            item["nodes"] = [item["nodes"][old] for old in sorted(used)]
+            window = [
+                {**edge, "from": remap.get(edge["from"], edge["from"]), "to": remap.get(edge["to"], edge["to"])}
+                for edge in window
+            ]
+            item["page"] = page
+        item["relations"] = window
+        folded = (ent.get("degree") or {}).get("total")
+        if isinstance(folded, int) and folded > len(relations):
+            item["relations_not_shown"] = folded - len(relations)
+        projected.append(item)
+
+    out: dict[str, Any] = {
+        "op": "inspect",
+        "entities": projected,
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    if max_bytes is not None:
+        out = _inspect_byte_budget(out, max_bytes=max_bytes, snapshot=snapshot, cursor=cursor)
+    return out
+
+
+def _inspect_relations_prefix(out: Mapping[str, Any], count: int) -> dict[str, Any]:
+    """Keep the first `count` relations across entities, dropping unreferenced nodes."""
+    remaining = count
+    entities: list[dict[str, Any]] = []
+    for ent in out.get("entities") or []:
+        rels = list(ent.get("relations") or [])
+        kept = rels[:remaining]
+        remaining -= len(kept)
+        item = dict(ent)
+        used = {0}
+        for edge in kept:
+            for side in ("from", "to"):
+                if isinstance(edge.get(side), int):
+                    used.add(edge[side])
+        order = sorted(used)
+        remap = {old: new for new, old in enumerate(order)}
+        nodes = list(ent.get("nodes") or [])
+        item["nodes"] = [nodes[i] for i in order if i < len(nodes)]
+        item["relations"] = [
+            {**edge, "from": remap.get(edge["from"], edge["from"]), "to": remap.get(edge["to"], edge["to"])}
+            for edge in kept
+        ]
+        entities.append(item)
+    result = dict(out)
+    result["entities"] = entities
+    return result
+
+
+def _inspect_byte_budget(
+    out: dict[str, Any],
+    *,
+    max_bytes: int | None,
+    snapshot: str | None,
+    cursor: str | None,
+) -> dict[str, Any]:
+    """Trim inspect relations, not whole entities, until the output fits."""
+    from .encode import size_bytes
+    from .paging import clamp_max_bytes, encode_cursor
+
+    budget = clamp_max_bytes(max_bytes)
+    if size_bytes(dumps(out)) <= budget:
+        return out
+    entities = list(out.get("entities") or [])
+    offset = 0
+    if entities and isinstance(entities[0].get("_relation_offset"), int):
+        offset = entities[0]["_relation_offset"]
+    cleaned = []
+    for ent in entities:
+        ent = dict(ent)
+        ent.pop("_relation_offset", None)
+        cleaned.append(ent)
+    out = dict(out)
+    out["entities"] = cleaned
+    total = sum(len(ent.get("relations") or []) for ent in cleaned)
+
+    def candidate(count: int) -> dict[str, Any]:
+        cand = _inspect_relations_prefix(out, count)
+        cand["truncated"] = True
+        page = dict(cand.get("page") or {})
+        page["returned"] = count
+        page.setdefault("total", total + offset)
+        page["next_cursor"] = encode_cursor(offset=offset + count, snapshot=snapshot)
+        cand["page"] = page
+        return cand
+
+    best = 0
+    for count in range(total - 1, -1, -1):
+        if size_bytes(dumps(candidate(count))) <= budget:
+            best = count
+            break
+    return candidate(best)
 
 
 def _project_search(
