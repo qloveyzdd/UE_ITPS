@@ -36,9 +36,11 @@ class ProjectWorkflowTests(unittest.TestCase):
             )
             self.assertEqual(completed.returncode, 0)
             self.assertEqual(discovery["status"], "selected")
+            # Compare resolved paths: on Windows the temp directory may be an
+            # 8.3 short name while discovery reports the resolved long name.
             self.assertEqual(
-                Path(discovery["candidates"][0]),
-                fixture.project,
+                Path(discovery["candidates"][0]).resolve(),
+                fixture.project.resolve(),
             )
 
             completed, descriptor = run_cli(

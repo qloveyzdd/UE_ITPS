@@ -86,6 +86,9 @@ def build_project_analysis(
     graph = DependencyGraph()
     parsed_files: list[dict[str, Any]] = []
     problems: list[dict[str, Any]] = []
+    # Callers may pass an unresolved root (Windows 8.3 short names, symlinks);
+    # file paths below are resolved, so resolve the root the same way.
+    project_root = Path(project_root).resolve()
     project_files = project_cpp_files(project_root)
     if not project_files:
         return graph, parsed_files, problems, None, project_files
@@ -270,6 +273,7 @@ def _build_call_graph(
     model: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Project-local direct calls from the same Tree-sitter model used by type analysis."""
+    project_root = Path(project_root).resolve()
     project_files = project_files if project_files is not None else project_cpp_files(project_root)
     if not project_files:
         return _empty_call_graph()
