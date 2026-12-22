@@ -9,7 +9,8 @@ from collections import Counter, OrderedDict
 from typing import Any, Mapping, Sequence
 
 from . import limits_catalog
-from .locations import from_canonical_key, from_evidence
+from .encode import dumps
+from .locations import from_canonical_key, from_evidence, from_node
 from .paging import (
     apply_byte_budget,
     apply_page,
@@ -138,33 +139,20 @@ def _project_neighbors(
     center: dict[str, Any] = {}
     if center_id:
         center["id"] = center_id
-    if center_node:
-        center["name"] = _qn_node(center_node)
-        loc = from_canonical_key(center_node.get("canonical_key"))
-        if loc:
-            center["at"] = loc
 
+    # Edges keep endpoint IDs only while paging; they are rewritten to indexes
+    # into the page-local "nodes" list afterwards. The nodes list carries each
+    # node's full ID, qualified name and reliable location, so dropping the
+    # readable "edge" label loses neither names nor locations.
     edges: list[dict[str, Any]] = []
     for rel in result.get("relations") or []:
-        source = nodes.get(rel.get("source_id"), {})
-        target = nodes.get(rel.get("target_id"), {})
-        s_name = _qn_node(source) if source else str(rel.get("source_name") or "")
-        t_name = _qn_node(target) if target else str(rel.get("target_name") or "")
         kind = rel.get("kind") or "?"
         edge: dict[str, Any] = {
-            # Readable label (design §4.7). IDs remain the stable handles.
-            "edge": f"{s_name} -{kind}-> {t_name}",
             "from": rel.get("source_id"),
             "to": rel.get("target_id"),
             "rel_id": rel.get("relation_id"),
+            "kind": kind,
         }
-        # Openable locations: file paths from node canonical keys (§1.1).
-        from_at = from_canonical_key(source.get("canonical_key")) if source else None
-        to_at = from_canonical_key(target.get("canonical_key")) if target else None
-        if from_at:
-            edge["from_at"] = from_at
-        if to_at:
-            edge["to_at"] = to_at
         certainty = rel.get("certainty") or "confirmed"
         if certainty != "confirmed":
             edge["certainty"] = certainty
@@ -172,7 +160,6 @@ def _project_neighbors(
             if reasons:
                 edge["why"] = list(reasons)
         if detail == "full":
-            edge["kind"] = kind
             props = rel.get("properties") or {}
             if props:
                 edge["properties"] = dict(props)
@@ -187,7 +174,7 @@ def _project_neighbors(
     out: dict[str, Any] = {
         "op": "neighbors",
         "center": center,
-        "edges": window,
+        "edges": list(window),
         "page": page,
         "status": _status_from_validation(document),
     }
@@ -195,16 +182,128 @@ def _project_neighbors(
     if grouped:
         out["warnings"] = grouped
     _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    out = _neighbors_index_nodes(out, nodes, center_id, result)
     if max_bytes is not None:
         offset, _ = decode_cursor(cursor)
-        out = apply_byte_budget(
+        out = _neighbors_byte_budget(
             out,
-            list_keys=("edges",),
+            nodes,
+            center_id,
+            result,
             max_bytes=max_bytes,
             snapshot=snapshot,
             page_offset=offset,
         )
     return out
+
+
+def _neighbors_byte_budget(
+    out: dict[str, Any],
+    nodes: Mapping[str, Mapping[str, Any]],
+    center_id: str | None,
+    result: Mapping[str, Any],
+    *,
+    max_bytes: int | None,
+    snapshot: str | None,
+    page_offset: int,
+) -> dict[str, Any]:
+    """Trim page edges until the output, including its nodes list, fits.
+
+    The generic budget counts the nodes list as fixed overhead, which would
+    drop edges that fit once unused nodes are removed. Measure each candidate
+    prefix after rebuilding the nodes list instead.
+    """
+    from .encode import size_bytes
+    from .paging import clamp_max_bytes, encode_cursor
+
+    budget = clamp_max_bytes(max_bytes)
+    if size_bytes(dumps(out)) <= budget:
+        return out
+    edges = list(out.get("edges") or [])
+
+    def candidate(count: int) -> dict[str, Any]:
+        c = dict(out)
+        c["edges"] = edges[:count]
+        page = dict(c.get("page") or {})
+        page["returned"] = count
+        page.setdefault("total", len(edges) + page_offset)
+        if count < len(edges):
+            page["next_cursor"] = encode_cursor(offset=page_offset + count, snapshot=snapshot)
+            c["truncated"] = True
+        c["page"] = page
+        return _neighbors_index_nodes(c, nodes, center_id, result, ids_are_indexes=True)
+
+    best = 0
+    for count in range(len(edges) - 1, -1, -1):
+        if size_bytes(dumps(candidate(count))) <= budget:
+            best = count
+            break
+    return candidate(best)
+
+
+def _neighbors_index_nodes(
+    out: dict[str, Any],
+    nodes: Mapping[str, Mapping[str, Any]],
+    center_id: str | None,
+    result: Mapping[str, Any],
+    *,
+    ids_are_indexes: bool = False,
+) -> dict[str, Any]:
+    """Attach a page-local nodes list and point edges at it by index."""
+    previous = list(out.get("nodes") or [])
+    edges = [dict(e) for e in (out.get("edges") or [])]
+
+    def resolve(value: Any) -> Any:
+        if ids_are_indexes and isinstance(value, int) and 0 <= value < len(previous):
+            return previous[value].get("id")
+        return value
+
+    order: list[str] = []
+    if center_id:
+        order.append(center_id)
+    for edge in edges:
+        for key in ("from", "to"):
+            nid = resolve(edge.get(key))
+            edge[key] = nid
+            if nid is not None and nid not in order:
+                order.append(nid)
+    index = {nid: i for i, nid in enumerate(order)}
+
+    fallback_names: dict[str, str] = {}
+    for rel in result.get("relations") or []:
+        if rel.get("source_id") and rel.get("source_name"):
+            fallback_names.setdefault(rel["source_id"], str(rel["source_name"]))
+        if rel.get("target_id") and rel.get("target_name"):
+            fallback_names.setdefault(rel["target_id"], str(rel["target_name"]))
+
+    node_list: list[dict[str, Any]] = []
+    for nid in order:
+        node = nodes.get(nid) or {}
+        item: dict[str, Any] = {"id": nid}
+        name = _qn_node(node) if node else fallback_names.get(nid, "")
+        if name:
+            item["name"] = name
+        loc = from_node(node) if node else None
+        if loc:
+            item["at"] = loc
+        node_list.append(item)
+
+    for edge in edges:
+        for key in ("from", "to"):
+            if edge.get(key) in index:
+                edge[key] = index[edge[key]]
+
+    rebuilt: dict[str, Any] = {}
+    for key, value in out.items():
+        if key == "nodes":
+            continue
+        rebuilt[key] = value
+        if key == "center":
+            rebuilt["nodes"] = node_list
+    if "nodes" not in rebuilt:
+        rebuilt["nodes"] = node_list
+    rebuilt["edges"] = edges
+    return rebuilt
 
 
 def _project_search(

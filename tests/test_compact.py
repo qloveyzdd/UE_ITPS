@@ -18,7 +18,7 @@ from compact import (
     project,
     size_bytes,
 )
-from compact.locations import from_canonical_key, from_evidence
+from compact.locations import from_canonical_key, from_evidence, from_node
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,18 +90,46 @@ class CompactLyraSampleTests(unittest.TestCase):
     def test_neighbors_certainty_and_locations(self) -> None:
         doc = _load(EVAL_DESIGN / "q_neigh.json")
         out = self._project_full(doc)
-        size = self._assert_size("neighbors", out, allow_over=True)
-        # Prototype omitted endpoint locations; §1.1 requires them, so size may
-        # exceed 120% of the prototype number. Certainty must still match.
+        size = self._assert_size("neighbors", out)
+        self.assertLessEqual(size, int(PROTOTYPE_SIZES["neighbors"] * 1.2))
         self.assertEqual(primary_fact_certainties(doc), primary_projected_certainties(out))
-        self.assertTrue(out["center"].get("at"))
+        nodes = out["nodes"]
+        self.assertEqual(nodes[0]["id"], out["center"]["id"])
+        for node in nodes:
+            self.assertTrue(node.get("name"), node)
+            self.assertTrue(node.get("at"), node)
         for edge in out["edges"]:
-            self.assertTrue(edge.get("from_at") or edge.get("to_at") or out["center"].get("at"))
-        ceiling = int(PROTOTYPE_SIZES["neighbors"] * 1.2)
-        self.assertTrue(
-            size <= ceiling or (out["edges"] and (out["edges"][0].get("from_at") or out["edges"][0].get("to_at"))),
-            "neighbors over size must be explained by kept locations",
-        )
+            self.assertNotIn("edge", edge)
+            self.assertTrue(edge.get("kind"), edge)
+            self.assertIsInstance(edge["from"], int)
+            self.assertIsInstance(edge["to"], int)
+            self.assertLess(edge["from"], len(nodes))
+            self.assertLess(edge["to"], len(nodes))
+
+    def test_neighbors_nodes_keep_names_kinds_and_direction(self) -> None:
+        doc = _load(EVAL_DESIGN / "q_neigh.json")
+        out = self._project_full(doc)
+        by_id = {n["id"]: n for n in out["nodes"]}
+        source = {n["node_id"]: n for n in doc["result"]["nodes"]}
+        for nid, node in by_id.items():
+            self.assertEqual(node["name"], source[nid]["properties"]["qualified_name"])
+        relations = {r["relation_id"]: r for r in doc["result"]["relations"]}
+        for edge in out["edges"]:
+            rel = relations[edge["rel_id"]]
+            self.assertEqual(out["nodes"][edge["from"]]["id"], rel["source_id"])
+            self.assertEqual(out["nodes"][edge["to"]]["id"], rel["target_id"])
+            self.assertEqual(edge["kind"], rel["kind"])
+
+    def test_neighbors_byte_budget_rebuilds_nodes(self) -> None:
+        doc = _load(EVAL_DESIGN / "q_neigh.json")
+        out = project(doc, max_bytes=1000)
+        self.assertLessEqual(size_bytes(out), 1000)
+        self.assertEqual(len(out["edges"]), 2)
+        used = {0}
+        for edge in out["edges"]:
+            used.update((edge["from"], edge["to"]))
+        self.assertEqual(used, set(range(len(out["nodes"]))))
+        self.assertTrue(out["page"].get("next_cursor"))
 
     def test_search_size_and_hit_locations(self) -> None:
         doc = _load(EVAL_DESIGN / "q_search.json")
@@ -271,6 +299,29 @@ class CompactUnitTests(unittest.TestCase):
         self.assertEqual(primary_fact_certainties(doc), primary_projected_certainties(out1))
         self.assertEqual(out1["loc"], "Source/A.cpp:10-12")
 
+    def test_node_locations_follow_node_kind(self) -> None:
+        self.assertEqual(
+            from_node({"kind": "config_declaration", "canonical_key": "p|config_declaration|Config/A.ini|13|Section|Key"}),
+            "Config/A.ini:13",
+        )
+        self.assertEqual(
+            from_node({"kind": "config_section", "canonical_key": "p|config_section|Config/A.ini|Section"}),
+            "Config/A.ini",
+        )
+        self.assertIsNone(from_node({"kind": "config_key", "canonical_key": "p|config_key|Section|Key"}))
+        self.assertEqual(
+            from_node({"kind": "cxx_function", "canonical_key": "p|cxx_function|Source/A.cpp|U::F"}),
+            "Source/A.cpp",
+        )
+        self.assertEqual(
+            from_node({"kind": "cxx_function", "canonical_key": "p|cxx_function|U::F|Source/A.cpp:4244"}),
+            "Source/A.cpp",
+        )
+        self.assertEqual(
+            from_node({"kind": "primary_asset_rule", "canonical_key": "p|primary_asset_rule|config|Map|Config/G.ini|59"}),
+            "Config/G.ini:59",
+        )
+
     def test_location_helpers(self) -> None:
         self.assertEqual(from_evidence({"path": "A.cpp", "line": 3}), "A.cpp:3")
         self.assertEqual(
@@ -320,9 +371,13 @@ class CompactUnitTests(unittest.TestCase):
         out = project(doc, limit=None, max_bytes=None)
         self.assertEqual(out["edges"][0]["certainty"], "candidate")
         self.assertEqual(out["edges"][0]["why"], ["virtual_dispatch"])
-        self.assertEqual(out["center"]["at"], "Source/E.cpp")
-        self.assertEqual(out["edges"][0]["from_at"], "Source/E.cpp")
-        self.assertEqual(out["edges"][0]["to_at"], "Source/V.cpp")
+        self.assertEqual(out["nodes"][0]["at"], "Source/E.cpp")
+        nodes = out["nodes"]
+        self.assertEqual(nodes[out["edges"][0]["from"]]["at"], "Source/E.cpp")
+        self.assertEqual(nodes[out["edges"][0]["to"]]["at"], "Source/V.cpp")
+        self.assertEqual(nodes[out["edges"][0]["to"]]["name"], "V::OnEquipped")
+        self.assertEqual(out["edges"][0]["kind"], "CALLS_FUNCTION")
+        self.assertNotIn("edge", out["edges"][0])
 
 
 if __name__ == "__main__":

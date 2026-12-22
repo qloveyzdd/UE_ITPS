@@ -52,6 +52,56 @@ def from_canonical_key(canonical_key: str | None) -> str | None:
     return tail or None
 
 
+def _looks_like_path(text: str | None) -> bool:
+    return bool(text) and "/" in str(text)
+
+
+def from_node(node: Mapping[str, Any] | None) -> str | None:
+    """Reliable location for a knowledge-graph node, or None.
+
+    canonical_key layout depends on node kind, so the kind decides which part
+    is a path. Query results usually omit properties such as files/line, so the
+    key is the main source. Never returns a symbol name, key name, or bare
+    line number. Config declaration lines and primary asset rule lines are
+    real source lines and are kept; C++ function offsets are byte offsets and
+    are dropped.
+    """
+    if not node:
+        return None
+    kind = node.get("kind")
+    props = node.get("properties") or {}
+    parts = str(node.get("canonical_key") or "").split("|")
+
+    files = props.get("files")
+    if isinstance(files, list) and files:
+        line = props.get("line")
+        return format_loc(files[0], line if isinstance(line, int) else None)
+
+    if kind == "cxx_function" and len(parts) >= 4:
+        if _looks_like_path(parts[2]):
+            return parts[2]
+        tail = parts[3]
+        if ":" in tail:
+            path, _, offset = tail.rpartition(":")
+            if offset.isdigit():
+                return path or None
+        return tail if _looks_like_path(tail) else None
+    if kind == "config_section" and len(parts) >= 4:
+        return parts[2] if _looks_like_path(parts[2]) else None
+    if kind == "config_file" and len(parts) >= 3:
+        return parts[2] or None
+    if kind == "config_declaration" and len(parts) >= 6:
+        return format_loc(parts[2], int(parts[3]) if parts[3].isdigit() else None)
+    if kind == "primary_asset_rule" and len(parts) >= 6:
+        return format_loc(parts[4], int(parts[5]) if parts[5].isdigit() else None)
+    if kind == "message_channel_expression" and len(parts) >= 4:
+        return parts[2] or None
+    if kind == "asset" and len(parts) >= 3:
+        return parts[2] or None
+    # Types, tags, config keys and other nodes carry no reliable file here.
+    return None
+
+
 def count_located_values(value: Any) -> int:
     """Count mappings that carry an openable location field.
 
