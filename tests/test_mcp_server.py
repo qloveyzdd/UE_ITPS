@@ -292,9 +292,24 @@ class StdioProtocolTests(unittest.TestCase):
             ["--project", str(LYRA)], scenario
         )
         self.assertIn("not compile results", instructions)
-        self.assertEqual(sorted(t.name for t in tools.tools), ["ue_config_refs", "ue_project_overview"])
+        self.assertEqual(
+            sorted(t.name for t in tools.tools),
+            [
+                "ue_config_refs",
+                "ue_graph_build",
+                "ue_graph_query",
+                "ue_message_flow",
+                "ue_project_overview",
+                "ue_references",
+                "ue_symbol",
+            ],
+        )
         for tool in tools.tools:
-            self.assertTrue(tool.annotations.read_only_hint)
+            if tool.name == "ue_graph_build":
+                self.assertFalse(tool.annotations.read_only_hint)
+                self.assertTrue(tool.annotations.idempotent_hint)
+            else:
+                self.assertTrue(tool.annotations.read_only_hint)
         self.assertIn("ue-itps://limits/v1", [str(r.uri) for r in resources.resources])
         limits_doc = json.loads(limits.contents[0].text)
         self.assertIn("ue_itps.limits/v1#config", limits_doc["limits"])

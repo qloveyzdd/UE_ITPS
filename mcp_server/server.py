@@ -16,7 +16,12 @@ from . import __version__
 from .context import ServerConfig
 from .errors import ToolInputError, ToolOutcome
 from .tools.config_refs import run_config_refs
+from .tools.graph_build import run_graph_build
+from .tools.graph_query import run_graph_query
+from .tools.message_flow import run_message_flow
 from .tools.project_overview import run_project_overview
+from .tools.references import run_references
+from .tools.symbol import run_symbol
 
 logger = logging.getLogger("ue_itps.mcp")
 
@@ -208,6 +213,249 @@ def create_server(config: ServerConfig):
                 file=file,
                 reference_kind=reference_kind,
                 only_references=only_references,
+                detail=detail,
+                limit=limit,
+                cursor=cursor,
+                max_bytes=max_bytes,
+                limits=limits,
+                warnings=warnings,
+                format=format,
+            ),
+        )
+
+    graph_build_annotations = ToolAnnotations(read_only_hint=False, idempotent_hint=True)
+
+    @server.tool(
+        name="ue_graph_build",
+        description=(
+            "Build or refresh the project knowledge graph from offline C++ "
+            "dependencies, config and C++ gameplay messages (optional saved "
+            "Editor evidence). Writes only the server cache, not the project. "
+            "Returns graph_id, fingerprint, counts and validation status."
+        ),
+        annotations=graph_build_annotations,
+        structured_output=False,
+    )
+    def ue_graph_build(
+        project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
+        sources: Annotated[
+            list[Literal["cxx_dependencies", "config", "cxx_messages"]] | None,
+            Field(description="Input sources. Default: cxx_dependencies, config, cxx_messages."),
+        ] = None,
+        editor_evidence: Annotated[
+            list[str] | None,
+            Field(description="Saved Editor scan JSON paths to merge (optional)."),
+        ] = None,
+        editor: Annotated[
+            str | None,
+            Field(description="Live Editor scan (M4). M3 returns editor-unavailable."),
+        ] = None,
+        allow_dirty: Annotated[bool, Field(description="Allow merging Editor evidence that has dirty packages.")] = False,
+        compare_with: Annotated[str | None, Field(description="Optional previous graph_id to diff against.")] = None,
+        detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
+        limit: Annotated[int | None, Field(ge=1, le=200)] = None,
+        cursor: Annotated[str | None, Field(description="Unused for build summary.")] = None,
+        max_bytes: Annotated[int | None, Field(ge=256, le=65536)] = None,
+        limits: Annotated[bool, Field(description="Inline full limits instead of limits_ref.")] = False,
+        warnings: Warnings = "grouped",
+        format: Format = "compact",
+    ):
+        return _dispatch(
+            run_graph_build,
+            config,
+            dict(
+                project=project,
+                sources=sources,
+                editor_evidence=editor_evidence,
+                editor=editor,
+                allow_dirty=allow_dirty,
+                compare_with=compare_with,
+                detail=detail,
+                limit=limit,
+                cursor=cursor,
+                max_bytes=max_bytes,
+                limits=limits,
+                warnings=warnings,
+                format=format,
+            ),
+        )
+
+    @server.tool(
+        name="ue_graph_query",
+        description=(
+            "Query a built knowledge graph: search, inspect, neighbors, trace, "
+            "impact, evidence, uncertainty, domain, compare or overview. "
+            "Facts and locations only; candidate relations are not compile results."
+        ),
+        annotations=read_only,
+        structured_output=False,
+    )
+    def ue_graph_query(
+        project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
+        graph_id: Annotated[str | None, Field(description="graph_id from ue_graph_build; default: latest for the project.")] = None,
+        operation: Annotated[
+            Literal["search", "inspect", "neighbors", "trace", "impact", "evidence", "uncertainty", "domain", "compare", "overview"],
+            Field(description="Query operation."),
+        ] = "search",
+        select: Annotated[str | list[str] | None, Field(description="node_id, relation_id or unique qualified name.")] = None,
+        query: Annotated[str | None, Field(description="Substring match over names and keys.")] = None,
+        kind: Annotated[str | list[str] | None, Field(description="Node kind filter.")] = None,
+        relation: Annotated[str | list[str] | None, Field(description="Relation kind filter.")] = None,
+        certainty: Annotated[str | list[str] | None, Field(description="Certainty filter.")] = None,
+        direction: Annotated[Literal["both", "incoming", "outgoing"], Field(description="Neighbor/trace direction.")] = "both",
+        depth: Annotated[int, Field(ge=1, le=8, description="Trace/impact depth (default 1).")] = 1,
+        detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
+        limit: Annotated[int | None, Field(ge=1, le=200)] = None,
+        cursor: Annotated[str | None, Field(description="next_cursor from a previous page.")] = None,
+        max_bytes: Annotated[int | None, Field(ge=256, le=65536)] = None,
+        limits: Annotated[bool, Field(description="Inline full limits instead of limits_ref.")] = False,
+        warnings: Warnings = "grouped",
+        format: Format = "compact",
+    ):
+        return _dispatch(
+            run_graph_query,
+            config,
+            dict(
+                project=project,
+                graph_id=graph_id,
+                operation=operation,
+                select=select,
+                query=query,
+                kind=kind,
+                relation=relation,
+                certainty=certainty,
+                direction=direction,
+                depth=depth,
+                detail=detail,
+                limit=limit,
+                cursor=cursor,
+                max_bytes=max_bytes,
+                limits=limits,
+                warnings=warnings,
+                format=format,
+            ),
+        )
+
+    @server.tool(
+        name="ue_references",
+        description=(
+            "Project-local C++ callers/callees, inheritance and field edges. "
+            "Without symbol: summary counts. With symbol: edge list with file:line."
+        ),
+        annotations=read_only,
+        structured_output=False,
+    )
+    def ue_references(
+        project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
+        symbol: Annotated[str | None, Field(description="Qualified or simple symbol name.")] = None,
+        direction: Annotated[Literal["callers", "callees", "both"], Field(description="Call direction filter.")] = "both",
+        depth: Annotated[int, Field(ge=1, le=8, description="Reserved; M3 returns direct edges.")] = 1,
+        kinds: Annotated[
+            list[Literal["calls", "inherits", "fields"]] | None,
+            Field(description="Edge kinds. Default: calls."),
+        ] = None,
+        certainty: Annotated[str | list[str] | None, Field(description="Call resolution filter.")] = None,
+        detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
+        limit: Annotated[int | None, Field(ge=1, le=200)] = None,
+        cursor: Annotated[str | None, Field(description="next_cursor from a previous page.")] = None,
+        max_bytes: Annotated[int | None, Field(ge=256, le=65536)] = None,
+        limits: Annotated[bool, Field(description="Inline full limits instead of limits_ref.")] = False,
+        warnings: Warnings = "grouped",
+        format: Format = "compact",
+    ):
+        return _dispatch(
+            run_references,
+            config,
+            dict(
+                project=project,
+                symbol=symbol,
+                direction=direction,
+                depth=depth,
+                kinds=kinds,
+                certainty=certainty,
+                detail=detail,
+                limit=limit,
+                cursor=cursor,
+                max_bytes=max_bytes,
+                limits=limits,
+                warnings=warnings,
+                format=format,
+            ),
+        )
+
+    @server.tool(
+        name="ue_message_flow",
+        description=(
+            "C++ Gameplay Message publish/subscribe/unsubscribe sites by channel. "
+            "M3 is offline C++ only; Editor Blueprint merging is M4."
+        ),
+        annotations=read_only,
+        structured_output=False,
+    )
+    def ue_message_flow(
+        project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
+        channel: Annotated[str | None, Field(description="Gameplay Tag or prefix filter.")] = None,
+        include_editor: Annotated[bool, Field(description="Merge Editor Blueprint messages (M4).")] = False,
+        node_id: Annotated[str | None, Field(description="Editor session node_id (M4).")] = None,
+        tags: Annotated[bool, Field(description="Also list channels/tags observed in the C++ scan.")] = False,
+        detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
+        limit: Annotated[int | None, Field(ge=1, le=200)] = None,
+        cursor: Annotated[str | None, Field(description="next_cursor from a previous page.")] = None,
+        max_bytes: Annotated[int | None, Field(ge=256, le=65536)] = None,
+        limits: Annotated[bool, Field(description="Inline full limits instead of limits_ref.")] = False,
+        warnings: Warnings = "grouped",
+        format: Format = "compact",
+    ):
+        return _dispatch(
+            run_message_flow,
+            config,
+            dict(
+                project=project,
+                channel=channel,
+                include_editor=include_editor,
+                node_id=node_id,
+                tags=tags,
+                detail=detail,
+                limit=limit,
+                cursor=cursor,
+                max_bytes=max_bytes,
+                limits=limits,
+                warnings=warnings,
+                format=format,
+            ),
+        )
+
+    @server.tool(
+        name="ue_symbol",
+        description=(
+            "Locate a C++ function or type definition. One match returns details "
+            "(signature, file:line, referenced symbols / members). Multiple same-name "
+            "definitions return candidates with qualified name and file:line; no silent choice."
+        ),
+        annotations=read_only,
+        structured_output=False,
+    )
+    def ue_symbol(
+        project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
+        symbol: Annotated[str | None, Field(description="Simple or qualified symbol name.")] = None,
+        kind: Annotated[Literal["function", "type", "auto"], Field(description="Symbol kind filter.")] = "auto",
+        file: Annotated[str | None, Field(description="Optional source file to disambiguate.")] = None,
+        detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
+        limit: Annotated[int | None, Field(ge=1, le=200)] = None,
+        cursor: Annotated[str | None, Field(description="next_cursor when listing candidates.")] = None,
+        max_bytes: Annotated[int | None, Field(ge=256, le=65536)] = None,
+        limits: Annotated[bool, Field(description="Inline full limits instead of limits_ref.")] = False,
+        warnings: Warnings = "grouped",
+        format: Format = "compact",
+    ):
+        return _dispatch(
+            run_symbol,
+            config,
+            dict(
+                project=project,
+                symbol=symbol,
+                kind=kind,
+                file=file,
                 detail=detail,
                 limit=limit,
                 cursor=cursor,

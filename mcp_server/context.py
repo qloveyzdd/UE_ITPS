@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 from .errors import ToolInputError
 from .paths import AllowRoots, PathOutsideAllowRoot, install_import_paths
@@ -12,12 +12,17 @@ install_import_paths()
 
 from ue_project_tools.common import read_json  # noqa: E402
 
+if TYPE_CHECKING:
+    from .cache import AnalysisCache
+
 
 @dataclass
 class ServerConfig:
     project: Path | None = None
     cache_dir: Path | None = None
+    no_disk_cache: bool = False
     allow_roots: AllowRoots = field(default_factory=lambda: AllowRoots([]))
+    cache: AnalysisCache | None = None
 
 
 def resolve_project_argument(config: ServerConfig, project: str | None) -> Path:
@@ -100,3 +105,26 @@ def relative_to_root(path: str | Path, root: Path) -> str:
         return item.resolve().relative_to(root.resolve()).as_posix()
     except (ValueError, OSError):
         return str(path).replace("\\", "/")
+
+
+def resolve_allow_path(config: ServerConfig, value: str, *, what: str = "path") -> Path:
+    """Resolve a path argument and require it to stay inside allow-roots."""
+    candidate = Path(value).expanduser()
+    if not candidate.is_absolute():
+        if config.project is not None:
+            base = config.project.parent
+        elif len(config.allow_roots.roots) == 1:
+            base = config.allow_roots.roots[0]
+        else:
+            base = Path.cwd()
+        candidate = base / candidate
+    try:
+        return config.allow_roots.check(candidate)
+    except PathOutsideAllowRoot as exc:
+        raise ToolInputError(
+            f"{what} is outside the allowed root: {str(exc.path).replace(chr(92), '/')}",
+            kind="input",
+            code="path-outside-allow-root",
+            hint="allowed roots: " + ", ".join(config.allow_roots.describe()),
+        ) from exc
+

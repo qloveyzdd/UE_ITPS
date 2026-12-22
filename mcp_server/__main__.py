@@ -1,10 +1,11 @@
-"""python -m mcp_server [--project X.uproject] [--cache-dir DIR] [--allow-root DIR]"""
+"""python -m mcp_server [--project X.uproject] [--cache-dir DIR] [--allow-root DIR] [--no-disk-cache]"""
 from __future__ import annotations
 
 import argparse
 import sys
 from pathlib import Path
 
+from .cache import default_cache_dir
 from .paths import AllowRoots, install_import_paths
 
 install_import_paths()
@@ -13,10 +14,19 @@ install_import_paths()
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m mcp_server",
-        description="UE_ITPS stdio MCP server (read-only).",
+        description="UE_ITPS stdio MCP server (read-only toward the project).",
     )
     parser.add_argument("--project", metavar="X.uproject", help="default .uproject for tool calls")
-    parser.add_argument("--cache-dir", metavar="DIR", help="cache directory (reserved for graph tools)")
+    parser.add_argument(
+        "--cache-dir",
+        metavar="DIR",
+        help="cache directory for graph and analysis results (default: user cache dir)",
+    )
+    parser.add_argument(
+        "--no-disk-cache",
+        action="store_true",
+        help="disable disk cache; keep only in-memory cache for this process",
+    )
     parser.add_argument(
         "--allow-root",
         metavar="DIR",
@@ -43,8 +53,16 @@ def config_from_args(args: argparse.Namespace):
             roots.append(root)
     elif project is not None:
         roots.append(project.parent)
-    cache_dir = Path(args.cache_dir).expanduser().resolve() if args.cache_dir else None
-    return ServerConfig(project=project, cache_dir=cache_dir, allow_roots=AllowRoots(roots))
+    if args.cache_dir:
+        cache_dir = Path(args.cache_dir).expanduser().resolve()
+    else:
+        cache_dir = default_cache_dir()
+    return ServerConfig(
+        project=project,
+        cache_dir=cache_dir,
+        no_disk_cache=bool(args.no_disk_cache),
+        allow_roots=AllowRoots(roots),
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

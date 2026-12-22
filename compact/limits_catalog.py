@@ -53,6 +53,20 @@ _LIMITS: dict[str, dict[str, Any]] = {
             "does not replace reading descriptors or Build.cs files",
         ],
     },
+    f"{CATALOG_VERSION}#graph_build": {
+        "responsibility": "Merge offline (and optional Editor) facts into one knowledge graph.",
+        "boundaries": [
+            "writes only the server cache directory, not the project",
+            "does not infer runtime reachability",
+        ],
+    },
+    f"{CATALOG_VERSION}#symbol": {
+        "responsibility": "Locate C++ function/type definitions and report structural facts.",
+        "boundaries": [
+            "not a substitute for reading the original source",
+            "multiple same-name definitions are listed; none are chosen silently",
+        ],
+    },
 }
 
 
