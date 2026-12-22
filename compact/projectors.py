@@ -121,6 +121,28 @@ def project_knowledge_query(
             inline_limits=inline_limits,
             warnings=warnings,
         )
+    if operation in {"trace", "impact"}:
+        return _project_trace(
+            document,
+            operation=operation,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
+    if operation in {"overview", "domain", "compare"}:
+        return _project_summary_operation(
+            document,
+            operation=operation,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
     # Generic fallback: summary of result sizes.
     result = document.get("result") or {}
     out: dict[str, Any] = {
@@ -640,6 +662,374 @@ def _inspect_byte_budget(
             best = count
             break
     return candidate(best)
+
+
+def _trace_node_entry(
+    node_id: Any,
+    node: Mapping[str, Any] | None,
+    fallback_name: str = "",
+) -> dict[str, Any]:
+    item: dict[str, Any] = {"id": node_id}
+    name = _qn_node(node) if node else fallback_name
+    if name:
+        item["name"] = name
+    if node and node.get("kind"):
+        item["kind"] = node.get("kind")
+    loc = from_node(node) if node else None
+    if loc:
+        item["at"] = loc
+    if node and isinstance(node.get("distance"), int):
+        item["distance"] = node["distance"]
+    return item
+
+
+def _trace_index_nodes(
+    out: dict[str, Any],
+    nodes: Mapping[str, Mapping[str, Any]],
+    center_ids: Sequence[Any],
+    result: Mapping[str, Any],
+    *,
+    ids_are_indexes: bool = False,
+) -> dict[str, Any]:
+    """Page-local nodes list (id, qualified name, kind, reliable location)."""
+    previous = list(out.get("nodes") or [])
+    edges = [dict(e) for e in (out.get("edges") or [])]
+
+    def resolve(value: Any) -> Any:
+        if ids_are_indexes and isinstance(value, int) and 0 <= value < len(previous):
+            return previous[value].get("id")
+        return value
+
+    order: list[Any] = []
+    for cid in center_ids:
+        if cid not in order:
+            order.append(cid)
+    for edge in edges:
+        for key in ("from", "to"):
+            nid = resolve(edge.get(key))
+            edge[key] = nid
+            if nid is not None and nid not in order:
+                order.append(nid)
+    # Nodes the trace reached that no relation touches (for example an
+    # isolated center) stay visible on the first page only.
+    if (out.get("page") or {}).get("_trace_first"):
+        for nid in result.get("_isolated_ids") or []:
+            if nid not in order:
+                order.append(nid)
+    index = {nid: i for i, nid in enumerate(order)}
+
+    fallback_names: dict[Any, str] = {}
+    for rel in result.get("relations") or []:
+        if rel.get("source_id") and rel.get("source_name"):
+            fallback_names.setdefault(rel["source_id"], str(rel["source_name"]))
+        if rel.get("target_id") and rel.get("target_name"):
+            fallback_names.setdefault(rel["target_id"], str(rel["target_name"]))
+
+    node_list = [_trace_node_entry(nid, nodes.get(nid), fallback_names.get(nid, "")) for nid in order]
+    for edge in edges:
+        for key in ("from", "to"):
+            if edge.get(key) in index:
+                edge[key] = index[edge[key]]
+
+    rebuilt: dict[str, Any] = {}
+    for key, value in out.items():
+        if key == "nodes":
+            continue
+        rebuilt[key] = value
+        if key == "centers" or (key == "op" and "centers" not in out):
+            rebuilt["nodes"] = node_list
+    if "nodes" not in rebuilt:
+        rebuilt["nodes"] = node_list
+    rebuilt["edges"] = edges
+    return rebuilt
+
+
+def _trace_byte_budget(
+    out: dict[str, Any],
+    nodes: Mapping[str, Mapping[str, Any]],
+    center_ids: Sequence[Any],
+    result: Mapping[str, Any],
+    *,
+    max_bytes: int | None,
+    snapshot: str | None,
+    page_offset: int,
+) -> dict[str, Any]:
+    from .encode import size_bytes
+    from .paging import clamp_max_bytes, encode_cursor
+
+    budget = clamp_max_bytes(max_bytes)
+    if size_bytes(dumps(out)) <= budget:
+        return out
+    edges = list(out.get("edges") or [])
+
+    def candidate(count: int) -> dict[str, Any]:
+        c = dict(out)
+        c["edges"] = edges[:count]
+        page = dict(c.get("page") or {})
+        page["returned"] = count
+        page.setdefault("total", len(edges) + page_offset)
+        if count < len(edges):
+            page["next_cursor"] = encode_cursor(offset=page_offset + count, snapshot=snapshot)
+        c["page"] = page
+        c["truncated"] = True
+        return _trace_index_nodes(c, nodes, center_ids, result, ids_are_indexes=True)
+
+    best = 0
+    for count in range(len(edges) - 1, -1, -1):
+        if size_bytes(dumps(candidate(count))) <= budget:
+            best = count
+            break
+    return candidate(best)
+
+
+def _project_trace(
+    document: Mapping[str, Any],
+    *,
+    operation: str,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    """Compact trace/impact: neighbors-style page-local nodes plus edges.
+
+    Pages over relations; nodes that no returned relation touches are listed on
+    the first page. The source truncated flag (the query hit its node cap) is
+    reported as source_truncated so it is not confused with paging.
+    """
+    result = dict(document.get("result") or {})
+    nodes = {n["node_id"]: n for n in (result.get("nodes") or []) if "node_id" in n}
+    center_ids = list(result.get("center_ids") or [])
+
+    edges: list[dict[str, Any]] = []
+    touched: set[Any] = set()
+    for rel in result.get("relations") or []:
+        edge: dict[str, Any] = {
+            "from": rel.get("source_id"),
+            "to": rel.get("target_id"),
+            "rel_id": rel.get("relation_id"),
+            "kind": rel.get("kind") or "?",
+        }
+        certainty = rel.get("certainty") or "confirmed"
+        if certainty != "confirmed":
+            edge["certainty"] = certainty
+            reasons = (rel.get("properties") or {}).get("resolution_reasons")
+            if reasons:
+                edge["why"] = list(reasons)
+        if detail == "full":
+            props = rel.get("properties") or {}
+            if props:
+                edge["properties"] = dict(props)
+            if rel.get("evidence_ids"):
+                edge["evidence_ids"] = list(rel["evidence_ids"])
+        touched.add(rel.get("source_id"))
+        touched.add(rel.get("target_id"))
+        edges.append(edge)
+
+    isolated = [nid for nid in nodes if nid not in touched]
+    isolated.sort(key=lambda nid: (nid not in center_ids, str(nid)))
+    result["_isolated_ids"] = isolated
+
+    snapshot = _snapshot_of(document)
+    window, page = apply_page(
+        edges, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+    )
+    offset, _ = decode_cursor(cursor)
+    centers = [_trace_node_entry(cid, nodes.get(cid)) for cid in center_ids]
+    out: dict[str, Any] = {
+        "op": operation,
+        "centers": centers,
+        "direction": result.get("direction"),
+        "depth": result.get("depth"),
+        "edges": list(window),
+        "page": page,
+        "node_count": len(nodes),
+        "relation_count": len(edges),
+    }
+    if result.get("truncated"):
+        out["source_truncated"] = True
+    out["status"] = _status_from_validation(document)
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    if offset == 0:
+        page["_trace_first"] = True
+    out = _trace_index_nodes(out, nodes, center_ids, result)
+    if max_bytes is not None:
+        out = _trace_byte_budget(
+            out, nodes, center_ids, result,
+            max_bytes=max_bytes, snapshot=snapshot, page_offset=offset,
+        )
+    if isinstance(out.get("page"), dict) and "_trace_first" in out["page"]:
+        out["page"] = {k: v for k, v in out["page"].items() if k != "_trace_first"}
+    return out
+
+
+def _summary_node(node: Mapping[str, Any]) -> dict[str, Any]:
+    return _node_entry(node.get("node_id"), node)
+
+
+def _project_summary_operation(
+    document: Mapping[str, Any],
+    *,
+    operation: str,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    """overview / domain / compare: keep the summary, add query entry points."""
+    result = document.get("result") or {}
+    snapshot = _snapshot_of(document)
+    out: dict[str, Any] = {"op": operation}
+    page_key: str | None = None
+
+    if operation == "overview":
+        out["counts"] = dict(result.get("raw_counts") or {})
+        out["node_counts"] = dict(result.get("node_counts") or {})
+        out["relation_counts"] = dict(result.get("relation_counts") or {})
+        out["relation_certainty_counts"] = dict(result.get("relation_confidence_counts") or {})
+        out["domain_counts"] = dict(result.get("domain_counts") or {})
+        featured = [_summary_node(n) for n in (result.get("featured_nodes") or [])]
+        if "matches" in result:
+            out["match_count"] = result.get("match_count")
+            items = [_summary_node(n) for n in (result.get("matches") or [])]
+            page_key = "matches"
+        else:
+            items = featured
+            page_key = "featured"
+        window, page = apply_page(items, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None))
+        out[page_key] = window
+        out["page"] = page
+        if "matches" in result and featured and detail == "full":
+            out["featured"] = featured
+        out["next"] = {
+            "domain": "operation=domain lists systems and slices",
+            "search": "operation=search with query=<name>",
+            "inspect": "operation=inspect with select=<id>",
+        }
+    elif operation == "domain":
+        systems = []
+        for s in result.get("systems") or []:
+            entry: dict[str, Any] = {
+                "id": s.get("system_id"),
+                "name": s.get("name"),
+                "nodes": s.get("node_count"),
+                "relation_counts": dict(s.get("relation_counts") or {}),
+            }
+            top = [_summary_node(n) for n in (s.get("top_nodes") or [])]
+            if detail == "full":
+                entry["top_nodes"] = top
+            elif top:
+                entry["top_node_ids"] = [n.get("id") for n in top[:3]]
+                if len(top) > 3:
+                    entry["top_nodes_total"] = len(top)
+            if s.get("folded_relation_counts"):
+                entry["folded_relation_counts"] = dict(s["folded_relation_counts"])
+            systems.append(entry)
+        out["systems"] = systems
+        cross = [
+            {
+                "from": c.get("source_system"),
+                "kind": c.get("relation_kind"),
+                "to": c.get("target_system"),
+                "count": c.get("count"),
+            }
+            for c in (result.get("cross_system_relations") or [])
+        ]
+        out["cross_system"] = cross
+        slices = []
+        for sid, sl in (result.get("slices") or {}).items():
+            entry = {
+                "id": sl.get("slice_id") or sid,
+                "name": sl.get("name"),
+                "nodes": len(sl.get("node_ids") or sl.get("nodes") or []),
+                "relations": len(sl.get("relation_ids") or sl.get("relations") or []),
+            }
+            if detail == "full":
+                entry["members"] = [_summary_node(n) for n in (sl.get("nodes") or [])]
+            slices.append(entry)
+        if slices:
+            out["slices"] = slices
+        out["next"] = {
+            "system": "operation=domain with select=<system id>",
+            "slice": "operation=domain with select=<slice id>",
+            "members": "operation=search with query=<name or system term>",
+        }
+    else:  # compare
+        out["left"] = _summary_node(result.get("left") or {})
+        out["right"] = _summary_node(result.get("right") or {})
+        out["relation_kind_counts"] = dict(result.get("relation_kind_counts") or {})
+        groups = [
+            ("shared_neighbors", "shared_neighbor_ids"),
+            ("only_left_neighbors", "only_left_neighbor_ids"),
+            ("only_right_neighbors", "only_right_neighbor_ids"),
+        ]
+        # Neighbor ids are paged together as one flat list tagged by group, so
+        # paging never drops a group. The source result carries ids only; names
+        # and locations come from _neighbor_nodes when the caller supplies them.
+        flat: list[dict[str, Any]] = []
+        for label, key in groups:
+            ids = list(result.get(key) or [])
+            out[label + "_count"] = len(ids)
+            lookup = result.get("_neighbor_nodes") or {}
+            for nid in ids:
+                item: dict[str, Any] = {"group": label, "id": nid}
+                node = lookup.get(str(nid))
+                if node:
+                    details = _node_entry(nid, node)
+                    item.update({k: v for k, v in details.items() if k != "id"})
+                flat.append(item)
+        window, page = apply_page(flat, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None))
+        out["neighbors"] = window
+        out["page"] = page
+        page_key = "neighbors"
+        out["next"] = {"inspect": "operation=inspect with select=<id>"}
+
+    out["status"] = _status_from_validation(document)
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    if max_bytes is not None and page_key:
+        offset, _ = decode_cursor(cursor)
+        out = apply_byte_budget(out, list_keys=(page_key,), max_bytes=max_bytes, snapshot=snapshot, page_offset=offset)
+    if max_bytes is not None and operation in {"domain", "overview"}:
+        out = _summary_fit(out, max_bytes)
+    return out
+
+
+def _summary_fit(out: dict[str, Any], max_bytes: int) -> dict[str, Any]:
+    """Shrink domain summary lists, marking what was left out."""
+    from .encode import size_bytes
+    from .paging import clamp_max_bytes
+
+    budget = clamp_max_bytes(max_bytes)
+    if size_bytes(dumps(out)) <= budget:
+        return out
+    out = dict(out)
+    systems = [dict(s) for s in (out.get("systems") or [])]
+    if any("top_node_ids" in s or "top_nodes" in s for s in systems):
+        for s in systems:
+            s.pop("top_node_ids", None)
+            s.pop("top_nodes", None)
+            s.pop("top_nodes_total", None)
+        out["systems"] = systems
+        out["top_nodes_omitted"] = True
+        if size_bytes(dumps(out)) <= budget:
+            return out
+    cross = list(out.get("cross_system") or [])
+    total = len(cross)
+    while cross and size_bytes(dumps(out)) > budget:
+        cross = cross[:-1]
+        out["cross_system"] = cross
+        out["cross_system_omitted"] = total - len(cross)
+    return out
 
 
 def _project_search(

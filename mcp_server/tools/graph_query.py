@@ -73,6 +73,25 @@ def _load_graph_document(config: ServerConfig, project_file, graph_id: str | Non
     return document, resolved_id
 
 
+def _fit_after_envelope(compact, document, **kwargs):
+    """Re-project with a smaller budget when graph_id/tool push past max_bytes."""
+    from compact.encode import size_bytes
+    from compact.paging import clamp_max_bytes
+
+    budget = clamp_max_bytes(kwargs["max_bytes"])
+    for _ in range(6):
+        size = size_bytes(compact)
+        if size <= budget:
+            break
+        kwargs["max_bytes"] = max(256, kwargs["max_bytes"] - (size - budget) - 16)
+        compact = {
+            **project_document(document, **kwargs),
+            "graph_id": compact.get("graph_id"),
+            "tool": compact.get("tool"),
+        }
+    return compact
+
+
 def run_graph_query(
     config: ServerConfig,
     *,
@@ -193,9 +212,22 @@ def run_graph_query(
         responsibility=RESPONSIBILITY,
         boundaries=BOUNDARIES,
     )
+    projection_document = document
+    if operation == "compare" and isinstance(result, dict):
+        # The source compare result lists neighbor ids only. Look the ids up in
+        # the same graph so the compact view can show names and locations.
+        # The CLI document itself is left unchanged.
+        neighbor_nodes: dict[str, Any] = {}
+        for key in ("shared_neighbor_ids", "only_left_neighbor_ids", "only_right_neighbor_ids"):
+            for nid in result.get(key) or []:
+                nid = str(nid)
+                if nid in engine.summary.nodes and nid not in neighbor_nodes:
+                    neighbor_nodes[nid] = engine.summary.compact_node(nid)
+        projection_document = {**document, "result": {**result, "_neighbor_nodes": neighbor_nodes}}
+
     try:
         compact = project_document(
-            document,
+            projection_document,
             detail=detail or "compact",
             limit=limit,
             cursor=cursor,
@@ -212,7 +244,48 @@ def run_graph_query(
         ) from exc
     except ValueError as exc:
         raise ToolInputError(str(exc), kind="argument", code="invalid-cursor") from exc
-    compact = omit_empty({**compact, "graph_id": resolved_id, "tool": compact.get("tool") or "ue_graph_query"})
+    compact = {**compact, "graph_id": resolved_id, "tool": compact.get("tool") or "ue_graph_query"}
+    if compact.get("op") in {"trace", "impact", "overview", "domain", "compare"}:
+        compact = _fit_after_envelope(
+            compact,
+            projection_document,
+            detail=detail or "compact",
+            limit=limit,
+            cursor=cursor,
+            max_bytes=8192 if max_bytes is None else max_bytes,
+            limits=limits,
+            warnings=warnings,
+        )
+    budget = 8192 if max_bytes is None else max_bytes
+
+    def finish(value: dict[str, Any]) -> dict[str, Any]:
+        value = omit_empty(value)
+        if value.get("op") in {"trace", "impact"} and "direction" not in value:
+            # omit_empty drops the default "both"; the design asks to keep direction.
+            value["direction"] = (document.get("result") or {}).get("direction") or direction
+        return value
+
+    compact = finish(compact)
+    if compact.get("op") in {"trace", "impact", "overview", "domain", "compare"}:
+        from compact.encode import size_bytes
+
+        # Restoring direction can push a fitted page past the budget; refit
+        # with the final serialized size in mind.
+        fit_kwargs = dict(
+            detail=detail or "compact", limit=limit, cursor=cursor,
+            max_bytes=budget, limits=limits, warnings=warnings,
+        )
+        for _ in range(4):
+            size = size_bytes(compact)
+            if size <= budget:
+                break
+            fit_kwargs["max_bytes"] = max(256, fit_kwargs["max_bytes"] - (size - budget) - 16)
+            compact = finish(_fit_after_envelope(
+                {**project_document(projection_document, **fit_kwargs),
+                 "graph_id": resolved_id, "tool": "ue_graph_query"},
+                projection_document,
+                **fit_kwargs,
+            ))
     status = str((document.get("validation") or {}).get("status") or "ok")
     return ToolOutcome(
         document=document,
