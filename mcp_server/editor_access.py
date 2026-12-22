@@ -31,6 +31,7 @@ from ue_editor_tools.remote_client import (  # noqa: E402
 from ue_editor_tools.runtime.capabilities import kind_support  # noqa: E402
 from ue_editor_tools.scanner import scan_gameplay_messages  # noqa: E402
 
+from .editor_runtime import apply_unavailable_records, mcp_session_factory
 from .errors import ToolInputError
 
 EDITOR_KINDS = (
@@ -253,7 +254,11 @@ def run_editor_kind(
         )
 
     selected = resolve_node_id(project_file, node_id, timeout=timeout)
-    factory = session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout))
+    records: list[dict[str, Any]] = []
+    factory = mcp_session_factory(
+        session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout)),
+        records,
+    )
 
     try:
         with factory(selected) as session:
@@ -410,6 +415,7 @@ def run_editor_kind(
         capabilities=capabilities,
         support_level=level,
     )
+    apply_unavailable_records(document, records)
     document["capabilities"] = {
         "support": level,
         "kinds": support,
@@ -439,7 +445,11 @@ def run_editor_message_scan(
 ) -> dict[str, Any]:
     """Scan Blueprint Gameplay Messages in a live Editor (for ue_message_flow)."""
     selected = resolve_node_id(project_file, node_id, timeout=timeout)
-    factory = session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout))
+    records: list[dict[str, Any]] = []
+    factory = mcp_session_factory(
+        session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout)),
+        records,
+    )
     try:
         with factory(selected) as session:
             state = session.invoke("editor_state")
@@ -491,6 +501,15 @@ def run_editor_message_scan(
             "Dynamic channels are preserved as unresolved expressions with direct pin connections."
         ],
     )
+    apply_unavailable_records(document, records)
+    if records:
+        document.setdefault("unavailable", {}).setdefault(
+            "blueprint_tools",
+            {
+                "reason": records[0].get("reason"),
+                "engine_version": records[0].get("engine_version"),
+            },
+        )
     return document
 
 
@@ -504,7 +523,11 @@ def run_editor_tags(
 ) -> dict[str, Any]:
     """List Gameplay Tags and optional referencers from the live Editor."""
     selected = resolve_node_id(project_file, node_id, timeout=timeout)
-    factory = session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout))
+    records: list[dict[str, Any]] = []
+    factory = mcp_session_factory(
+        session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout)),
+        records,
+    )
     try:
         with factory(selected) as session:
             state = session.invoke("editor_state")
@@ -600,7 +623,11 @@ def live_editor_evidence_for_graph(
     documents: list[tuple[str, dict[str, Any]]] = []
 
     # Probe capabilities once.
-    factory = session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout))
+    records: list[dict[str, Any]] = []
+    factory = mcp_session_factory(
+        session_factory or (lambda nid: EditorSession(nid, discovery_timeout=timeout)),
+        records,
+    )
     try:
         with factory(selected) as session:
             state = session.invoke("editor_state")

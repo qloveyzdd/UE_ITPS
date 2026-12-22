@@ -120,6 +120,13 @@ def run_message_flow(
             if validation.get("status") == "ok":
                 validation["status"] = "warning"
             filtered["validation"] = validation
+        if editor_doc.get("unavailable"):
+            # Fallback could not read some Blueprint graphs/nodes: say which, do not imply none exist.
+            filtered["unavailable"] = editor_doc["unavailable"]
+            editor_meta["unavailable"] = editor_doc["unavailable"]
+            notes.append(
+                "Some Blueprint graphs or nodes could not be read in the Editor; see unavailable."
+            )
         notes.append("include_editor merged live Blueprint Gameplay Message sites.")
     else:
         notes.append("offline C++ Gameplay Message sites; pass include_editor=true to merge Blueprint scans.")

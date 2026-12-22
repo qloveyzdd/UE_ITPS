@@ -273,6 +273,14 @@ def run_graph_build(
     elif warnings == "all" and problems_list:
         compact["warnings"] = problems_list
 
+    live_unavailable = {
+        path: document["unavailable"]
+        for path, document in live_editor_docs
+        if isinstance(document, dict) and document.get("unavailable")
+    }
+    if live_unavailable:
+        compact["unavailable"] = live_unavailable
+
     if compare_with:
         other = cache.load_graph(project_key, compare_with)
         if other is None:

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 import unreal
-from . import blueprint_access
+from editor_toolset.toolsets.blueprint import BlueprintTools
 
 from ue_editor_tools.identifiers import stable_fact_id
 from .blueprints import serialize_node
@@ -192,7 +192,7 @@ def scan_level_actors(
             level_script = _path(level_script_object)
             if level_script_object is not None:
                 for graph in sorted(
-                    blueprint_access.list_graphs(level_script_object),
+                    BlueprintTools.list_graphs(level_script_object),
                     key=lambda value: value.get_name().casefold(),
                 ):
                     graph_path = graph.get_path_name()
@@ -202,7 +202,7 @@ def scan_level_actors(
                             graph_path=graph_path,
                             asset_path=level_script or world_path,
                         )
-                        for node in blueprint_access.find_nodes(graph)
+                        for node in BlueprintTools.find_nodes(graph)
                     ]
                     level_script_graphs.append(
                         {

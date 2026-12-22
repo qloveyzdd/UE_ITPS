@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from . import blueprint_access
+from editor_toolset.toolsets.blueprint import BlueprintTools
 
 from .blueprints import _load_blueprint, serialize_node
 from ue_editor_tools.identifiers import stable_fact_id
@@ -17,7 +17,7 @@ def scan_blueprint_batch(asset_paths: list[str]) -> dict[str, Any]:
         try:
             blueprint = _load_blueprint(asset_path)
             scanned_assets.append(asset_path)
-            for graph_object in blueprint_access.list_graphs(blueprint):
+            for graph_object in BlueprintTools.list_graphs(blueprint):
                 graph = {
                     "name": graph_object.get_name(),
                     "object_path": graph_object.get_path_name(),
@@ -25,7 +25,7 @@ def scan_blueprint_batch(asset_paths: list[str]) -> dict[str, Any]:
                         "blueprint_graph", asset_path, graph_object.get_path_name()
                     ),
                 }
-                for node_object in blueprint_access.find_nodes(graph_object):
+                for node_object in BlueprintTools.find_nodes(graph_object):
                     node_class = node_object.get_class().get_name()
                     if not (
                         node_class == "K2Node_CallFunction"

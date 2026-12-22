@@ -215,6 +215,16 @@ class EditorSession(AbstractContextManager["EditorSession"]):
     def invoke(self, operation: str, arguments: dict[str, Any] | None = None) -> Any:
         if self._remote is None:
             raise EditorConnectionError("Editor session is not connected")
+        return self._invoke_with_dispatch(
+            "ue_editor_tools.runtime.dispatch", operation, arguments
+        )
+
+    def _invoke_with_dispatch(
+        self,
+        dispatch_module: str,
+        operation: str,
+        arguments: dict[str, Any] | None = None,
+    ) -> Any:
         edittools_root = Path(__file__).resolve().parents[1]
         arguments_json = json.dumps(
             arguments or {}, ensure_ascii=False, separators=(",", ":")
@@ -227,7 +237,7 @@ class EditorSession(AbstractContextManager["EditorSession"]):
                 "for _ue_itps_module in list(sys.modules):",
                 "    if _ue_itps_module.startswith('ue_editor_tools.runtime') or _ue_itps_module in {'ue_editor_tools.message_model', 'ue_editor_tools.data_asset_values', 'ue_editor_tools.blueprint_reachability'}:",
                 "        sys.modules.pop(_ue_itps_module, None)",
-                "from ue_editor_tools.runtime.dispatch import invoke as _ue_itps_invoke",
+                f"from {dispatch_module} import invoke as _ue_itps_invoke",
                 f"_ue_itps_args = json.loads({arguments_json!r})",
                 f"_ue_itps_value = _ue_itps_invoke({operation!r}, _ue_itps_args)",
                 f"print({RESULT_MARKER!r} + json.dumps(_ue_itps_value, ensure_ascii=False, separators=(',', ':')))",
