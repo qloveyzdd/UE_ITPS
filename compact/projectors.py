@@ -1,0 +1,765 @@
+"""Schema-specific compact projections (pure functions).
+
+Each projector takes a full CLI-style result document and returns a compact
+dict. Defaults / empty values are omitted by the caller via omit_empty.
+"""
+from __future__ import annotations
+
+from collections import Counter, OrderedDict
+from typing import Any, Mapping, Sequence
+
+from . import limits_catalog
+from .locations import from_canonical_key, from_evidence
+from .paging import (
+    apply_byte_budget,
+    apply_page,
+    decode_cursor,
+)
+from .warnings import aggregate_problems
+
+
+def _status_from_validation(document: Mapping[str, Any]) -> str:
+    validation = document.get("validation") or {}
+    status = validation.get("status")
+    if status:
+        return str(status)
+    return "ok"
+
+
+def _warnings(document: Mapping[str, Any], *, mode: str = "grouped") -> list[dict[str, Any]]:
+    validation = document.get("validation") or {}
+    problems = validation.get("problems") or []
+    if mode == "all":
+        return list(problems)
+    if mode == "none":
+        return []
+    return aggregate_problems(problems)
+
+
+def _attach_limits(
+    out: dict[str, Any],
+    document: Mapping[str, Any],
+    ref_suffix: str,
+    *,
+    inline_limits: bool,
+) -> None:
+    ref = limits_catalog.remember_limits(ref_suffix, document.get("limits"))
+    if inline_limits and document.get("limits"):
+        out["limits"] = dict(document["limits"])
+    else:
+        out["limits_ref"] = ref
+
+
+def _qn_node(node: Mapping[str, Any]) -> str:
+    props = node.get("properties") or {}
+    return str(props.get("qualified_name") or node.get("name") or "")
+
+
+# ---------------------------------------------------------------------------
+# Knowledge graph query
+# ---------------------------------------------------------------------------
+
+def project_knowledge_query(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    limit: int | None = None,
+    cursor: str | None = None,
+    max_bytes: int | None = None,
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    operation = document.get("operation") or (document.get("request") or {}).get("operation")
+    if operation == "neighbors":
+        return _project_neighbors(
+            document,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
+    if operation == "search":
+        return _project_search(
+            document,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
+    if operation == "uncertainty":
+        return _project_uncertainty(
+            document,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=inline_limits,
+            warnings=warnings,
+        )
+    # Generic fallback: summary of result sizes.
+    result = document.get("result") or {}
+    out: dict[str, Any] = {
+        "op": operation or "query",
+        "summary": {
+            "nodes": len(result.get("nodes") or []),
+            "relations": len(result.get("relations") or []),
+            "node_match_count": result.get("node_match_count"),
+            "relation_match_count": result.get("relation_match_count"),
+        },
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    return out
+
+
+def _project_neighbors(
+    document: Mapping[str, Any],
+    *,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    result = document.get("result") or {}
+    nodes = {n["node_id"]: n for n in (result.get("nodes") or []) if "node_id" in n}
+    center_ids = list(result.get("center_ids") or [])
+    center_id = center_ids[0] if center_ids else None
+    center_node = nodes.get(center_id) if center_id else None
+
+    center: dict[str, Any] = {}
+    if center_id:
+        center["id"] = center_id
+    if center_node:
+        center["name"] = _qn_node(center_node)
+        loc = from_canonical_key(center_node.get("canonical_key"))
+        if loc:
+            center["at"] = loc
+
+    edges: list[dict[str, Any]] = []
+    for rel in result.get("relations") or []:
+        source = nodes.get(rel.get("source_id"), {})
+        target = nodes.get(rel.get("target_id"), {})
+        s_name = _qn_node(source) if source else str(rel.get("source_name") or "")
+        t_name = _qn_node(target) if target else str(rel.get("target_name") or "")
+        kind = rel.get("kind") or "?"
+        edge: dict[str, Any] = {
+            # Readable label (design §4.7). IDs remain the stable handles.
+            "edge": f"{s_name} -{kind}-> {t_name}",
+            "from": rel.get("source_id"),
+            "to": rel.get("target_id"),
+            "rel_id": rel.get("relation_id"),
+        }
+        # Openable locations: file paths from node canonical keys (§1.1).
+        from_at = from_canonical_key(source.get("canonical_key")) if source else None
+        to_at = from_canonical_key(target.get("canonical_key")) if target else None
+        if from_at:
+            edge["from_at"] = from_at
+        if to_at:
+            edge["to_at"] = to_at
+        certainty = rel.get("certainty") or "confirmed"
+        if certainty != "confirmed":
+            edge["certainty"] = certainty
+            reasons = (rel.get("properties") or {}).get("resolution_reasons")
+            if reasons:
+                edge["why"] = list(reasons)
+        if detail == "full":
+            edge["kind"] = kind
+            props = rel.get("properties") or {}
+            if props:
+                edge["properties"] = dict(props)
+            if rel.get("evidence_ids"):
+                edge["evidence_ids"] = list(rel["evidence_ids"])
+        edges.append(edge)
+
+    snapshot = str(document.get("snapshot") or document.get("source_graph") or "")[:64] or None
+    window, page = apply_page(
+        edges, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+    )
+    out: dict[str, Any] = {
+        "op": "neighbors",
+        "center": center,
+        "edges": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        out = apply_byte_budget(
+            out,
+            list_keys=("edges",),
+            max_bytes=max_bytes,
+            snapshot=snapshot,
+            page_offset=offset,
+        )
+    return out
+
+
+def _project_search(
+    document: Mapping[str, Any],
+    *,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    result = document.get("result") or {}
+    request = document.get("request") or {}
+    hits: list[dict[str, Any]] = []
+    for node in result.get("nodes") or []:
+        hit: dict[str, Any] = {
+            "id": node.get("node_id"),
+            "kind": node.get("kind"),
+            "name": _qn_node(node),
+        }
+        at = from_canonical_key(node.get("canonical_key"))
+        if at:
+            hit["at"] = at
+        if detail == "full":
+            hit["canonical_key"] = node.get("canonical_key")
+            if node.get("properties"):
+                hit["properties"] = dict(node["properties"])
+        hits.append(hit)
+
+    total = result.get("node_match_count", len(hits))
+    snapshot = None
+    window, page = apply_page(
+        hits, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+    )
+    # apply_page total is len(hits); prefer reported match_count when larger.
+    page["total"] = total if isinstance(total, int) else page["total"]
+
+    out: dict[str, Any] = {
+        "op": "search",
+        "query": request.get("query"),
+        "hits": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    related = result.get("relations") or []
+    if related:
+        out["related_relations_count"] = len(related)
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        out = apply_byte_budget(
+            out,
+            list_keys=("hits",),
+            max_bytes=max_bytes,
+            snapshot=snapshot,
+            page_offset=offset,
+        )
+    return out
+
+
+def _project_uncertainty(
+    document: Mapping[str, Any],
+    *,
+    detail: str,
+    limit: int | None,
+    cursor: str | None,
+    max_bytes: int | None,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    result = document.get("result") or {}
+    relations = list(result.get("relations") or [])
+    total = result.get("relation_match_count", len(relations))
+
+    # Default / summary: counts only (design §4.4).
+    if detail in {"summary", "compact"} and detail != "full":
+        # Use full match counts when the document only returned a page.
+        # Prefer walking a side channel if present; otherwise count returned
+        # relations and scale via relation_match_count for the total only.
+        by_kind_certainty: Counter[str] = Counter()
+        # When we only have a page of relations, the prototype's summary was
+        # built from the full matching set stored elsewhere. For a pure
+        # projection of the given document, count what we have and report
+        # total_uncertain from relation_match_count.
+        for rel in relations:
+            kind = rel.get("kind") or "?"
+            certainty = rel.get("certainty") or "confirmed"
+            by_kind_certainty[f"{kind}|{certainty}"] += 1
+
+        # If the page is smaller than total, the per-kind breakdown on the
+        # page alone would under-count. The design prototype reported the
+        # full-graph breakdown. When relation_match_count > len(relations),
+        # keep page counts but expose total_uncertain as the full total and
+        # mark breakdown_scope=page.
+        summary: dict[str, Any] = {
+            "total_uncertain": total if isinstance(total, int) else len(relations),
+            "by_kind_certainty": dict(by_kind_certainty),
+        }
+        if isinstance(total, int) and total > len(relations):
+            summary["breakdown_scope"] = "page"
+            summary["page_relations"] = len(relations)
+
+        out: dict[str, Any] = {
+            "op": "uncertainty",
+            "summary": summary,
+            "hint": "add relation/kind/select filters to list items",
+            "status": _status_from_validation(document),
+        }
+        grouped = _warnings(document, mode=warnings)
+        if grouped:
+            out["warnings"] = grouped
+        _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+        return out
+
+    # detail=full: list relations with locations where nodes provide them.
+    nodes = {n["node_id"]: n for n in (result.get("nodes") or []) if "node_id" in n}
+    items: list[dict[str, Any]] = []
+    for rel in relations:
+        item: dict[str, Any] = {
+            "rel_id": rel.get("relation_id"),
+            "kind": rel.get("kind"),
+            "from": rel.get("source_id"),
+            "to": rel.get("target_id"),
+            "certainty": rel.get("certainty"),
+        }
+        source = nodes.get(rel.get("source_id"))
+        if source:
+            at = from_canonical_key(source.get("canonical_key"))
+            if at:
+                item["from_at"] = at
+        items.append(item)
+    window, page = apply_page(
+        items, limit=limit, cursor=cursor, snapshot=None, unbounded=(limit is None)
+    )
+    page["total"] = total if isinstance(total, int) else page["total"]
+    out = {
+        "op": "uncertainty",
+        "relations": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
+    if max_bytes is not None:
+        return apply_byte_budget(out, list_keys=("relations",), max_bytes=max_bytes)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Scope / symbol
+# ---------------------------------------------------------------------------
+
+def project_scope(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    limit: int | None = None,
+    cursor: str | None = None,
+    max_bytes: int | None = None,
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    selection = document.get("selection") or {}
+    evidence = selection.get("evidence") or {}
+    loc = from_evidence(evidence)
+
+    relations: list[dict[str, Any]] = []
+    for item in document.get("items") or []:
+        entry: dict[str, Any] = {
+            "rel": item.get("relation_kind"),
+            "target": item.get("target"),
+            "status": item.get("status"),
+        }
+        resolution = item.get("resolution") or {}
+        reason = resolution.get("reason") if isinstance(resolution, Mapping) else None
+        if reason:
+            entry["why"] = reason
+        # Scope items rarely carry their own evidence; keep receiver as a clue.
+        if item.get("receiver"):
+            entry["receiver"] = item["receiver"]
+        if detail == "full":
+            if item.get("id"):
+                entry["id"] = item["id"]
+            if resolution:
+                entry["resolution"] = dict(resolution)
+        relations.append(entry)
+
+    snapshot = document.get("snapshot")
+    window, page = apply_page(
+        relations, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+    )
+    out: dict[str, Any] = {
+        "tool": "ue_symbol",
+        "kind": selection.get("kind") or document.get("level") or "function",
+        "name": selection.get("name"),
+        "loc": loc,
+        "relations": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "source_scope", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        return apply_byte_budget(
+            out,
+            list_keys=("relations",),
+            max_bytes=max_bytes,
+            snapshot=str(snapshot) if snapshot else None,
+            page_offset=offset,
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Gameplay messages
+# ---------------------------------------------------------------------------
+
+def project_gameplay_messages(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    limit: int | None = None,
+    cursor: str | None = None,
+    max_bytes: int | None = None,
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    channels: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    for op in document.get("operations") or []:
+        channel = op.get("channel") or {}
+        tag = channel.get("tag")
+        if not tag:
+            expression = channel.get("expression")
+            tag = f"?{expression}" if expression is not None else "?unknown"
+        bucket = channels.setdefault(
+            tag,
+            {"channel": tag, "publish": [], "subscribe": [], "unsubscribe": []},
+        )
+        operation = op.get("operation") or "publish"
+        if operation not in bucket:
+            bucket[operation] = []
+        entry: dict[str, Any] = {
+            "fn": op.get("function"),
+            "at": from_evidence(op.get("evidence")),
+        }
+        payload = op.get("payload_type")
+        if payload:
+            entry["payload"] = payload
+        channel_status = channel.get("status")
+        if channel_status and channel_status != "static":
+            entry["channel_status"] = channel_status
+        elif detail == "full" and channel_status:
+            entry["channel_status"] = channel_status
+        # Prototype kept channel_status even when static; keep for parity when
+        # detail=compact by including it (omit_empty will drop default static
+        # if we mark it as default — DEFAULTS has channel_status=static).
+        if channel_status:
+            entry["channel_status"] = channel_status
+        bucket[operation].append(entry)
+
+    channel_list = list(channels.values())
+    # Channel list is the primary unit; page across channels.
+    snapshot = None
+    window, page = apply_page(
+        channel_list,
+        limit=limit,
+        cursor=cursor,
+        snapshot=snapshot,
+        unbounded=(limit is None),
+    )
+    out: dict[str, Any] = {
+        "tool": "ue_message_flow",
+        "channels": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "gameplay_messages", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        return apply_byte_budget(
+            out, list_keys=("channels",), max_bytes=max_bytes, snapshot=snapshot, page_offset=offset
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Config graph
+# ---------------------------------------------------------------------------
+
+def project_config_graph(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    limit: int | None = None,
+    cursor: str | None = None,
+    max_bytes: int | None = None,
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    declarations = list(document.get("declarations") or [])
+    with_refs = [decl for decl in declarations if decl.get("references")]
+
+    if detail == "summary":
+        return _config_summary(document, with_refs, inline_limits=inline_limits, warnings=warnings)
+
+    refs: list[dict[str, Any]] = []
+    for decl in with_refs:
+        entry: dict[str, Any] = {
+            "key": f"[{decl.get('section')}] {decl.get('operator', '')}{decl.get('key')}",
+            "refs": [ref.get("target") for ref in (decl.get("references") or []) if ref.get("target")],
+            "at": from_evidence(decl.get("evidence")),
+        }
+        refs.append(entry)
+
+    snapshot = None
+    window, page = apply_page(
+        refs, limit=limit, cursor=cursor, snapshot=snapshot, unbounded=(limit is None)
+    )
+    out: dict[str, Any] = {
+        "tool": "ue_config_refs",
+        "declarations_total": document.get("declaration_count", len(declarations)),
+        "with_references": len(with_refs),
+        "references": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "config", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        return apply_byte_budget(
+            out, list_keys=("references",), max_bytes=max_bytes, snapshot=snapshot, page_offset=offset
+        )
+    return out
+
+
+def _config_summary(
+    document: Mapping[str, Any],
+    with_refs: Sequence[Mapping[str, Any]],
+    *,
+    inline_limits: bool,
+    warnings: str,
+) -> dict[str, Any]:
+    kind_counts: Counter[str] = Counter()
+    file_counts: Counter[str] = Counter()
+    for decl in with_refs:
+        evidence = decl.get("evidence") or {}
+        path = evidence.get("path")
+        if path:
+            file_counts[str(path)] += 1
+        for ref in decl.get("references") or []:
+            kind = ref.get("kind") or "unknown"
+            kind_counts[str(kind)] += 1
+
+    top_files = file_counts.most_common(10)
+    primary_raw = document.get("primary_asset_types") or []
+    primary: list[Any] = []
+    for item in primary_raw:
+        if isinstance(item, Mapping):
+            primary.append(item.get("primary_asset_type") or item.get("name") or item)
+        else:
+            primary.append(item)
+    out: dict[str, Any] = {
+        "summary": {
+            "config_files": len(document.get("config_files") or []),
+            "declarations": document.get("declaration_count", len(document.get("declarations") or [])),
+            "declarations_with_references": len(with_refs),
+            "references_by_kind": dict(kind_counts),
+            "files_with_references": len(file_counts),
+            "top_files": [list(pair) for pair in top_files],
+        },
+        "primary_asset_types": primary,
+        "hint": "filter by file/section/key/target to list references",
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "config", inline_limits=inline_limits)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Dependencies / call graph
+# ---------------------------------------------------------------------------
+
+def project_dependencies(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    limit: int | None = None,
+    cursor: str | None = None,
+    max_bytes: int | None = None,
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    call_graph = document.get("call_graph") or {}
+    edges_in = list(call_graph.get("edges") or [])
+
+    if detail == "summary":
+        by_resolution: Counter[str] = Counter(
+            str(edge.get("resolution") or "confirmed") for edge in edges_in
+        )
+        out: dict[str, Any] = {
+            "tool": "ue_references",
+            "kind": "call_graph",
+            "summary": {
+                "edges": len(edges_in),
+                "by_resolution": dict(by_resolution),
+                "unresolved_count": call_graph.get("unresolved_count"),
+                "candidate_count": call_graph.get("candidate_count"),
+                "by_reason": dict(call_graph.get("resolution_reason_counts") or {}),
+            },
+            "hint": "detail=compact or filter by symbol to list edges with locations",
+            "status": _status_from_validation(document),
+        }
+        grouped = _warnings(document, mode=warnings)
+        if grouped:
+            out["warnings"] = grouped
+        _attach_limits(out, document, "call_graph", inline_limits=inline_limits)
+        return out
+
+    edges: list[dict[str, Any]] = []
+    for edge in edges_in:
+        entry: dict[str, Any] = {
+            "s": edge.get("source"),
+            "t": edge.get("target"),
+            "k": edge.get("kind"),
+            # Location of the call site — required by §1.1; prototype omitted
+            # this and understated size. Prefer evidence path:line.
+            "at": from_evidence(edge.get("evidence")),
+        }
+        resolution = edge.get("resolution") or "confirmed"
+        if resolution != "confirmed":
+            entry["r"] = resolution
+            reasons = edge.get("resolution_reasons")
+            if reasons:
+                entry["why"] = list(reasons)
+        if detail == "full":
+            if edge.get("source_id"):
+                entry["source_id"] = edge["source_id"]
+            if edge.get("target_id"):
+                entry["target_id"] = edge["target_id"]
+            if edge.get("callee"):
+                entry["callee"] = edge["callee"]
+        edges.append(entry)
+
+    unresolved = list(call_graph.get("unresolved_calls") or [])
+    top = Counter(u.get("callee") for u in unresolved).most_common(15)
+    unresolved_summary = {
+        "count": call_graph.get("unresolved_count", len(unresolved)),
+        "by_reason": dict(call_graph.get("resolution_reason_counts") or {}),
+        "top_callees": [list(pair) for pair in top],
+    }
+
+    # Full edge list is huge; default paging applies. Pass limit=None for the
+    # complete compact projection (section-2 size targets).
+    window, page = apply_page(
+        edges, limit=limit, cursor=cursor, snapshot=None, unbounded=(limit is None)
+    )
+    out = {
+        "tool": "ue_references",
+        "kind": "call_graph",
+        "edges": window,
+        "unresolved_summary": unresolved_summary,
+        "page": page,
+        "hint": "detail=full or filter by symbol to list unresolved call sites",
+        "status": _status_from_validation(document),
+    }
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "call_graph", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        out = apply_byte_budget(
+            out, list_keys=("edges",), max_bytes=max_bytes, page_offset=offset
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Project overview (assembled input, not a single CLI schema)
+# ---------------------------------------------------------------------------
+
+def project_overview(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    """Project an already-assembled overview document.
+
+    Expected keys (any subset): project, engine_association, modules,
+    plugins_declared / Plugins, targets / items, build_rules, local_plugins,
+    editor, validation, limits.
+    """
+    modules_in = document.get("modules") or []
+    modules = []
+    for mod in modules_in:
+        if isinstance(mod, Mapping):
+            modules.append({
+                "name": mod.get("name", mod.get("Name")),
+                "type": mod.get("type", mod.get("Type")),
+            })
+
+    plugins_declared = document.get("plugins_declared")
+    if plugins_declared is None and document.get("Plugins") is not None:
+        plugins = list(document.get("Plugins") or [])
+        plugins_declared = {
+            "total": len(plugins),
+            "enabled": sum(1 for p in plugins if p.get("Enabled")),
+            "disabled": [p.get("Name") for p in plugins if not p.get("Enabled")],
+        }
+
+    targets_in = document.get("targets") or document.get("items") or []
+    targets = []
+    for item in targets_in:
+        if not isinstance(item, Mapping):
+            continue
+        targets.append({
+            "name": item.get("name"),
+            "type": item.get("type", item.get("target_type")),
+            "modules": item.get("modules", item.get("extra_module_names")),
+        })
+
+    out: dict[str, Any] = {
+        "tool": "ue_project_overview",
+        "project": document.get("project") or document.get("FileVersion") and document.get("project"),
+        "engine_association": document.get("engine_association") or document.get("EngineAssociation"),
+        "modules": modules,
+        "plugins_declared": plugins_declared,
+        "targets": targets,
+        "build_rules": list(document.get("build_rules") or []),
+        "local_plugins": list(document.get("local_plugins") or []),
+        "editor": document.get("editor") or {"sessions": "not probed"},
+        "status": _status_from_validation(document) if document.get("validation") else "ok",
+    }
+    # Prefer explicit project filename when provided.
+    if document.get("project"):
+        out["project"] = document["project"]
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "project_overview", inline_limits=inline_limits)
+    return out
