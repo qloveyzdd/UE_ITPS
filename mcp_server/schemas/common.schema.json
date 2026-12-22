@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ue-itps:mcp-schema:common",
+  "title": "UE ITPS MCP compact output shared definitions",
+  "description": "Missing fields mean default or empty values (design 4.1). Locations are project-relative file or file:line.",
+  "$defs": {
+    "status": { "enum": ["ok", "warning", "error"] },
+    "limits_ref": { "type": "string", "pattern": "^ue_itps\\.limits/v1#" },
+    "location": { "type": "string", "minLength": 1 },
+    "page": {
+      "type": "object",
+      "properties": {
+        "returned": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "next_cursor": { "type": "string" },
+        "lists": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["returned", "total"],
+            "properties": {
+              "returned": { "type": "integer", "minimum": 0 },
+              "total": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "warning_group": {
+      "type": "object",
+      "required": ["severity", "code", "count"],
+      "properties": {
+        "severity": { "type": ["string", "null"] },
+        "code": { "type": ["string", "null"] },
+        "count": { "type": "integer", "minimum": 1 },
+        "examples": { "type": "array", "maxItems": 2 }
+      },
+      "additionalProperties": true
+    },
+    "error": {
+      "type": "object",
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["kind", "code", "message"],
+          "properties": {
+            "kind": { "type": "string" },
+            "code": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        },
+        "hint": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

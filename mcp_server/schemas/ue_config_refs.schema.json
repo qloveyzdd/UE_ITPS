@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ue-itps:mcp-schema:ue_config_refs",
+  "title": "ue_config_refs compact output",
+  "type": "object",
+  "required": ["tool", "status"],
+  "properties": {
+    "tool": { "const": "ue_config_refs" },
+    "filters": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "config_files": { "type": "integer" },
+        "declarations": { "type": "integer" },
+        "declarations_with_references": { "type": "integer" },
+        "references_by_kind": { "type": "object" },
+        "files_with_references": { "type": "integer" },
+        "top_files": { "type": "array", "items": { "type": "array" } }
+      }
+    },
+    "primary_asset_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string" },
+          "op": { "type": "string" },
+          "at": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" }
+        }
+      }
+    },
+    "declarations_total": { "type": "integer" },
+    "matched": { "type": "integer" },
+    "declarations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "at"],
+        "properties": {
+          "key": { "type": "string" },
+          "refs": { "type": "array" },
+          "kind": { "enum": ["asset", "class", "gameplay_tag"] },
+          "value": { "type": "string" },
+          "at": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" }
+        }
+      }
+    },
+    "config_files": { "type": "array", "items": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" } },
+    "config_files_total": { "type": "integer" },
+    "hint": { "type": "string" },
+    "page": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/page" },
+    "truncated": { "type": "boolean" },
+    "status": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/status" },
+    "warnings": { "type": "array", "items": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/warning_group" } },
+    "limits_ref": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/limits_ref" },
+    "limits": { "type": "object" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ue-itps:mcp-schema:ue_project_overview",
+  "title": "ue_project_overview compact output",
+  "type": "object",
+  "required": ["tool", "project", "engine", "status"],
+  "properties": {
+    "tool": { "const": "ue_project_overview" },
+    "project": { "type": "string" },
+    "engine_association": { "type": "string" },
+    "engine": {
+      "type": "object",
+      "required": ["resolution"],
+      "properties": {
+        "resolution": { "enum": ["resolved", "unresolved", "ambiguous"] },
+        "version": { "type": "string" }
+      }
+    },
+    "summary": { "type": "object" },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "build_rules": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" },
+          "build_rules_candidates": { "type": "array", "items": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" } }
+        }
+      }
+    },
+    "plugins_declared": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "integer" },
+        "enabled": { "type": "integer" },
+        "disabled": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "modules": { "type": "array", "items": { "type": "string" } },
+          "at": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" }
+        }
+      }
+    },
+    "module": { "type": "object" },
+    "editor": { "type": "object" },
+    "build_rules": { "type": "array", "items": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" } },
+    "local_plugins": { "type": "array", "items": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/location" } },
+    "page": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/page" },
+    "truncated": { "type": "boolean" },
+    "status": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/status" },
+    "warnings": { "type": "array", "items": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/warning_group" } },
+    "limits_ref": { "$ref": "urn:ue-itps:mcp-schema:common#/$defs/limits_ref" },
+    "limits": { "type": "object" }
+  },
+  "additionalProperties": false
+}
