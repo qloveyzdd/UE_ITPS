@@ -7,6 +7,7 @@ from .encode import omit_empty
 from .projectors import (
     project_config_graph,
     project_dependencies,
+    project_editor_assets,
     project_gameplay_messages,
     project_knowledge_query,
     project_overview,
@@ -76,6 +77,20 @@ def project(
         )
     elif schema == "ue_analyze_cxx_dependencies":
         raw = project_dependencies(
+            document,
+            detail=detail,
+            limit=limit,
+            cursor=cursor,
+            max_bytes=max_bytes,
+            inline_limits=limits,
+            warnings=warnings,
+        )
+    elif (
+        schema.startswith("ue_editor_")
+        or document.get("evidence_source") == "editor_live"
+        or document.get("tool") == "ue_editor_assets"
+    ):
+        raw = project_editor_assets(
             document,
             detail=detail,
             limit=limit,

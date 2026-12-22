@@ -67,6 +67,14 @@ _LIMITS: dict[str, dict[str, Any]] = {
             "multiple same-name definitions are listed; none are chosen silently",
         ],
     },
+    f"{CATALOG_VERSION}#editor_assets": {
+        "responsibility": "Live Editor Blueprint/asset evidence with locatable asset paths.",
+        "boundaries": [
+            "Editor evidence is not runtime behavior",
+            "binary assets locate to asset/graph/node/property, not source lines",
+            "dirty packages mean the live Editor may differ from committed files",
+        ],
+    },
 }
 
 

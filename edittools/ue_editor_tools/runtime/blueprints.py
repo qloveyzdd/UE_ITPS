@@ -5,7 +5,7 @@ from typing import Any
 
 import unreal
 
-from editor_toolset.toolsets.blueprint import BlueprintTools, _get_node_type_id
+from . import blueprint_access
 
 from ue_editor_tools.identifiers import stable_fact_id
 from ue_editor_tools.value_refs import normalize_object_path
@@ -154,7 +154,7 @@ def _node_symbol(node: Any) -> dict[str, Any] | None:
         node_class = node.get_class().get_name()
     except Exception:
         pass
-    type_id = str(_get_node_type_id(node))
+    type_id = str(blueprint_access.get_node_type_id(node))
     title = str(node.get_node_title())
     reference_field = next(
         (
@@ -299,7 +299,7 @@ def serialize_node(node: Any, *, graph_path: str = "", asset_path: str = "") -> 
         "class": node.get_class().get_name(),
         "class_path": node.get_class().get_path_name(),
         "title": node.get_node_title(),
-        "type_id": str(_get_node_type_id(node)),
+        "type_id": str(blueprint_access.get_node_type_id(node)),
         "position": {"x": int(position.x), "y": int(position.y)},
         "pins": pins,
         "symbol": _node_symbol(node),
@@ -326,14 +326,14 @@ def inspect_blueprint(
     max_nodes: int = 0,
 ) -> dict[str, Any]:
     blueprint = _load_blueprint(asset_path)
-    graphs = BlueprintTools.list_graphs(blueprint)
+    graphs = blueprint_access.list_graphs(blueprint)
     if graph_name:
         graphs = [graph for graph in graphs if graph.get_name() == graph_name]
         if not graphs:
             raise ValueError(f"Blueprint {asset_path} has no graph named {graph_name}")
     graph_rows = []
     for graph in sorted(graphs, key=lambda value: value.get_name().casefold()):
-        nodes = BlueprintTools.find_nodes(graph, title=title_filter)
+        nodes = blueprint_access.find_nodes(graph, title=title_filter)
         total = len(nodes)
         if max_nodes > 0:
             nodes = nodes[:max_nodes]

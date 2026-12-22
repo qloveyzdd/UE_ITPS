@@ -1588,3 +1588,254 @@ def project_overview(
         out["warnings"] = grouped
     _attach_limits(out, document, "project_overview", inline_limits=inline_limits)
     return out
+
+# ---------------------------------------------------------------------------
+# Editor assets (live Editor evidence)
+# ---------------------------------------------------------------------------
+
+_EDITOR_SCHEMAS = {
+    "ue_editor_inspect_blueprint",
+    "ue_editor_find_blueprint_references",
+    "ue_editor_scan_blueprint_structure",
+    "ue_editor_export_asset_graph",
+    "ue_editor_scan_data_tables",
+    "ue_editor_scan_data_assets",
+    "ue_editor_scan_primary_assets",
+    "ue_editor_scan_level_actors",
+    "ue_editor_scan_gameplay_messages",
+}
+
+
+def _editor_identity(document: Mapping[str, Any]) -> dict[str, Any]:
+    editor = document.get("editor") or {}
+    out: dict[str, Any] = {}
+    for key in ("node_id", "project", "project_root", "engine_version", "user"):
+        if editor.get(key) not in (None, ""):
+            out[key if key != "project_root" else "project"] = editor.get(key)
+    # Prefer explicit project_root naming when present.
+    if editor.get("project_root"):
+        out["project"] = editor.get("project_root")
+    if editor.get("node_id"):
+        out["node_id"] = editor.get("node_id")
+    if editor.get("engine_version"):
+        out["engine_version"] = editor.get("engine_version")
+    return out
+
+
+def _asset_loc(asset: str | None, *, graph: str | None = None, node: str | None = None, prop: str | None = None) -> str | None:
+    if not asset:
+        return None
+    parts = [str(asset)]
+    if graph:
+        parts.append(str(graph))
+    if node:
+        parts.append(str(node))
+    if prop:
+        parts.append(str(prop))
+    return "/".join(parts) if len(parts) == 1 else " :: ".join(parts)
+
+
+def project_editor_assets(
+    document: Mapping[str, Any],
+    *,
+    detail: str = "compact",
+    limit: int | None = None,
+    cursor: str | None = None,
+    max_bytes: int | None = None,
+    inline_limits: bool = False,
+    warnings: str = "grouped",
+) -> dict[str, Any]:
+    """Compact projection for live Editor scan documents (design 3.6, 1.1)."""
+    schema = str(document.get("schema_version") or "")
+    kind = str(document.get("kind") or "")
+    items: list[dict[str, Any]] = []
+
+    if schema == "ue_editor_inspect_blueprint" or kind == "blueprint":
+        asset = document.get("asset")
+        for graph in document.get("graphs") or []:
+            graph_name = graph.get("name")
+            for node in graph.get("nodes") or []:
+                item = {
+                    "asset": asset,
+                    "graph": graph_name,
+                    "node": node.get("title") or node.get("class"),
+                    "at": _asset_loc(asset, graph=graph_name, node=node.get("title") or node.get("object_path")),
+                }
+                if detail == "full" and node.get("object_path"):
+                    item["object_path"] = node.get("object_path")
+                items.append(item)
+            if not graph.get("nodes"):
+                items.append(
+                    {
+                        "asset": asset,
+                        "graph": graph_name,
+                        "at": _asset_loc(asset, graph=graph_name),
+                        "node_count": graph.get("node_count"),
+                    }
+                )
+        if not items and asset:
+            items.append({"asset": asset, "at": str(asset)})
+
+    elif schema == "ue_editor_find_blueprint_references" or kind == "blueprint_references":
+        for match in document.get("matches") or document.get("references") or []:
+            asset = match.get("asset") or match.get("blueprint")
+            items.append(
+                {
+                    "asset": asset,
+                    "target": match.get("target"),
+                    "graph": match.get("graph"),
+                    "node": match.get("node") or match.get("title"),
+                    "field": match.get("field") or match.get("property"),
+                    "at": _asset_loc(
+                        asset,
+                        graph=match.get("graph"),
+                        node=match.get("node") or match.get("title"),
+                        prop=match.get("field") or match.get("property"),
+                    ),
+                }
+            )
+
+    elif schema == "ue_editor_scan_blueprint_structure" or kind == "blueprint_structure":
+        for bp in document.get("blueprints") or []:
+            asset = bp.get("asset")
+            base = {
+                "asset": asset,
+                "at": str(asset) if asset else None,
+                "parent": (bp.get("parent_class") or bp.get("parent")),
+                "graph_count": len(bp.get("graphs") or []),
+                "variable_count": len(bp.get("variables") or []),
+                "reference_count": len(bp.get("references") or []),
+            }
+            if detail == "full":
+                base["graphs"] = [
+                    {"name": g.get("name"), "node_count": g.get("node_count")}
+                    for g in (bp.get("graphs") or [])[:20]
+                ]
+            items.append(base)
+
+    elif schema == "ue_editor_export_asset_graph" or kind == "asset_graph":
+        for row in document.get("packages") or []:
+            package = row.get("package") or row.get("asset")
+            deps = row.get("dependencies") or {}
+            dep_count = sum(len(v or []) for v in deps.values()) if isinstance(deps, dict) else 0
+            items.append(
+                {
+                    "asset": package,
+                    "class": row.get("class") or row.get("asset_class"),
+                    "at": str(package) if package else None,
+                    "dependency_count": dep_count,
+                }
+            )
+
+    elif schema == "ue_editor_scan_data_tables" or kind == "data_table":
+        for table in document.get("data_tables") or []:
+            asset = table.get("asset")
+            rows = table.get("rows") or table.get("row_names") or []
+            items.append(
+                {
+                    "asset": asset,
+                    "at": str(asset) if asset else None,
+                    "row_count": table.get("row_count") or len(rows),
+                    "struct": table.get("row_struct") or table.get("struct"),
+                }
+            )
+            if detail == "full":
+                for row in list(rows)[:20]:
+                    if isinstance(row, Mapping):
+                        items.append(
+                            {
+                                "asset": asset,
+                                "row": row.get("name") or row.get("row_name"),
+                                "at": _asset_loc(asset, prop=str(row.get("name") or row.get("row_name") or "")),
+                            }
+                        )
+
+    elif schema == "ue_editor_scan_data_assets" or kind == "data_asset":
+        for asset_row in document.get("data_assets") or []:
+            asset = asset_row.get("asset")
+            for prop in asset_row.get("properties") or asset_row.get("values") or []:
+                if isinstance(prop, Mapping):
+                    name = prop.get("name") or prop.get("property")
+                    items.append(
+                        {
+                            "asset": asset,
+                            "property": name,
+                            "at": _asset_loc(asset, prop=name),
+                        }
+                    )
+                else:
+                    items.append({"asset": asset, "property": str(prop), "at": _asset_loc(asset, prop=str(prop))})
+            if not (asset_row.get("properties") or asset_row.get("values")):
+                items.append({"asset": asset, "at": str(asset) if asset else None})
+
+    elif schema == "ue_editor_scan_primary_assets" or kind == "primary_assets":
+        for row in document.get("primary_assets") or document.get("assets") or []:
+            items.append(
+                {
+                    "type": row.get("primary_asset_type") or row.get("type"),
+                    "name": row.get("primary_asset_name") or row.get("name"),
+                    "asset": row.get("asset") or row.get("package"),
+                    "at": str(row.get("asset") or row.get("package") or ""),
+                }
+            )
+
+    elif schema == "ue_editor_scan_level_actors" or kind == "level_actors":
+        world = document.get("world") or document.get("map") or document.get("level")
+        for actor in document.get("actors") or []:
+            name = actor.get("name") or actor.get("actor") or actor.get("label")
+            items.append(
+                {
+                    "actor": name,
+                    "class": actor.get("class") or actor.get("class_path"),
+                    "at": _asset_loc(str(world) if world else "Level", node=name),
+                }
+            )
+
+    elif schema == "ue_editor_scan_gameplay_messages":
+        for op in document.get("operations") or []:
+            channel = op.get("channel") or {}
+            items.append(
+                {
+                    "operation": op.get("operation"),
+                    "channel": channel.get("tag") or channel.get("expression"),
+                    "asset": op.get("asset"),
+                    "graph": op.get("graph"),
+                    "node": op.get("node"),
+                    "at": _asset_loc(op.get("asset"), graph=op.get("graph"), node=op.get("node")),
+                }
+            )
+
+    snapshot = None
+    window, page = apply_page(
+        items,
+        limit=limit,
+        cursor=cursor,
+        snapshot=snapshot,
+        unbounded=(limit is None),
+    )
+    out: dict[str, Any] = {
+        "tool": "ue_editor_assets",
+        "kind": kind or schema.replace("ue_editor_", ""),
+        "evidence_source": document.get("evidence_source") or "editor_live",
+        "editor": _editor_identity(document),
+        "items": window,
+        "page": page,
+        "status": _status_from_validation(document),
+    }
+    if document.get("unavailable"):
+        out["unavailable"] = document.get("unavailable")
+    if document.get("capabilities"):
+        out["capabilities"] = document.get("capabilities")
+    dirty = (document.get("editor_state") or {}).get("dirty_packages") or []
+    if dirty:
+        out["dirty_packages"] = len(dirty) if detail != "full" else dirty
+    grouped = _warnings(document, mode=warnings)
+    if grouped:
+        out["warnings"] = grouped
+    _attach_limits(out, document, "editor_assets", inline_limits=inline_limits)
+    if max_bytes is not None:
+        offset, _ = decode_cursor(cursor)
+        return apply_byte_budget(
+            out, list_keys=("items",), max_bytes=max_bytes, snapshot=snapshot, page_offset=offset
+        )
+    return out

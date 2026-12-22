@@ -296,6 +296,7 @@ class StdioProtocolTests(unittest.TestCase):
             sorted(t.name for t in tools.tools),
             [
                 "ue_config_refs",
+                "ue_editor_assets",
                 "ue_graph_build",
                 "ue_graph_query",
                 "ue_message_flow",

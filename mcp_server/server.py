@@ -16,6 +16,7 @@ from . import __version__
 from .context import ServerConfig
 from .errors import ToolInputError, ToolOutcome
 from .tools.config_refs import run_config_refs
+from .tools.editor_assets import run_editor_assets
 from .tools.graph_build import run_graph_build
 from .tools.graph_query import run_graph_query
 from .tools.message_flow import run_message_flow
@@ -248,7 +249,7 @@ def create_server(config: ServerConfig):
         ] = None,
         editor: Annotated[
             str | None,
-            Field(description="Live Editor scan (M4). M3 returns editor-unavailable."),
+            Field(description='"live" or Editor node_id for live scans; omit to use offline sources / editor_evidence only.'),
         ] = None,
         allow_dirty: Annotated[bool, Field(description="Allow merging Editor evidence that has dirty packages.")] = False,
         compare_with: Annotated[str | None, Field(description="Optional previous graph_id to diff against.")] = None,
@@ -387,7 +388,8 @@ def create_server(config: ServerConfig):
         name="ue_message_flow",
         description=(
             "C++ Gameplay Message publish/subscribe/unsubscribe sites by channel. "
-            "M3 is offline C++ only; Editor Blueprint merging is M4."
+            "Pass include_editor=true to merge live Blueprint message scans; "
+            "tags=true returns Editor tag list/referencers when available."
         ),
         annotations=read_only,
         structured_output=False,
@@ -395,9 +397,9 @@ def create_server(config: ServerConfig):
     def ue_message_flow(
         project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
         channel: Annotated[str | None, Field(description="Gameplay Tag or prefix filter.")] = None,
-        include_editor: Annotated[bool, Field(description="Merge Editor Blueprint messages (M4).")] = False,
-        node_id: Annotated[str | None, Field(description="Editor session node_id (M4).")] = None,
-        tags: Annotated[bool, Field(description="Also list channels/tags observed in the C++ scan.")] = False,
+        include_editor: Annotated[bool, Field(description="Merge live Editor Blueprint Gameplay Message sites.")] = False,
+        node_id: Annotated[str | None, Field(description="Editor session node_id; required when several sessions match.")] = None,
+        tags: Annotated[bool, Field(description="Also return Gameplay Tags / referencers (Editor when include_editor, else C++ channels).")] = False,
         detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
         limit: Annotated[int | None, Field(ge=1, le=200)] = None,
         cursor: Annotated[str | None, Field(description="next_cursor from a previous page.")] = None,
@@ -415,6 +417,75 @@ def create_server(config: ServerConfig):
                 include_editor=include_editor,
                 node_id=node_id,
                 tags=tags,
+                detail=detail,
+                limit=limit,
+                cursor=cursor,
+                max_bytes=max_bytes,
+                limits=limits,
+                warnings=warnings,
+                format=format,
+            ),
+        )
+
+
+    @server.tool(
+        name="ue_editor_assets",
+        description=(
+            "Live Editor evidence: Blueprint structure/references, asset dependencies, "
+            "DataTable/DataAsset/Primary Asset, and level actors. Locates facts to "
+            "asset/graph/node/property. Requires a running Editor with Python Remote "
+            "Execution. Results are cached for ue_graph_build editor_evidence."
+        ),
+        annotations=read_only,
+        structured_output=False,
+    )
+    def ue_editor_assets(
+        kind: Annotated[
+            Literal[
+                "blueprint",
+                "blueprint_references",
+                "blueprint_structure",
+                "asset_graph",
+                "data_table",
+                "data_asset",
+                "primary_assets",
+                "level_actors",
+            ],
+            Field(description="Which Editor scan to run."),
+        ],
+        project: Annotated[str | None, Field(description=".uproject path; defaults to the server --project.")] = None,
+        node_id: Annotated[str | None, Field(description="Editor session node_id; required when several sessions match.")] = None,
+        asset: Annotated[str | list[str] | None, Field(description="Asset package path filter.")] = None,
+        target: Annotated[str | list[str] | None, Field(description="Symbol/object path targets (blueprint_references).")] = None,
+        root: Annotated[str | list[str] | None, Field(description="Content root filter, e.g. /Game.")] = None,
+        class_name: Annotated[str | list[str] | None, Field(description="Asset or actor class filter.", alias="class")] = None,
+        graph: Annotated[str | None, Field(description="Blueprint graph name filter (blueprint).")] = None,
+        property_name: Annotated[str | list[str] | None, Field(description="DataAsset property names.", alias="property")] = None,
+        include_values: Annotated[bool, Field(description="Include DataTable row values.")] = False,
+        max_actors: Annotated[int | None, Field(ge=0, description="Cap level_actors results; 0 means no cap.")] = None,
+        detail: Annotated[Detail | None, Field(description="summary, compact or full.")] = None,
+        limit: Annotated[int | None, Field(ge=1, le=200)] = None,
+        cursor: Annotated[str | None, Field(description="next_cursor from a previous page.")] = None,
+        max_bytes: Annotated[int | None, Field(ge=256, le=65536)] = None,
+        limits: Annotated[bool, Field(description="Inline full limits instead of limits_ref.")] = False,
+        warnings: Warnings = "grouped",
+        format: Format = "compact",
+    ):
+        return _dispatch(
+            run_editor_assets,
+            config,
+            dict(
+                project=project,
+                kind=kind,
+                node_id=node_id,
+                asset=asset,
+                target=target,
+                root=root,
+                class_name=class_name,
+                graph=graph,
+                property_name=property_name,
+                include_values=include_values,
+                max_actors=max_actors,
                 detail=detail,
                 limit=limit,
                 cursor=cursor,

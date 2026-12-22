@@ -4,6 +4,8 @@ from typing import Any
 
 import unreal
 
+from .capabilities import probe_capabilities
+
 
 def _package_names(values: Any) -> list[str]:
     names: list[str] = []
@@ -28,15 +30,12 @@ def dirty_packages() -> list[str]:
 
 
 def editor_state() -> dict[str, Any]:
+    capabilities = probe_capabilities()
     return {
         "engine_version": unreal.SystemLibrary.get_engine_version(),
         "project_dir": unreal.Paths.convert_relative_path_to_full(
             unreal.Paths.project_dir()
-        ).replace("\\", "/"),
+        ).replace(chr(92), "/"),
         "dirty_packages": dirty_packages(),
-        "capabilities": {
-            "toolset_registry": hasattr(unreal, "ToolsetRegistry"),
-            "gameplay_tags_toolset": hasattr(unreal, "GameplayTagsToolset"),
-            "blueprint_graph_editor": hasattr(unreal, "BlueprintGraphEditor"),
-        },
+        "capabilities": capabilities,
     }

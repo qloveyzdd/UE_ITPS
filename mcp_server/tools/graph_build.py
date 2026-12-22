@@ -31,6 +31,7 @@ from ..analysis import (
 )
 from ..cache import fingerprint_paths, fingerprint_payload, project_cache_key
 from ..context import ServerConfig, resolve_allow_path, resolve_project_argument
+from ..editor_access import live_editor_evidence_for_graph
 from ..errors import ToolInputError, ToolOutcome
 
 SCHEMA_VERSION = "ue_build_knowledge_graph"
@@ -112,13 +113,11 @@ def run_graph_build(
 ) -> ToolOutcome:
     del detail, limit, cursor  # build returns a summary; paging is unused
     project_file = resolve_project_argument(config, project)
+    live_editor_docs: list[tuple[str, dict[str, Any]]] = []
     if editor not in (None, ""):
-        raise ToolInputError(
-            "live Editor scanning is not available in M3; pass saved editor_evidence JSON paths, "
-            "or wait for M4 ue_editor_assets",
-            kind="input",
-            code="editor-unavailable",
-            hint="Use editor_evidence with exported ue_editor_* JSON, or omit editor.",
+        live_editor_docs = live_editor_evidence_for_graph(
+            project_file=project_file,
+            editor=str(editor),
         )
     wanted = list(sources) if sources else list(DEFAULT_SOURCES)
     unknown = [name for name in wanted if name not in SOURCE_LOADERS]
@@ -150,6 +149,8 @@ def run_graph_build(
         fingerprint_parts.append(f"{name}:{fingerprint}")
 
     editor_docs = _load_editor_evidence(config, editor_evidence)
+    if live_editor_docs:
+        editor_docs = list(editor_docs) + list(live_editor_docs)
     for path, document in editor_docs:
         loaded.append((path, document))
         source_meta.append(
@@ -160,9 +161,27 @@ def run_graph_build(
             }
         )
     if editor_docs:
-        fingerprint_parts.append(
-            "editor:" + fingerprint_paths([Path(path) for path, _ in editor_docs])
-        )
+        file_paths = [Path(path) for path, _ in editor_docs if not str(path).startswith("live:")]
+        live_fps = [
+            fingerprint_payload(
+                {
+                    "path": path,
+                    "schema_version": document.get("schema_version"),
+                    "kind": document.get("kind"),
+                    "evidence_source": document.get("evidence_source"),
+                    "editor": (document.get("editor") or {}).get("node_id"),
+                }
+            )
+            for path, document in editor_docs
+            if str(path).startswith("live:")
+        ]
+        parts = []
+        if file_paths:
+            parts.append(fingerprint_paths(file_paths))
+        if live_fps:
+            parts.append("live:" + ",".join(sorted(live_fps)))
+        if parts:
+            fingerprint_parts.append("editor:" + "+".join(parts))
 
     fingerprint = fingerprint_payload(
         {"project": str(project_file.resolve()), "parts": fingerprint_parts, "allow_dirty": allow_dirty}

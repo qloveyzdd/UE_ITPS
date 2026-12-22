@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from editor_toolset.toolsets.blueprint import BlueprintTools
+from . import blueprint_access
 import unreal
 
 from .blueprints import _load_blueprint, serialize_node
@@ -193,13 +193,13 @@ def inspect_blueprint_structure(asset_path: str) -> dict[str, Any]:
     references: list[dict[str, Any]] = []
     observed_references: list[dict[str, Any]] = []
     for graph in sorted(
-        BlueprintTools.list_graphs(blueprint),
+        blueprint_access.list_graphs(blueprint),
         key=lambda item: item.get_name().casefold(),
     ):
         graph_path = graph.get_path_name()
         nodes = [
             serialize_node(node, graph_path=graph_path, asset_path=asset_path)
-            for node in BlueprintTools.find_nodes(graph)
+            for node in blueprint_access.find_nodes(graph)
         ]
         projection = project_blueprint_nodes(nodes)
         semantic_paths = {
