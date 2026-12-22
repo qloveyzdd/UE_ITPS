@@ -107,7 +107,7 @@ def run_references(
     unknown = [k for k in wanted_kinds if k not in KIND_MAP]
     if unknown:
         raise ToolInputError(
-            f"unknown kinds: {", ".join(unknown)}",
+            f"unknown kinds: {', '.join(unknown)}",
             kind="argument",
             code="argument-error",
             hint="allowed: " + ", ".join(KIND_MAP),
