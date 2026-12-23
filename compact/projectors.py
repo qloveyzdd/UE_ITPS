@@ -5,6 +5,8 @@ dict. Defaults / empty values are omitted by the caller via omit_empty.
 """
 from __future__ import annotations
 
+import re
+
 from collections import Counter, OrderedDict
 from typing import Any, Mapping, Sequence
 
@@ -1711,6 +1713,105 @@ def _asset_loc(asset: str | None, *, graph: str | None = None, node: str | None 
 
 
 
+
+_OPAQUE_EDITOR_STRUCT_RE = re.compile(r"<Struct\s+'[^']+'\s*\(0x[0-9A-Fa-f]+\)")
+
+_CONTAINER_TAG_UNREADABLE = (
+    "gameplay tag names inside this container are not exposed by the "
+    "Unreal Python wrapper for this value"
+)
+
+
+def _is_opaque_editor_text(value: Any) -> bool:
+    return isinstance(value, str) and (
+        value.startswith("<Struct ") or bool(_OPAQUE_EDITOR_STRUCT_RE.search(value))
+    )
+
+
+def _snake_editor_name(name: str) -> str:
+    out: list[str] = []
+    for index, char in enumerate(name):
+        if char.isupper() and index and (
+            name[index - 1].islower()
+            or (index + 1 < len(name) and name[index + 1].islower())
+        ):
+            out.append("_")
+        out.append(char.lower())
+    return "".join(out)
+
+
+def _drop_equal_editor_duplicates(props: dict[str, Any]) -> dict[str, Any]:
+    """Drop PascalCase keys that repeat a snake_case key with the same value."""
+    groups: dict[str, list[str]] = {}
+    for name in props:
+        groups.setdefault(_snake_editor_name(str(name)).casefold(), []).append(name)
+    drop: set[str] = set()
+    for names in groups.values():
+        if len(names) < 2:
+            continue
+        snake = [n for n in names if n == _snake_editor_name(n)]
+        keep = snake[0] if snake else names[0]
+        for other in names:
+            if other != keep and props[other] == props[keep]:
+                drop.add(other)
+    if not drop:
+        return props
+    return {name: item for name, item in props.items() if name not in drop}
+
+
+def _compact_editor_tag_container(value: Mapping[str, Any]) -> Any:
+    tags: list[Any] = []
+    unread = int(value.get("unavailable_count") or 0)
+    for tag in value.get("tags") or []:
+        if isinstance(tag, Mapping):
+            if tag.get("kind") == "gameplay_tag" and not _is_opaque_editor_text(tag.get("tag")):
+                tags.append(tag.get("tag"))
+            else:
+                unread += 1
+            continue
+        if _is_opaque_editor_text(tag):
+            unread += 1
+            continue
+        tags.append(tag)
+    if unread and not tags:
+        out: dict[str, Any] = {
+            "unavailable": True,
+            "reason": str(value.get("unavailable_reason") or _CONTAINER_TAG_UNREADABLE),
+            "tag_count": unread,
+        }
+        if value.get("type"):
+            out["type"] = value.get("type")
+        return out
+    if unread:
+        return {
+            "tags": tags,
+            "unavailable_count": unread,
+            "reason": str(value.get("unavailable_reason") or _CONTAINER_TAG_UNREADABLE),
+        }
+    return tags
+
+
+def _compact_editor_references(refs: Any) -> tuple[list[str], int]:
+    """Unique reference targets; opaque address strings are counted, not echoed."""
+    targets: list[str] = []
+    seen: set[str] = set()
+    opaque = 0
+    for ref in refs or []:
+        if isinstance(ref, Mapping) and ref.get("target"):
+            target = str(ref.get("target"))
+        elif isinstance(ref, str):
+            target = ref
+        else:
+            continue
+        if _is_opaque_editor_text(target):
+            opaque += 1
+            continue
+        if target not in seen:
+            seen.add(target)
+            targets.append(target)
+    return targets, opaque
+
+
 def _compact_editor_value(value, *, detail: str = "compact"):
     """Reduce a CLI serialized Editor property value for MCP compact output.
 
@@ -1734,9 +1835,15 @@ def _compact_editor_value(value, *, detail: str = "compact"):
             return out
         return path
     if kind == "gameplay_tag":
-        return value.get("tag")
+        tag = value.get("tag")
+        if _is_opaque_editor_text(tag):
+            return {
+                "unavailable": True,
+                "reason": "gameplay tag name is not exposed by the Unreal Python wrapper for this value",
+            }
+        return tag
     if kind == "gameplay_tag_container":
-        return list(value.get("tags") or [])
+        return _compact_editor_tag_container(value)
     if kind == "primary_asset_id":
         return value.get("id")
     if kind in {"string", "integer", "number", "boolean", "null", "enum"}:
@@ -1757,10 +1864,12 @@ def _compact_editor_value(value, *, detail: str = "compact"):
         return out
     if kind == "struct":
         props = value.get("properties") or {}
-        return {
-            name: _compact_editor_value(item, detail=detail)
-            for name, item in props.items()
-        }
+        return _drop_equal_editor_duplicates(
+            {
+                name: _compact_editor_value(item, detail=detail)
+                for name, item in props.items()
+            }
+        )
     if kind == "text":
         text_value = str(value.get("value") or "")
         if text_value.startswith("<Struct ") or " (0x" in text_value:
@@ -1958,14 +2067,11 @@ def project_editor_assets(
                         )
                     refs = prop.get("references") or []
                     if refs:
-                        targets = []
-                        for ref in refs:
-                            if isinstance(ref, Mapping) and ref.get("target"):
-                                targets.append(ref.get("target"))
-                            elif isinstance(ref, str):
-                                targets.append(ref)
+                        targets, opaque_refs = _compact_editor_references(refs)
                         if targets:
                             item["references"] = targets
+                        if opaque_refs:
+                            item["references_unavailable"] = opaque_refs
                     items.append(item)
                 else:
                     items.append(
@@ -2086,7 +2192,111 @@ def project_editor_assets(
     _attach_limits(out, document, "editor_assets", inline_limits=inline_limits)
     if max_bytes is not None:
         offset, _ = decode_cursor(cursor)
-        return apply_byte_budget(
+        window = list(out.get("items") or [])
+        out = apply_byte_budget(
             out, list_keys=("items",), max_bytes=max_bytes, snapshot=snapshot, page_offset=offset
         )
+        out = retain_oversized_editor_item(
+            out,
+            window,
+            max_bytes=max_bytes,
+            page_offset=offset,
+            snapshot=snapshot,
+        )
     return out
+
+
+def retain_oversized_editor_item(
+    out: dict[str, Any],
+    window: Sequence[Any],
+    *,
+    max_bytes: int | None,
+    page_offset: int = 0,
+    snapshot: str | None = None,
+) -> dict[str, Any]:
+    """Keep a smaller projection when the first item alone exceeds the budget.
+
+    The generic byte budget drops every item when the first one does not fit,
+    leaving an empty page whose next_cursor stays at the same offset. Here the
+    oversized item is replaced by a reduced projection (location first, then as
+    much value as fits) that is explicitly marked ``detail_omitted``. The cursor
+    advances past that item so paging cannot stall.
+    """
+    from .encode import size_bytes
+    from .paging import clamp_max_bytes, encode_cursor
+
+    if max_bytes is None or not window:
+        return out
+    if out.get("items"):
+        return out
+    budget = clamp_max_bytes(max_bytes)
+    first = window[0]
+    if not isinstance(first, Mapping):
+        return out
+    total = (out.get("page") or {}).get("total")
+    if not isinstance(total, int):
+        total = page_offset + len(window)
+    has_more = page_offset + 1 < total
+
+    def build(item: dict[str, Any]) -> dict[str, Any]:
+        candidate = dict(out)
+        candidate["items"] = [item]
+        page = dict(candidate.get("page") or {})
+        page["returned"] = 1
+        page["total"] = total
+        if has_more:
+            page["next_cursor"] = encode_cursor(offset=page_offset + 1, snapshot=snapshot)
+        else:
+            page.pop("next_cursor", None)
+        candidate["page"] = page
+        candidate["truncated"] = True
+        return candidate
+
+    for reduced in _reduced_editor_item_candidates(dict(first)):
+        candidate = build(reduced)
+        if size_bytes(dumps(candidate)) <= budget:
+            return candidate
+    return out
+
+
+def _reduced_editor_item_candidates(item: dict[str, Any]) -> list[dict[str, Any]]:
+    note = (
+        "item exceeds the byte budget; a reduced projection is shown and the "
+        "omitted detail is marked. Raise max_bytes or use format=cli for the full item."
+    )
+    candidates: list[dict[str, Any]] = []
+    if "references" in item:
+        without_refs = dict(item)
+        without_refs.pop("references", None)
+        without_refs["detail_omitted"] = ["references"]
+        without_refs["detail_note"] = note
+        candidates.append(without_refs)
+    location_keys = [
+        key
+        for key in (
+            "asset", "property", "at", "world", "graph", "node", "row",
+            "name", "type", "class", "operation", "channel", "target",
+        )
+        if key in item
+    ]
+    value = item.get("value")
+    if isinstance(value, Mapping) and isinstance(value.get("items"), list):
+        elements = value["items"]
+        for count in range(len(elements) - 1, 0, -1):
+            partial = {key: item[key] for key in location_keys}
+            partial["value"] = {
+                "items": elements[:count],
+                "omitted_count": len(elements) - count,
+            }
+            omitted = ["value.items"]
+            if "references" in item:
+                omitted.append("references")
+            partial["detail_omitted"] = omitted
+            partial["detail_note"] = note
+            candidates.append(partial)
+    location = {key: item[key] for key in location_keys} or dict(item)
+    omitted = [key for key in item if key not in location]
+    location["detail_omitted"] = omitted or ["detail"]
+    location["detail_note"] = note
+    candidates.append(location)
+    return candidates

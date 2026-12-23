@@ -8,6 +8,7 @@ from compact import omit_empty
 from compact import project as project_document
 from compact.encode import size_bytes
 from compact.paging import CursorStale, apply_byte_budget, decode_cursor
+from compact.projectors import retain_oversized_editor_item
 
 from ..analysis import get_cache, project_cache_key
 from ..cache import fingerprint_payload
@@ -122,6 +123,7 @@ def run_editor_assets(
     budget = 8192 if max_bytes is None else max_bytes
     if size_bytes(compact) > budget:
         offset, snapshot = decode_cursor(cursor)
+        window = list(compact.get("items") or [])
         compact = apply_byte_budget(
             compact,
             list_keys=("items",),
@@ -132,6 +134,26 @@ def run_editor_assets(
         if size_bytes(compact) > budget:
             # Even an empty page does not fit; drop optional cache metadata.
             compact.pop("editor_evidence_cache", None)
+        # Added metadata can drop the only item of a page when that item is
+        # larger than the remaining budget. Keep a reduced, explicitly marked
+        # projection instead of an empty page with a non-advancing cursor.
+        if window and not compact.get("items"):
+            compact = retain_oversized_editor_item(
+                compact,
+                window,
+                max_bytes=budget,
+                page_offset=offset,
+                snapshot=snapshot,
+            )
+            if not compact.get("items") and "editor_evidence_cache" in compact:
+                compact.pop("editor_evidence_cache", None)
+                compact = retain_oversized_editor_item(
+                    compact,
+                    window,
+                    max_bytes=budget,
+                    page_offset=offset,
+                    snapshot=snapshot,
+                )
 
     status = str((document.get("validation") or {}).get("status") or "ok")
     return ToolOutcome(

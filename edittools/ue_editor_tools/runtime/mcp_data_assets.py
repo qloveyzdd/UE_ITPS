@@ -112,6 +112,139 @@ def _read_named_property(value: Any, name: str) -> tuple[bool, Any]:
     return True, attr
 
 
+_TAG_EXPORT_RE = re.compile(r'TagName\s*=\s*"?([A-Za-z0-9_.]+)"?')
+
+_CONTAINER_UNREADABLE_REASON = (
+    "gameplay tag names inside this container are not exposed by the "
+    "Unreal Python wrapper for this value"
+)
+
+
+def _clean_tag_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    if text.startswith("<") or _OPAQUE_STRUCT_RE.search(text) or "(0x" in text:
+        return None
+    return text
+
+
+def _gameplay_tag_name(tag: Any) -> str | None:
+    """Read one GameplayTag's name, or None when no reliable name is exposed."""
+    if tag is None:
+        return None
+    if isinstance(tag, str):
+        return _clean_tag_text(tag)
+    for name in ("tag_name", "TagName"):
+        ok, item = _read_named_property(tag, name)
+        if ok:
+            text = _clean_tag_text(item)
+            if text:
+                return text
+    export = getattr(tag, "export_text", None)
+    if callable(export):
+        try:
+            text = str(export() or "")
+        except Exception:
+            text = ""
+        match = _TAG_EXPORT_RE.search(text)
+        if match:
+            return match.group(1)
+    library = getattr(unreal, "GameplayTagLibrary", None)
+    for method_name in ("get_tag_name", "get_debug_string_from_gameplay_tag"):
+        method = getattr(library, method_name, None) if library is not None else None
+        if callable(method):
+            try:
+                text = _clean_tag_text(method(tag))
+            except Exception:
+                text = None
+            if text:
+                return text
+    return None
+
+
+def _serialize_tag_container_mcp(value: Any, cli: dict[str, Any]) -> dict[str, Any]:
+    """Expand tags inside a GameplayTagContainer; never echo opaque addresses."""
+    type_name = str(cli.get("type") or type(value).__name__)
+    elements: list[Any] | None = None
+    for name in ("gameplay_tags", "GameplayTags"):
+        ok, item = _read_named_property(value, name)
+        if ok and item is not None:
+            try:
+                elements = list(item)
+                break
+            except Exception:
+                elements = None
+    names: list[str] = []
+    unread = 0
+    if elements is not None:
+        for element in elements:
+            tag = _gameplay_tag_name(element)
+            if tag:
+                names.append(tag)
+            else:
+                unread += 1
+    else:
+        cli_tags = list(cli.get("tags") or [])
+        for item in cli_tags:
+            tag = _clean_tag_text(item) if isinstance(item, str) else None
+            if tag:
+                names.append(tag)
+            else:
+                unread += 1
+    if unread:
+        # Fallback: the container's own export text lists TagName entries.
+        export = getattr(value, "export_text", None)
+        if callable(export):
+            try:
+                text = str(export() or "")
+            except Exception:
+                text = ""
+            exported = _TAG_EXPORT_RE.findall(text)
+            expected = len(elements) if elements is not None else len(cli.get("tags") or [])
+            if exported and len(exported) >= expected:
+                names = list(exported)
+                unread = 0
+    names = sorted(set(names), key=str.casefold)
+    if unread and not names:
+        return {
+            "kind": "unavailable",
+            "type": type_name,
+            "reason": _CONTAINER_UNREADABLE_REASON,
+            "tag_count": unread,
+        }
+    out: dict[str, Any] = {
+        "kind": "gameplay_tag_container",
+        "type": type_name,
+        "tags": names,
+    }
+    if unread:
+        out["unavailable_count"] = unread
+        out["unavailable_reason"] = _CONTAINER_UNREADABLE_REASON
+    return out
+
+
+def _drop_equal_case_duplicates(properties: dict[str, Any]) -> dict[str, Any]:
+    """Drop PascalCase keys that duplicate a snake_case key with an equal value."""
+    groups: dict[str, list[str]] = {}
+    for name in properties:
+        groups.setdefault(_to_snake(str(name)).casefold(), []).append(name)
+    drop: set[str] = set()
+    for names in groups.values():
+        if len(names) < 2:
+            continue
+        snake_names = [n for n in names if n == _to_snake(n)]
+        keep = snake_names[0] if snake_names else names[0]
+        for other in names:
+            if other != keep and properties[other] == properties[keep]:
+                drop.add(other)
+    if not drop:
+        return properties
+    return {name: item for name, item in properties.items() if name not in drop}
+
+
 def _expand_struct_properties(value: Any) -> dict[str, Any]:
     """Return {name: raw_value} for struct fields Unreal Python can read."""
     discovered, _ = editor_properties(value)
@@ -149,9 +282,6 @@ def serialize_value_mcp(
     cli = _cli_serialize_value(value, max_depth=max_depth, max_items=max_items)
     kind = str(cli.get("kind") or "")
     if kind in {
-        "gameplay_tag",
-        "gameplay_tag_container",
-        "object",
         "primary_asset_id",
         "enum",
         "null",
@@ -163,8 +293,25 @@ def serialize_value_mcp(
     }:
         return cli
 
+    if kind == "gameplay_tag_container":
+        return _serialize_tag_container_mcp(value, cli)
+    if kind == "gameplay_tag":
+        if _clean_tag_text(cli.get("tag")) is None and str(cli.get("tag") or ""):
+            name = _gameplay_tag_name(value)
+            if name:
+                cli = dict(cli, tag=name)
+            else:
+                return _unavailable_struct(
+                    str(cli.get("type") or type(value).__name__),
+                    reason="gameplay tag name is not exposed by the Unreal Python wrapper for this value",
+                )
+        return cli
+    if kind == "object":
+        return cli
+
     if _depth >= max_depth:
         return {"kind": "truncated", "type": type(value).__name__}
+
 
     seen = _seen if _seen is not None else set()
     identity = id(value)
@@ -249,11 +396,8 @@ def serialize_value_mcp(
         if kind == "struct" or hasattr(value, "get_editor_property"):
             fields = _expand_struct_properties(value)
             if fields:
-                selected_names = sorted(fields, key=str.casefold)[:max_items]
-                return {
-                    "kind": "struct",
-                    "type": type_name,
-                    "properties": {
+                serialized_fields = _drop_equal_case_duplicates(
+                    {
                         name: serialize_value_mcp(
                             fields[name],
                             max_depth=max_depth,
@@ -261,9 +405,17 @@ def serialize_value_mcp(
                             _depth=_depth + 1,
                             _seen=seen,
                         )
-                        for name in selected_names
+                        for name in fields
+                    }
+                )
+                selected_names = sorted(serialized_fields, key=str.casefold)[:max_items]
+                return {
+                    "kind": "struct",
+                    "type": type_name,
+                    "properties": {
+                        name: serialized_fields[name] for name in selected_names
                     },
-                    "truncated_count": max(0, len(fields) - len(selected_names)),
+                    "truncated_count": max(0, len(serialized_fields) - len(selected_names)),
                 }
             text = str(value)
             if _OPAQUE_STRUCT_RE.search(text) or kind in {"text", "struct"}:
@@ -304,13 +456,16 @@ def _serialize_property_rows(
         serialized = serialize_value_mcp(
             value, max_depth=max_depth, max_items=max_items
         )
+        serialized = _drop_equal_case_duplicates_deep(serialized)
         if not baseline_available:
             comparison = "baseline_unavailable"
         elif name not in baseline_by_name:
             comparison = "baseline_property_missing"
         else:
-            baseline = serialize_value_mcp(
-                baseline_by_name[name], max_depth=max_depth, max_items=max_items
+            baseline = _drop_equal_case_duplicates_deep(
+                serialize_value_mcp(
+                    baseline_by_name[name], max_depth=max_depth, max_items=max_items
+                )
             )
             comparison = (
                 "matches_default" if serialized == baseline else "differs_from_default"
@@ -329,6 +484,17 @@ def _serialize_property_rows(
     observed.sort(key=lambda item: str(item["path"]).casefold())
     deltas.sort(key=lambda item: str(item["path"]).casefold())
     return observed, deltas
+
+
+def _drop_equal_case_duplicates_deep(value: Any) -> Any:
+    if isinstance(value, dict):
+        value = {k: _drop_equal_case_duplicates_deep(v) for k, v in value.items()}
+        if value.get("kind") == "struct" and isinstance(value.get("properties"), dict):
+            value = dict(value, properties=_drop_equal_case_duplicates(value["properties"]))
+        return value
+    if isinstance(value, list):
+        return [_drop_equal_case_duplicates_deep(v) for v in value]
+    return value
 
 
 def _blueprint_parent_class(asset: Any) -> Any:
