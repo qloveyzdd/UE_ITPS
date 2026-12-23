@@ -161,6 +161,138 @@ def _restore_location_properties(engine: KnowledgeGraphQuery, nodes: list[dict[s
     return restored
 
 
+# Relation kinds that 4e6a932 added to the shared evidence expansion. The shared
+# implementation is kept identical to the CLI baseline; the wider expansion is
+# applied here, for the MCP compact projection only.
+_MCP_EVIDENCE_EXTRA_KINDS = frozenset({"CALLS_FUNCTION", "OVERRIDES", "DECLARES_TAG"})
+
+
+def _mcp_uncertainty_result(
+    engine: KnowledgeGraphQuery,
+    result: dict[str, Any],
+    *,
+    selectors: list[str],
+    query: str,
+    relation_kinds: list[str],
+) -> dict[str, Any]:
+    """MCP-only uncertainty view.
+
+    The CLI uncertainty ignores --relation and lists only nodes that are
+    themselves uncertain. For MCP, apply the relation filter (before the
+    max_relations cut, so filtered relations are not lost to truncation) and
+    add the endpoint nodes of the listed relations so the projection can show
+    endpoint names and locations.
+    """
+    updated = dict(result)
+    requested = set(updated.get("requested_certainties") or []) or {"candidate", "unresolved", "name_only"}
+    if relation_kinds:
+        relations = engine._matching_relations(query, kinds=relation_kinds, certainties=requested)
+        selector_values = [str(item).strip() for item in selectors if str(item).strip()]
+        if selector_values:
+            scope = set(engine._resolve_entities(selector_values))
+            relations = [
+                relation
+                for relation in relations
+                if {str(relation.get("source_id")), str(relation.get("target_id"))} & scope
+            ]
+        updated["relations"] = [
+            engine.summary.compact_relation(relation)
+            for relation in relations[: engine.summary.max_relations]
+        ]
+        updated["relation_match_count"] = len(relations)
+    nodes = [node for node in (updated.get("nodes") or []) if isinstance(node, dict)]
+    present = {str(node.get("node_id")) for node in nodes}
+    endpoint_ids = {
+        endpoint
+        for relation in updated.get("relations") or []
+        for endpoint in (str(relation.get("source_id")), str(relation.get("target_id")))
+        if endpoint in engine.summary.nodes and endpoint not in present
+    }
+    nodes.extend(
+        engine.summary.compact_node(node_id)
+        for node_id in engine.summary._sorted_node_ids(endpoint_ids)
+    )
+    updated["nodes"] = nodes
+    return updated
+
+
+def _mcp_evidence_result(
+    engine: KnowledgeGraphQuery,
+    result: dict[str, Any],
+    *,
+    selectors: list[str],
+    query: str,
+    relation_kinds: list[str],
+    certainties: list[str],
+) -> dict[str, Any]:
+    """MCP-only evidence expansion for node selectors.
+
+    The CLI evidence expansion for a node only follows DISPLAY_RELATIONS plus
+    REFERENCES / SOFT_REFERENCES, so selecting a function node whose relations
+    are CALLS_FUNCTION returns an empty page. For MCP, also expand
+    CALLS_FUNCTION / OVERRIDES / DECLARES_TAG incident to the selected nodes.
+    """
+    from ue_editor_tools.graph_summary import DISPLAY_RELATIONS
+
+    values = [str(item).strip() for item in selectors if str(item).strip()]
+    if not values and query.strip():
+        values = [query.strip()]
+    entity_ids: list[str] = []
+    for value in values:
+        if value in engine.summary.relations:
+            continue
+        entity_ids.extend(engine._resolve_entities([value]))
+    if not entity_ids:
+        return result
+    extra: list[dict[str, Any]] = []
+    for node_id in entity_ids:
+        extra.extend(
+            relation
+            for relation in engine.summary.relations_by_node.get(node_id, [])
+            if engine._relation_allowed(relation, relation_kinds, certainties)
+            and str(relation.get("kind")) in _MCP_EVIDENCE_EXTRA_KINDS
+            and str(relation.get("kind")) not in DISPLAY_RELATIONS
+            and str(relation.get("kind")) not in {"REFERENCES", "SOFT_REFERENCES"}
+        )
+    if not extra:
+        return result
+    existing_ids = {
+        str(rel.get("relation_id")) for rel in result.get("relations") or [] if rel.get("relation_id")
+    }
+    merged: dict[str, dict[str, Any]] = {}
+    for rel in extra:
+        rid = str(rel.get("relation_id") or "")
+        if rid and rid not in existing_ids:
+            merged[rid] = rel
+    if not merged:
+        return result
+    room = max(0, engine.summary.max_relations - len(existing_ids))
+    added = engine.summary._sorted_relations(merged.values())[:room]
+    if not added:
+        return result
+    relations = list(result.get("relations") or []) + [
+        engine.summary.compact_relation(relation) for relation in added
+    ]
+    evidence = list(result.get("evidence") or []) + engine._evidence_for_relations(added)
+    evidence = sorted(evidence, key=lambda item: str(item.get("evidence_id") or ""))
+    node_ids = {
+        str(node.get("node_id")) for node in result.get("nodes") or [] if isinstance(node, dict)
+    }
+    for relation in added:
+        for endpoint in (str(relation.get("source_id")), str(relation.get("target_id"))):
+            if endpoint in engine.summary.nodes:
+                node_ids.add(endpoint)
+    updated = dict(result)
+    updated["relations"] = relations
+    updated["evidence"] = evidence
+    updated["evidence_count"] = len(evidence)
+    updated["nodes"] = [
+        engine.summary.compact_node(node_id)
+        for node_id in engine.summary._sorted_node_ids(node_ids)
+    ]
+    return updated
+
+
 def _enrich_query_result(engine: KnowledgeGraphQuery, operation: str, result: dict[str, Any]) -> dict[str, Any]:
     """Attach locations and neighbor call-site evidence for MCP projection."""
     updated = dict(result)
@@ -284,9 +416,6 @@ def run_graph_query(
     except ValueError as exc:
         raise ToolInputError(str(exc), kind="argument", code="argument-error") from exc
 
-    if isinstance(result, dict):
-        result = _enrich_query_result(engine, operation, result)
-
     content = {
         "source_schema": "ue_build_knowledge_graph",
         "project": engine.project,
@@ -322,6 +451,30 @@ def run_graph_query(
         boundaries=BOUNDARIES,
     )
     projection_document = document
+    if isinstance(result, dict):
+        # MCP-only enrichment. The document returned by format="cli" stays the
+        # same as the CLI output; only the compact projection sees these fields.
+        projected_result = result
+        if operation == "uncertainty":
+            projected_result = _mcp_uncertainty_result(
+                engine,
+                projected_result,
+                selectors=selectors,
+                query=query_text,
+                relation_kinds=_as_list(relation),
+            )
+        elif operation == "evidence":
+            projected_result = _mcp_evidence_result(
+                engine,
+                projected_result,
+                selectors=selectors,
+                query=query_text,
+                relation_kinds=_as_list(relation),
+                certainties=_as_list(certainty),
+            )
+        projected_result = _enrich_query_result(engine, operation, projected_result)
+        if projected_result is not result:
+            projection_document = {**document, "result": projected_result}
     if operation == "compare" and isinstance(result, dict):
         # The source compare result lists neighbor ids only. Look the ids up in
         # the same graph so the compact view can show names and locations.

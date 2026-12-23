@@ -37,7 +37,7 @@ LYRA_ROOT = Path(
 PROTOTYPE_SIZES = {
     "scope_fn": 1220,
     "neighbors": 1036,
-    "search": 2200,
+    "search": 900,
     "uncertainty": 356,
     "messages": 6645,
     "config": 37859,

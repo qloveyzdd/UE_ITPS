@@ -1,312 +1,475 @@
 {
+  "note": "修复后（4e6a932 及之后的 CLI 契约修正）MCP 工具覆盖复核。按 location_questions.json 中每题自己的 scoring.rule 和 acceptable_coarser_answers 判定。争议的 12 题（自动分数下降的 OV01、OV02、OV03、CF02、CF04、L05、L06、L08，以及原先部分命中的 SY04、XR03、L03、L04）用修复后的 MCP 输出逐题人工复核；其余已测题沿用自动打分结果，它们与修复前一致。37 道离线题的调用计划输出在本次修正前后逐字节相同。不是 AI 答题结果。",
   "summary": {
     "tested": 37,
-    "hits": 29,
-    "partial": 8,
+    "hits": 37,
+    "partial": 0,
     "miss": 0,
-    "score": 33.0,
+    "score": 37.0,
     "max": 37
+  },
+  "by_category": {
+    "overview": {
+      "tested": 3,
+      "hit": 3,
+      "partial": 0,
+      "miss": 0,
+      "score": 3.0
+    },
+    "symbol": {
+      "tested": 4,
+      "hit": 4,
+      "partial": 0,
+      "miss": 0,
+      "score": 4.0
+    },
+    "cross_file_references": {
+      "tested": 7,
+      "hit": 7,
+      "partial": 0,
+      "miss": 0,
+      "score": 7.0
+    },
+    "messages_tags": {
+      "tested": 6,
+      "hit": 6,
+      "partial": 0,
+      "miss": 0,
+      "score": 6.0
+    },
+    "config": {
+      "tested": 7,
+      "hit": 7,
+      "partial": 0,
+      "miss": 0,
+      "score": 7.0
+    },
+    "holdout_converted": {
+      "tested": 10,
+      "hit": 10,
+      "partial": 0,
+      "miss": 0,
+      "score": 10.0
+    }
   },
   "questions": [
     {
       "id": "OV01",
       "category": "overview",
-      "score": 0.5,
-      "note": "partial exact=0 file=4/4",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：两个模块名都给出，并至少定位到 .uproject 中的声明行或对应 Build.cs，记为命中。ue_project_overview 给出 LyraGame、LyraEditor 两个模块名，以及 Source/LyraGame/LyraGame.Build.cs、Source/LyraEditor/LyraEditor.Build.cs；.uproject 只给文件名、不给声明行，但规则只要求二者之一。命中。",
       "plan_calls": 1
     },
     {
       "id": "OV02",
       "category": "overview",
-      "score": 0.5,
-      "note": "partial exact=0 file=17/17",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：列出 17 个 .uplugin 中至少 15 个，并正确区分 5 个 GameFeature 插件，记为命中。local_plugins 列出全部 17 个路径，其中 5 个位于 Plugins/GameFeatures/ 下，可由路径区分；没有不存在的插件。命中。",
       "plan_calls": 1
     },
     {
       "id": "OV03",
       "category": "overview",
-      "score": 0.5,
-      "note": "partial exact=0 file=10/10",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：列出 10 个 Target 中至少 9 个并给出文件路径记为命中。targets 列出 10 个 Target 及各自 Source/*.Target.cs 路径。命中。",
       "plan_calls": 1
     },
     {
       "id": "SY01",
       "category": "symbol",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "SY02",
       "category": "symbol",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "SY03",
       "category": "symbol",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 6 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "SY04",
       "category": "symbol",
+      "score_before": 0.5,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": true,
+      "note": "规则：给出 .h:115 记为命中；给出头文件加类型名记为部分命中。ue_symbol 的 at 为 Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h:115，即 class 声明行。命中。",
       "plan_calls": 1
     },
     {
       "id": "XR01",
       "category": "cross_file_references",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 1 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "XR02",
       "category": "cross_file_references",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 1 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "XR03",
       "category": "cross_file_references",
+      "score_before": 0.5,
       "score": 1.0,
-      "note": "all 3 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": true,
+      "note": "规则：找全 3 个必需调用点记为命中；unresolved 的调用点列为“未解析调用（调用位置已知）”也算找到。ue_references 列出 LyraPlayerState.cpp:207、GameFeatureAction_AddAbilities.cpp:219，以及标记为 r=unresolved 的 LyraEquipmentManagerComponent.cpp:93。命中。",
       "plan_calls": 1
     },
     {
       "id": "XR04",
       "category": "cross_file_references",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 2 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "XR05",
       "category": "cross_file_references",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 6 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "XR06",
       "category": "cross_file_references",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 1 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "XR07",
       "category": "cross_file_references",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 3 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "MS01",
       "category": "messages_tags",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "MS02",
       "category": "messages_tags",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 3 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "MS03",
       "category": "messages_tags",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 3 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "MS04",
       "category": "messages_tags",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "MS05",
       "category": "messages_tags",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "MS06",
       "category": "messages_tags",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "all 4 exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 2
     },
     {
       "id": "CF01",
       "category": "config",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "both exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 2
     },
     {
       "id": "CF02",
       "category": "config",
-      "score": 0.5,
-      "note": "partial exact=1 file=0/2",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：给出配置行（或 DefaultEngine.ini）并指出资产 B_LyraGameMode 记为命中。ue_config_refs 给出 Config/DefaultEngine.ini:66，refs 为 /Game/B_LyraGameMode.B_LyraGameMode_C。命中。",
       "plan_calls": 1
     },
     {
       "id": "CF03",
       "category": "config",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "CF04",
       "category": "config",
-      "score": 0.5,
-      "note": "partial exact=2 file=0/4",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：两个配置项都找到记为命中；类定义文件作为补充。两次 ue_config_refs 分别给出 Config/DefaultGame.ini:15 和 :18。命中。",
       "plan_calls": 2
     },
     {
       "id": "CF05",
       "category": "config",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "CF06",
       "category": "config",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "CF07",
       "category": "config",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 1
     },
     {
       "id": "EA01",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "EA02",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "EA03",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "EA04",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "EA05",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "EA06",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "EA07",
       "category": "editor_assets",
+      "score_before": null,
       "score": null,
-      "note": "untested editor"
+      "note": "未测：需要运行中的 Editor"
     },
     {
       "id": "L01",
       "category": "holdout_converted",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 2
     },
     {
       "id": "L02",
       "category": "holdout_converted",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "both exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 3
     },
     {
       "id": "L03",
       "category": "holdout_converted",
+      "score_before": 0.5,
       "score": 1.0,
-      "note": "hit exact=3 file=0/4",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": true,
+      "note": "规则：4 个必需位置中找到至少 3 个记为命中。精确出现 LyraHeroComponent.cpp:343、LyraAbilitySystemComponent.cpp:186、LyraAbilitySystemComponent.cpp:216 共 3 个；LyraAbilitySet.cpp:118 未出现。命中。",
       "plan_calls": 3
     },
     {
       "id": "L04",
       "category": "holdout_converted",
+      "score_before": 0.5,
       "score": 1.0,
-      "note": "both exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": true,
+      "note": "规则：配置字段 LyraPawnData.h:45 和应用位置 LyraPawnExtensionComponent.cpp:146 都找到记为命中。search TagRelationshipMapping 的 related 给出 LyraPawnData.h:45（member TagRelationshipMapping）和 LyraPawnExtensionComponent.cpp:146。命中。",
       "plan_calls": 2
     },
     {
       "id": "L05",
       "category": "holdout_converted",
-      "score": 0.5,
-      "note": "partial exact=1 file=1/2",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：找到 LyraGameplayAbility_Interact.cpp 中的 Tag 定义或使用位置，并能指出 Tag 为 Ability.Interaction.Activate，记为命中。ue_symbol TriggerInteraction 在 LyraGameplayAbility_Interact.cpp:96（以及 :103、:117）列出 TAG_Ability_Interaction_Activate 的使用位置。输出给的是宏名，点分 Tag 字符串只出现在查询参数里；宏在该文件 :18 定义为 \"Ability.Interaction.Activate\"，与修复前判为命中的依据相同。命中。",
       "plan_calls": 2
     },
     {
       "id": "L06",
       "category": "holdout_converted",
-      "score": 0.5,
-      "note": "partial exact=2 file=2/4",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：Inventory 和 Equipment 两侧的管理组件文件都找到记为命中。search InventoryList 的 related 给出 ULyraInventoryManagerComponent 的 InventoryList 字段 LyraInventoryManagerComponent.h:170；search EquipmentList 的 related 给出 ULyraEquipmentManagerComponent 的 EquipmentList 字段 LyraEquipmentManagerComponent.h:155；两个类型的 ue_symbol 也给出这两个头文件。命中。",
       "plan_calls": 4
     },
     {
       "id": "L07",
       "category": "holdout_converted",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "both exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 3
     },
     {
       "id": "L08",
       "category": "holdout_converted",
-      "score": 0.5,
-      "note": "partial exact=0 file=3/3",
+      "score_before": 1.0,
+      "score": 1.0,
+      "auto_score_in_4e6a932": 0.5,
+      "manually_reviewed": true,
+      "note": "规则：LyraGameMode.cpp 与 LyraExperienceManagerComponent 两处都找到记为命中；可接受的较粗答案就是这两个文件。ue_references OnMatchAssignmentGiven（callees）给出 LyraGameMode.cpp:297 调用 ULyraExperienceManagerComponent::SetCurrentExperience 等位置；search Experience 给出 ULyraExperienceManagerComponent，位置 Source/LyraGame/GameModes/LyraExperienceManagerComponent.h（只到文件，不到期望的 :30）。两处文件都找到。命中。",
       "plan_calls": 2
     },
     {
       "id": "L09",
       "category": "holdout_converted",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "both exact",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 3
     },
     {
       "id": "L10",
       "category": "holdout_converted",
+      "score_before": 1.0,
       "score": 1.0,
-      "note": "exact 1/1",
+      "auto_score_in_4e6a932": 1.0,
+      "manually_reviewed": false,
+      "note": "自动打分结果，与修复前一致；本次未逐题重新人工复核",
       "plan_calls": 2
     }
   ]

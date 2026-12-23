@@ -109,17 +109,29 @@ Editor 资产题（EA01–EA07）需要运行中的 Editor。本机没有运行 
 
 ## 7. 覆盖缺口修复后复测
 
-修复提交后，用与第 2 节相同的调用计划在 Lyra 5.7 镜像上重跑离线题。
+修复后，用与第 2 节相同的调用计划在 Lyra 5.7 镜像上重跑 37 道离线题。37 道题的调用计划输出，在修复提交 `4e6a932` 与之后恢复 CLI 契约的修正之间逐字节相同。
 
-原先 4 道部分命中题在相同计划下均变为命中：
+`4e6a932` 中的 [m5_coverage_rescore_after_fixes.json](m5_coverage_rescore_after_fixes.json) 曾记录自动打分结果 33.0 / 37（命中 29、部分命中 8），而本节曾写 37.0 / 37。自动打分只按期望行号是否逐字出现来判断，没有使用各题自己的 `scoring.rule`。例如 OV01–OV03 的期望位置是文件，规则也按文件或目录判定；CF02 的规则接受配置行加资产名。因此自动分数偏低。
 
-| 题号 | 修复前 | 修复后 |
-| --- | --- | --- |
-| SY04 | 0.5（`at` 为 UCLASS 行） | 1.0（`at` 为 class 行 :115） |
-| XR03 | 0.5（缺 EquipmentManager.cpp:93） | 1.0（unresolved 调用点已列出） |
-| L03 | 0.5 | 1.0（InputTag 搜索给出 Hero.cpp:343 等） |
-| L04 | 0.5 | 1.0（search related 含 PawnExtension.cpp:146） |
+本次用修复后的 MCP 输出，按 [location_questions.json](location_questions.json) 中每题自己的 `scoring.rule` 和 `acceptable_coarser_answers` 逐题复核了 12 道争议题：自动分数从 1.0 降到 0.5 的 OV01、OV02、OV03、CF02、CF04、L05、L06、L08，以及修复前部分命中的 SY04、XR03、L03、L04。问题集的期望位置没有改动。
 
-按原评分口径：修复前 **35.0 / 37**，修复后 **37.0 / 37**（仍不含 7 道 Editor 资产题）。
+| 题号 | 修复前 | 复核后 | 依据（按该题规则） |
+| --- | --- | --- | --- |
+| OV01 | 1.0 | 1.0 | 规则：两个模块名都给出，并至少定位到 `.uproject` 声明行或对应 Build.cs，记为命中。输出给出 LyraGame、LyraEditor 和两个 Build.cs 路径；`.uproject` 只给文件名 |
+| OV02 | 1.0 | 1.0 | 规则：17 个 `.uplugin` 中至少列出 15 个，并正确区分 5 个 GameFeature 插件。`local_plugins` 列出全部 17 个路径，其中 5 个在 `Plugins/GameFeatures/` 下 |
+| OV03 | 1.0 | 1.0 | 规则：10 个 Target 中至少列出 9 个并给出文件路径。输出列出 10 个 Target 及 `Source/*.Target.cs` |
+| CF02 | 1.0 | 1.0 | 规则：给出配置行（或 DefaultEngine.ini）并指出资产 B_LyraGameMode。输出为 `Config/DefaultEngine.ini:66`，refs 含 `/Game/B_LyraGameMode.B_LyraGameMode_C` |
+| CF04 | 1.0 | 1.0 | 规则：两个配置项都找到记为命中，类定义文件作为补充。输出为 `Config/DefaultGame.ini:15` 和 `:18` |
+| L05 | 1.0 | 1.0 | 规则：找到 `LyraGameplayAbility_Interact.cpp` 中的 Tag 定义或使用位置，并能指出 Tag 为 Ability.Interaction.Activate。`ue_symbol` 在 `:96` 列出 `TAG_Ability_Interaction_Activate` 的使用位置。输出给的是宏名，点分字符串只出现在查询参数中 |
+| L06 | 1.0 | 1.0 | 规则：Inventory 和 Equipment 两侧的管理组件文件都找到。search 的 related 给出 `LyraInventoryManagerComponent.h:170` 和 `LyraEquipmentManagerComponent.h:155` |
+| L08 | 1.0 | 1.0 | 规则：`LyraGameMode.cpp` 与 LyraExperienceManagerComponent 两处都找到，可接受的较粗答案就是这两个文件。`ue_references` 给出 `LyraGameMode.cpp:297` 等位置；search 给出 `LyraExperienceManagerComponent.h`（只到文件） |
+| SY04 | 0.5 | 1.0 | 规则：给出 `.h:115` 记为命中。`at` 现为 `LyraEquipmentManagerComponent.h:115`（class 行） |
+| XR03 | 0.5 | 1.0 | 规则：找全 3 个必需调用点；unresolved 调用点列出位置也算找到。3 个调用点都列出，`LyraEquipmentManagerComponent.cpp:93` 标记为 unresolved |
+| L03 | 0.5 | 1.0 | 规则：4 个必需位置中找到至少 3 个记为命中。精确出现 `LyraHeroComponent.cpp:343`、`LyraAbilitySystemComponent.cpp:186` 和 `:216`；`LyraAbilitySet.cpp:118` 仍未出现 |
+| L04 | 0.5 | 1.0 | 规则：`LyraPawnData.h:45` 和应用位置 `LyraPawnExtensionComponent.cpp:146` 都找到。search 的 related 两处都给出 |
 
-逐题数据见 [m5_coverage_rescore_after_fixes.json](m5_coverage_rescore_after_fixes.json)。该文件里自动打分器对概览等题偏严，那些题的输出仍覆盖期望文件，与修复前命中结论一致；上表以原先 4 道部分命中题的变化为准。
+12 道争议题复核后都是命中，没有仍为部分命中的题。其余 25 道已测题的自动分数与修复前相同，都是命中，本次没有逐题重新人工复核。
+
+按原评分口径：修复前 **35.0 / 37**，修复后 **37.0 / 37**（命中 37、部分命中 0、未命中 0；仍不含 7 道 Editor 资产题）。
+
+逐题数据见 [m5_coverage_rescore_after_fixes.json](m5_coverage_rescore_after_fixes.json)，其中已改为复核结论，并保留每题在 `4e6a932` 中的自动分数以便对照。
