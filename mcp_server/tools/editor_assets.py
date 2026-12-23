@@ -7,12 +7,12 @@ from typing import Any
 from compact import omit_empty
 from compact import project as project_document
 from compact.encode import size_bytes
-from compact.paging import CursorStale
+from compact.paging import CursorStale, apply_byte_budget, decode_cursor
 
 from ..analysis import get_cache, project_cache_key
 from ..cache import fingerprint_payload
 from ..context import ServerConfig, resolve_project_argument
-from ..editor_access import EDITOR_KINDS, run_editor_kind
+from ..editor_access import EDITOR_KINDS, cli_editor_document, run_editor_kind
 from ..errors import ToolInputError, ToolOutcome
 
 
@@ -115,32 +115,30 @@ def run_editor_assets(
             "editor_evidence_cache": cache_meta,
         }
     )
+    # The projection already applied the byte budget, but the fields added
+    # above can push the result over it again. Re-apply the budget so the
+    # removed items are reflected in page.returned and page.next_cursor;
+    # otherwise the next page would skip the dropped items.
     budget = 8192 if max_bytes is None else max_bytes
     if size_bytes(compact) > budget:
-        # Drop heavier optional sections first.
-        for key in ("packages", "blueprints", "data_tables", "data_assets", "actors", "graphs", "items"):
-            if key in compact and isinstance(compact[key], list) and len(compact[key]) > 1:
-                compact[key] = compact[key][: max(1, len(compact[key]) // 2)]
-                compact["truncated"] = True
-                if size_bytes(compact) <= budget:
-                    break
-        while size_bytes(compact) > budget:
-            trimmed = False
-            for key in ("packages", "blueprints", "data_tables", "data_assets", "actors", "graphs", "nodes", "items", "references"):
-                values = compact.get(key)
-                if isinstance(values, list) and values:
-                    values.pop()
-                    compact["truncated"] = True
-                    trimmed = True
-                    break
-            if not trimmed:
-                break
+        offset, snapshot = decode_cursor(cursor)
+        compact = apply_byte_budget(
+            compact,
+            list_keys=("items",),
+            max_bytes=budget,
+            snapshot=snapshot,
+            page_offset=offset,
+        )
+        if size_bytes(compact) > budget:
+            # Even an empty page does not fit; drop optional cache metadata.
+            compact.pop("editor_evidence_cache", None)
 
     status = str((document.get("validation") or {}).get("status") or "ok")
     return ToolOutcome(
         document=document,
         compact=compact,
         exit_code=1 if status == "error" else 0,
+        cli_document=cli_editor_document(document, kind),
         sources={
             "evidence_source": "editor_live",
             "editor_evidence_cache": cache_meta,

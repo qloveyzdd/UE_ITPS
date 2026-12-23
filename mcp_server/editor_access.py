@@ -182,6 +182,119 @@ def _as_list(value: str | Sequence[str] | None) -> list[str] | None:
     return [str(item) for item in value if str(item)]
 
 
+def _mark_data_asset_unavailable(
+    document: dict[str, Any],
+    problems: Sequence[Mapping[str, Any]],
+) -> None:
+    """Mark DataAssets / properties that could not be read as unavailable.
+
+    A failed asset scan leaves no data_assets entry, and a missing property
+    leaves an asset entry without that property; without a mark both look
+    like "there is nothing here". Successful reads with no properties are
+    left as they are.
+    """
+    state = document.get("editor_state") or {}
+    engine_version = state.get("engine_version") or (document.get("editor") or {}).get(
+        "engine_version"
+    )
+    failed: list[dict[str, Any]] = []
+    missing: list[dict[str, Any]] = []
+    for problem in problems:
+        if not isinstance(problem, Mapping):
+            continue
+        code = problem.get("code")
+        if code == "data-asset-scan-failed":
+            failed.append(
+                {
+                    "asset": problem.get("asset"),
+                    "reason": problem.get("message")
+                    or "DataAsset could not be loaded or read",
+                    "engine_version": engine_version,
+                }
+            )
+        elif code == "data-asset-property-not-found":
+            missing.append(
+                {
+                    "asset": problem.get("asset"),
+                    "property": problem.get("property"),
+                    "reason": problem.get("message")
+                    or "property not found on this DataAsset",
+                    "engine_version": engine_version,
+                }
+            )
+    if not failed and not missing:
+        return
+    unavailable = document.get("unavailable")
+    unavailable = dict(unavailable) if isinstance(unavailable, dict) else {}
+    if failed:
+        unavailable["data_assets"] = failed
+    if missing:
+        unavailable["properties"] = missing
+    document["unavailable"] = unavailable
+
+
+# Errors raised by the Editor-side operation itself (the Editor answered).
+# They arrive as EditorConnectionError whose text is the remote traceback.
+_EDITOR_INPUT_ERRORS: tuple[tuple[str, str, str], ...] = (
+    (
+        "Blueprint asset does not exist or could not be loaded:",
+        "asset-not-found",
+        "Check the asset path, for example with ue_editor_assets kind=blueprint_structure.",
+    ),
+    (
+        "Asset is not a Blueprint:",
+        "asset-not-blueprint",
+        "Pass a Blueprint asset path.",
+    ),
+    (
+        "has no graph named",
+        "graph-not-found",
+        "Omit graph to read every graph of the Blueprint.",
+    ),
+)
+
+
+def _remote_exception_line(message: str) -> str | None:
+    """Last exception line of a remote traceback, or None if not a traceback."""
+    if "Traceback (most recent call last)" not in message:
+        return None
+    lines = [line.strip() for line in message.strip().splitlines() if line.strip()]
+    return lines[-1] if lines else None
+
+
+def _editor_call_error(exc: BaseException) -> ToolInputError:
+    """Map an Editor call failure.
+
+    Connection problems stay editor-unavailable. An error raised inside the
+    Editor by the requested read (missing asset, missing graph, bad input) is
+    an input error with a short message, not editor-unavailable.
+    """
+    message = str(exc)
+    remote_line = _remote_exception_line(message)
+    probe = remote_line or message
+    for marker, code, hint in _EDITOR_INPUT_ERRORS:
+        if marker in probe:
+            text = probe.split(": ", 1)[1] if probe.startswith("ValueError: ") else probe
+            return ToolInputError(text, kind="input", code=code, hint=hint)
+    if remote_line is not None:
+        # The Editor ran the command and it failed for another reason.
+        return ToolInputError(
+            f"Editor read failed: {remote_line}"[:300],
+            kind="input",
+            code="editor-read-failed",
+            hint="The Editor is connected; the requested read raised an error inside the Editor.",
+        )
+    return ToolInputError(
+        message,
+        kind="input",
+        code="editor-unavailable",
+        hint=(
+            "Enable Python Remote Execution in Project Settings > Plugins > Python, "
+            "keep the Editor running, then retry."
+        ),
+    )
+
+
 def _unsupported_kinds_error(
     kind: str,
     support: Mapping[str, str],
@@ -369,15 +482,7 @@ def run_editor_kind(
     except ToolInputError:
         raise
     except (OSError, RuntimeError, ValueError, EditorConnectionError) as exc:
-        raise ToolInputError(
-            str(exc),
-            kind="input",
-            code="editor-unavailable",
-            hint=(
-                "Enable Python Remote Execution in Project Settings > Plugins > Python, "
-                "keep the Editor running, then retry."
-            ),
-        ) from exc
+        raise _editor_call_error(exc) from exc
 
     if not isinstance(facts, dict):
         raise ToolInputError(
@@ -416,6 +521,8 @@ def run_editor_kind(
         support_level=level,
     )
     apply_unavailable_records(document, records)
+    if kind == "data_asset":
+        _mark_data_asset_unavailable(document, problems)
     document["capabilities"] = {
         "support": level,
         "kinds": support,
@@ -677,3 +784,94 @@ def live_editor_evidence_for_graph(
             capabilities,
         )
     return documents
+
+
+# Extra limits.boundaries entries each Editor CLI adds after READ_ONLY_BOUNDARIES.
+_CLI_EXTRA_BOUNDARIES: dict[str, list[str]] = {
+    "blueprint": [
+        "UE internal Node and Graph GUIDs are not exposed by the Python wrapper; stable tool IDs are derived from asset, graph, node, and pin object paths.",
+    ],
+    "blueprint_references": [
+        "Matching is based on serialized Blueprint symbol paths and reference values; unresolved dynamic expressions are reported only when their serialized value contains the target.",
+    ],
+    "blueprint_structure": [
+        "Node references are direct serialized values; arbitrary Blueprint data flow is not inferred.",
+    ],
+    "asset_graph": [
+        "Dependencies are direct Asset Registry facts and do not prove runtime loading or reachability.",
+    ],
+    "data_table": [
+        "References are extracted from exported row values; custom serialization semantics are not inferred.",
+    ],
+    "data_asset": [
+        "Only explicitly requested DataAssets and top-level properties are read; the tool never performs project-wide discovery.",
+        "Selected Editor-visible properties are serialized with explicit depth and collection-size limits.",
+        "Referenced UObject values, including instanced subobjects, retain path and class identity but are not recursively expanded.",
+        "Property values and references are evidence; domain-specific runtime meaning is not inferred.",
+    ],
+    "primary_assets": [
+        "Resolved primary assets reflect active Asset Registry tags, not cook output.",
+        "Primary Asset scan rules are read by ue_scan_config_graph from project-local configuration.",
+    ],
+    "level_actors": [
+        "This command reads the currently loaded Editor world; it does not load or save maps.",
+        "Instance property coverage is limited to properties exposed by the current Unreal Python wrapper.",
+    ],
+}
+
+_LEGACY_STATE_CAPABILITIES = (
+    "toolset_registry",
+    "gameplay_tags_toolset",
+    "blueprint_graph_editor",
+)
+
+
+def _strip_unavailable(value: Any) -> Any:
+    """Remove MCP-only ``unavailable`` marks added by the fallback reader."""
+    if isinstance(value, dict):
+        return {
+            key: _strip_unavailable(item)
+            for key, item in value.items()
+            if key != "unavailable"
+        }
+    if isinstance(value, list):
+        return [_strip_unavailable(item) for item in value]
+    return value
+
+
+def cli_editor_document(document: dict[str, Any], kind: str) -> dict[str, Any]:
+    """Rebuild the document the corresponding Editor CLI tool writes.
+
+    Design 7: format="cli" returns the same document as the CLI. The MCP
+    document adds evidence_source, kind, capabilities, fallback unavailable
+    marks and MCP limits text, probes editor_state with extra capability
+    fields, and (for kind=blueprint) adds editor_state that
+    ue_editor_inspect_blueprint does not output.
+    """
+    out: dict[str, Any] = {}
+    for key, value in document.items():
+        if key in {"evidence_source", "kind", "capabilities"}:
+            continue
+        if key == "unavailable":
+            continue
+        if key == "editor_state" and kind == "blueprint":
+            continue
+        out[key] = _strip_unavailable(value)
+    state = out.get("editor_state")
+    if isinstance(state, dict) and isinstance(state.get("capabilities"), dict):
+        caps = state["capabilities"]
+        state = dict(state)
+        state["capabilities"] = {
+            key: caps[key] for key in _LEGACY_STATE_CAPABILITIES if key in caps
+        }
+        out["editor_state"] = state
+    if kind == "blueprint":
+        # The CLI inspect tool does not read editor_state, so it reports no problems.
+        out["validation"] = {"status": "ok", "problem_count": 0, "problems": []}
+    limits = document.get("limits")
+    if isinstance(limits, dict) and kind in _CLI_EXTRA_BOUNDARIES:
+        out["limits"] = {
+            "responsibility": limits.get("responsibility"),
+            "boundaries": list(READ_ONLY_BOUNDARIES) + _CLI_EXTRA_BOUNDARIES[kind],
+        }
+    return out

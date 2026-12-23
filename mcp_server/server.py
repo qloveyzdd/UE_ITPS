@@ -52,6 +52,9 @@ def _text_result(payload: Any, *, pretty: bool = False, is_error: bool = False):
 
 
 def _cli_payload(outcome: ToolOutcome) -> dict[str, Any]:
+    if outcome.cli_document is not None:
+        # format="cli": the same document the corresponding CLI tool writes.
+        return outcome.cli_document
     if outcome.sources:
         return {"result": outcome.document, "sources": outcome.sources}
     return outcome.document

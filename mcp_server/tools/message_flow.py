@@ -1,11 +1,14 @@
 """ue_message_flow: C++ Gameplay Message sites plus optional Editor merge (design 3.5)."""
 from __future__ import annotations
 
+import base64
+import json
 from typing import Any, Mapping
 
 from compact import omit_empty
 from compact import project as project_document
-from compact.paging import CursorStale
+from compact.encode import dumps, size_bytes
+from compact.paging import CursorStale, decode_cursor, encode_cursor
 
 from ..analysis import cached_messages_document
 from ..context import ServerConfig, resolve_project_argument
@@ -55,6 +58,114 @@ def _editor_operations_as_cxx_shape(document: Mapping[str, Any]) -> list[dict[st
             }
         )
     return converted
+
+
+def _decode_tags_offset(cursor: str | None) -> int:
+    if not cursor:
+        return 0
+    try:
+        import base64
+
+        payload = json.loads(base64.urlsafe_b64decode(cursor.encode("ascii")).decode("utf-8"))
+        return max(0, int(payload.get("t", 0)))
+    except (ValueError, TypeError):
+        return 0
+
+
+def _encode_tags_cursor(channel_offset: int, tags_offset: int, snapshot: str | None) -> str:
+    payload = {"o": int(channel_offset), "s": snapshot or "", "t": int(tags_offset)}
+    raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    return base64.urlsafe_b64encode(raw).decode("ascii")
+
+
+def _tag_streams(tags_value: Any) -> list[tuple[str | None, list[Any]]]:
+    """Ordered (key, list) streams inside the tags section."""
+    if isinstance(tags_value, list):
+        return [(None, list(tags_value))]
+    if isinstance(tags_value, dict):
+        streams = []
+        for key in ("tags", "from_cxx_scan", "referencers"):
+            if isinstance(tags_value.get(key), list):
+                streams.append((key, list(tags_value[key])))
+        return streams
+    return []
+
+
+def _slice_tags(tags_value: Any, start: int, count: int) -> Any:
+    """Items [start, start+count) across the concatenated tag streams."""
+    streams = _tag_streams(tags_value)
+    if isinstance(tags_value, list):
+        return streams[0][1][start : start + count] if streams else []
+    out = {k: v for k, v in tags_value.items() if k not in {"tags", "from_cxx_scan", "referencers"}}
+    position = 0
+    for key, values in streams:
+        lo = max(0, start - position)
+        hi = max(0, start + count - position)
+        out[key] = values[lo:hi] if hi > lo else []
+        position += len(values)
+    return out
+
+
+def _fit_tags(
+    compact: dict[str, Any],
+    *,
+    budget: int,
+    cursor: str | None,
+) -> dict[str, Any]:
+    """Keep the tags section inside the byte budget and make it continuable.
+
+    Tags are paged by a ``t`` offset stored in the cursor. When tags are cut,
+    ``tags_page`` reports returned/total and ``tags_next_cursor`` continues the
+    tag list from the same channel page.
+    """
+    tags_value = compact.get("tags")
+    streams = _tag_streams(tags_value)
+    total = sum(len(values) for _, values in streams)
+    start = _decode_tags_offset(cursor)
+    channel_offset, snapshot = decode_cursor(cursor)
+    remaining = max(0, total - start)
+
+    def candidate(count: int) -> dict[str, Any]:
+        out = dict(compact)
+        out["tags"] = _slice_tags(tags_value, start, count)
+        if start or count < remaining:
+            page = {"returned": count, "total": total}
+            if start:
+                page["offset"] = start
+            if start + count < total:
+                page["next_cursor"] = _encode_tags_cursor(
+                    channel_offset, start + count, snapshot
+                )
+            out["tags_page"] = page
+        else:
+            out.pop("tags_page", None)
+        if start + count < total:
+            out["truncated"] = True
+        return out
+
+    full = candidate(remaining)
+    if size_bytes(dumps(full)) <= budget:
+        return full
+    low, high, best = 0, remaining, 0
+    while low <= high:
+        mid = (low + high) // 2
+        if size_bytes(dumps(candidate(mid))) <= budget:
+            best = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    out = candidate(best)
+    if best == 0 and remaining and size_bytes(dumps(out)) > budget:
+        # Channels alone exceed the budget even without tags: shrink channels
+        # is already handled by the projection; report how to continue tags.
+        notes = list(out.get("notes") or [])
+        notes.append(
+            "tags omitted to fit max_bytes; pass tags_page.next_cursor or a larger max_bytes."
+        )
+        out["notes"] = notes
+    elif best < remaining:
+        out["truncated"] = True
+    return out
 
 
 def run_message_flow(
@@ -197,6 +308,13 @@ def run_message_flow(
             **editor_meta,
         }
     )
+    if tags and "tags" in compact:
+        compact = _fit_tags(
+            compact,
+            budget=8192 if max_bytes is None else max_bytes,
+            cursor=cursor,
+        )
+
     status = str((filtered.get("validation") or document.get("validation") or {}).get("status") or "ok")
     return ToolOutcome(
         document=filtered if include_editor or node_id else document,

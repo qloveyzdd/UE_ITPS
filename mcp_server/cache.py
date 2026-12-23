@@ -56,6 +56,30 @@ def fingerprint_paths(paths: Iterable[Path | str]) -> str:
     return digest.hexdigest()
 
 
+_UNSAFE_FILE_CHARS = frozenset('<>:"/\\|?*')
+
+
+def _safe_file_stem(value: str) -> str:
+    """Map a cache key to a file name stem that is valid on Windows too.
+
+    graph_id values look like ``graph:<hex>``; on Windows ``:`` starts an NTFS
+    alternate data stream, so the write failed with WinError 87. Unsafe
+    characters become ``_<hex>_``; keys that are already safe (hex
+    fingerprints) are unchanged, so existing cache files keep working.
+    """
+    text = str(value)
+    out: list[str] = []
+    for ch in text:
+        if ch in _UNSAFE_FILE_CHARS or ord(ch) < 32:
+            out.append(f"_{ord(ch):02x}_")
+        else:
+            out.append(ch)
+    stem = "".join(out)
+    if stem != text and stem.endswith((".", " ")):
+        stem += "_"
+    return stem or "_"
+
+
 def fingerprint_payload(payload: Any) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -113,6 +137,10 @@ class AnalysisCache:
         self._latest_graph: dict[str, str] = {}  # project_key -> graph_id
 
     def _disk_path(self, kind: str, project_key: str, fingerprint: str) -> Path:
+        return self.cache_dir / kind / project_key / f"{_safe_file_stem(fingerprint)}.json"
+
+    def _legacy_disk_path(self, kind: str, project_key: str, fingerprint: str) -> Path:
+        """Pre-fix file name (kept readable on platforms where it was valid)."""
         return self.cache_dir / kind / project_key / f"{fingerprint}.json"
 
     def _latest_path(self, project_key: str) -> Path:
@@ -135,6 +163,10 @@ class AnalysisCache:
                 self.stats.misses += 1
                 return None
             path = self._disk_path(kind, project_key, fingerprint)
+            if not path.is_file():
+                legacy = self._legacy_disk_path(kind, project_key, fingerprint)
+                if legacy != path and legacy.is_file():
+                    path = legacy
             if not path.is_file():
                 self.stats.misses += 1
                 return None

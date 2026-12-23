@@ -1770,24 +1770,47 @@ def project_editor_assets(
 
     elif schema == "ue_editor_scan_primary_assets" or kind == "primary_assets":
         for row in document.get("primary_assets") or document.get("assets") or []:
-            items.append(
-                {
-                    "type": row.get("primary_asset_type") or row.get("type"),
-                    "name": row.get("primary_asset_name") or row.get("name"),
-                    "asset": row.get("asset") or row.get("package"),
-                    "at": str(row.get("asset") or row.get("package") or ""),
-                }
+            ident = row.get("id") if isinstance(row.get("id"), Mapping) else {}
+            asset_type = (
+                ident.get("type")
+                or row.get("primary_asset_type")
+                or row.get("type")
             )
+            name = (
+                ident.get("name")
+                or row.get("primary_asset_name")
+                or row.get("name")
+            )
+            location = row.get("object_path") or row.get("asset") or row.get("package")
+            item = {
+                "type": asset_type,
+                "name": name,
+                "asset": location,
+                "at": str(location) if location else None,
+            }
+            if not location and asset_type and name:
+                # No object path recorded: the Primary Asset id still locates it.
+                item["at"] = f"{asset_type}:{name}"
+            items.append(item)
 
     elif schema == "ue_editor_scan_level_actors" or kind == "level_actors":
         world = document.get("world") or document.get("map") or document.get("level")
+        if isinstance(world, Mapping):
+            world_path = world.get("object_path") or world.get("package") or world.get("name")
+        else:
+            world_path = world
         for actor in document.get("actors") or []:
             name = actor.get("name") or actor.get("actor") or actor.get("label")
+            level_path = world_path or actor.get("world")
+            if level_path:
+                at = _asset_loc(str(level_path), node=name)
+            else:
+                at = actor.get("object_path")
             items.append(
                 {
                     "actor": name,
                     "class": actor.get("class") or actor.get("class_path"),
-                    "at": _asset_loc(str(world) if world else "Level", node=name),
+                    "at": at,
                 }
             )
 

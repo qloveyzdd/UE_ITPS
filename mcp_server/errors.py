@@ -49,3 +49,6 @@ class ToolOutcome:
     compact: dict[str, Any]
     exit_code: int = 0
     sources: dict[str, Any] = field(default_factory=dict)
+    # Document returned for format="cli" when it must differ from ``document``
+    # (for example the exact CLI tool output). None means use ``document``.
+    cli_document: dict[str, Any] | None = None
