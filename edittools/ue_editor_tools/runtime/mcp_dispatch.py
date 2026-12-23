@@ -7,7 +7,8 @@ stay exactly as they were before M4. This module adds:
 - capability probing merged into editor_state (MCP-only fields);
 - BlueprintTools fallback through mcp_blueprint when editor_toolset is absent,
   with per-Blueprint / per-graph unavailable records under _mcp_unavailable;
-- GameplayTags execute_tool compatibility across 5.8/5.9 result shapes.
+- GameplayTags execute_tool compatibility across 5.8/5.9 result shapes;
+- DataAsset / Blueprint CDO property expansion via mcp_data_assets.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import json
 from typing import Any, Callable
 
 from . import mcp_blueprint
+from . import mcp_data_assets
 
 MCP_UNAVAILABLE_KEY = mcp_blueprint.UNAVAILABLE_KEY
 
@@ -166,6 +168,7 @@ def _operations() -> dict[str, Callable[..., Any]]:
 
     ops = dict(OPERATIONS)
     ops["editor_state"] = mcp_editor_state
+    ops["scan_data_assets_batch"] = mcp_data_assets.scan_data_assets_batch
     ops.update(_tag_operations())
     return ops
 

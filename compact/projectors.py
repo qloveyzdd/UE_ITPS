@@ -1710,6 +1710,107 @@ def _asset_loc(asset: str | None, *, graph: str | None = None, node: str | None 
     return "/".join(parts) if len(parts) == 1 else " :: ".join(parts)
 
 
+
+def _compact_editor_value(value, *, detail: str = "compact"):
+    """Reduce a CLI serialized Editor property value for MCP compact output.
+
+    Keeps reliable locations (paths, tags, nested struct fields). Opaque
+    ``<Struct ... 0x...>`` strings are marked unavailable rather than echoed
+    as if they were the value (design 6.1).
+    """
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if not isinstance(value, Mapping):
+        return value
+    kind = str(value.get("kind") or "")
+    if kind == "object":
+        path = value.get("path")
+        if detail == "full":
+            out = {"path": path}
+            if value.get("class"):
+                out["class"] = value.get("class")
+            if value.get("type"):
+                out["type"] = value.get("type")
+            return out
+        return path
+    if kind == "gameplay_tag":
+        return value.get("tag")
+    if kind == "gameplay_tag_container":
+        return list(value.get("tags") or [])
+    if kind == "primary_asset_id":
+        return value.get("id")
+    if kind in {"string", "integer", "number", "boolean", "null", "enum"}:
+        return value.get("value")
+    if kind == "unavailable":
+        out = {"unavailable": True, "reason": value.get("reason")}
+        if value.get("type"):
+            out["type"] = value.get("type")
+        return out
+    if kind == "array":
+        items = [
+            _compact_editor_value(item, detail=detail)
+            for item in (value.get("items") or [])
+        ]
+        out = {"items": items}
+        if value.get("truncated_count"):
+            out["truncated_count"] = value.get("truncated_count")
+        return out
+    if kind == "struct":
+        props = value.get("properties") or {}
+        return {
+            name: _compact_editor_value(item, detail=detail)
+            for name, item in props.items()
+        }
+    if kind == "text":
+        text_value = str(value.get("value") or "")
+        if text_value.startswith("<Struct ") or " (0x" in text_value:
+            out = {
+                "unavailable": True,
+                "reason": "struct fields are not exposed by the Unreal Python wrapper for this value",
+            }
+            if value.get("type"):
+                out["type"] = value.get("type")
+            return out
+        return text_value
+    if kind == "truncated":
+        return {"truncated": True, "type": value.get("type")}
+    return value
+
+
+def _asset_graph_dependencies(deps) -> tuple[list[str], dict[str, list[str]]]:
+    """Flatten dependency categories into a unique path list plus by-category map."""
+    by_category: dict[str, list[str]] = {}
+    ordered: list[str] = []
+    seen: set[str] = set()
+    if not isinstance(deps, Mapping):
+        return ordered, by_category
+    for category, entries in deps.items():
+        paths: list[str] = []
+        for entry in entries or []:
+            if isinstance(entry, str):
+                path = entry
+            elif isinstance(entry, Mapping):
+                path = (
+                    entry.get("package")
+                    or entry.get("path")
+                    or entry.get("asset")
+                    or entry.get("object_path")
+                )
+            else:
+                path = None
+            if not path:
+                continue
+            path = str(path)
+            paths.append(path)
+            key = path.casefold()
+            if key not in seen:
+                seen.add(key)
+                ordered.append(path)
+        if paths:
+            by_category[str(category)] = paths
+    return ordered, by_category
+
+
 def project_editor_assets(
     document: Mapping[str, Any],
     *,
@@ -1792,15 +1893,24 @@ def project_editor_assets(
         for row in document.get("packages") or []:
             package = row.get("package") or row.get("asset")
             deps = row.get("dependencies") or {}
-            dep_count = sum(len(v or []) for v in deps.values()) if isinstance(deps, dict) else 0
-            items.append(
-                {
-                    "asset": package,
-                    "class": row.get("class") or row.get("asset_class"),
-                    "at": str(package) if package else None,
-                    "dependency_count": dep_count,
-                }
-            )
+            dep_paths, by_category = _asset_graph_dependencies(deps)
+            # Prefer class from nested assets[0] when package row omits it.
+            asset_class = row.get("class") or row.get("asset_class")
+            if not asset_class:
+                nested = row.get("assets") or []
+                if nested and isinstance(nested[0], Mapping):
+                    asset_class = nested[0].get("class")
+            item = {
+                "asset": package,
+                "class": asset_class,
+                "at": str(package) if package else None,
+                "dependency_count": len(dep_paths),
+            }
+            if dep_paths:
+                item["dependencies"] = dep_paths
+                if detail == "full" and by_category:
+                    item["dependencies_by_category"] = by_category
+            items.append(item)
 
     elif schema == "ue_editor_scan_data_tables" or kind == "data_table":
         for table in document.get("data_tables") or []:
@@ -1828,19 +1938,44 @@ def project_editor_assets(
     elif schema == "ue_editor_scan_data_assets" or kind == "data_asset":
         for asset_row in document.get("data_assets") or []:
             asset = asset_row.get("asset")
-            for prop in asset_row.get("properties") or asset_row.get("values") or []:
+            prop_rows = (
+                asset_row.get("properties")
+                or asset_row.get("values")
+                or asset_row.get("observed_properties")
+                or []
+            )
+            for prop in prop_rows:
                 if isinstance(prop, Mapping):
                     name = prop.get("name") or prop.get("property")
+                    item = {
+                        "asset": asset,
+                        "property": name,
+                        "at": _asset_loc(asset, prop=name),
+                    }
+                    if "value" in prop:
+                        item["value"] = _compact_editor_value(
+                            prop.get("value"), detail=detail
+                        )
+                    refs = prop.get("references") or []
+                    if refs:
+                        targets = []
+                        for ref in refs:
+                            if isinstance(ref, Mapping) and ref.get("target"):
+                                targets.append(ref.get("target"))
+                            elif isinstance(ref, str):
+                                targets.append(ref)
+                        if targets:
+                            item["references"] = targets
+                    items.append(item)
+                else:
                     items.append(
                         {
                             "asset": asset,
-                            "property": name,
-                            "at": _asset_loc(asset, prop=name),
+                            "property": str(prop),
+                            "at": _asset_loc(asset, prop=str(prop)),
                         }
                     )
-                else:
-                    items.append({"asset": asset, "property": str(prop), "at": _asset_loc(asset, prop=str(prop))})
-            if not (asset_row.get("properties") or asset_row.get("values")):
+            if not prop_rows:
                 items.append({"asset": asset, "at": str(asset) if asset else None})
 
     elif schema == "ue_editor_scan_primary_assets" or kind == "primary_assets":
@@ -1874,20 +2009,38 @@ def project_editor_assets(
             world_path = world.get("object_path") or world.get("package") or world.get("name")
         else:
             world_path = world
-        for actor in document.get("actors") or []:
-            name = actor.get("name") or actor.get("actor") or actor.get("label")
-            level_path = world_path or actor.get("world")
-            if level_path:
-                at = _asset_loc(str(level_path), node=name)
-            else:
-                at = actor.get("object_path")
+        mismatch = None
+        unavailable = document.get("unavailable") or {}
+        if isinstance(unavailable, Mapping):
+            mismatch = unavailable.get("level_actors")
+        if isinstance(mismatch, Mapping):
             items.append(
                 {
+                    "asset": mismatch.get("requested_asset"),
+                    "loaded_world": mismatch.get("loaded_world") or world_path,
+                    "at": mismatch.get("requested_asset"),
+                    "unavailable": True,
+                    "reason": mismatch.get("reason"),
+                }
+            )
+        else:
+            for actor in document.get("actors") or []:
+                name = actor.get("name") or actor.get("actor") or actor.get("label")
+                level_path = world_path or actor.get("world")
+                if level_path:
+                    at = _asset_loc(str(level_path), node=name)
+                else:
+                    at = actor.get("object_path")
+                item = {
                     "actor": name,
                     "class": actor.get("class") or actor.get("class_path"),
                     "at": at,
                 }
-            )
+                if world_path:
+                    item["world"] = world_path
+                items.append(item)
+            if not (document.get("actors") or []) and world_path:
+                items.append({"world": world_path, "at": str(world_path), "actor_count": 0})
 
     elif schema == "ue_editor_scan_gameplay_messages":
         for op in document.get("operations") or []:

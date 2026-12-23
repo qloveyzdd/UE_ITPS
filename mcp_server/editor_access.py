@@ -182,6 +182,73 @@ def _as_list(value: str | Sequence[str] | None) -> list[str] | None:
     return [str(item) for item in value if str(item)]
 
 
+
+def _normalize_editor_asset_path(value: str | None) -> str:
+    """Normalize an Editor asset / world path for equality checks."""
+    if not value:
+        return ""
+    path = str(value).replace('\\', "/").strip()
+    if "/" in path:
+        head, tail = path.rsplit("/", 1)
+        if "." in tail:
+            tail = tail.split(".", 1)[0]
+            path = (head + "/" + tail) if head else tail
+    return path.rstrip("/").casefold()
+
+
+def _editor_paths_match(requested: str | None, loaded: str | None) -> bool:
+    left = _normalize_editor_asset_path(requested)
+    right = _normalize_editor_asset_path(loaded)
+    return bool(left) and left == right
+
+
+def _mark_level_actors_mismatch(
+    document: dict[str, Any],
+    *,
+    requested_asset: str,
+    loaded_world: str | None,
+) -> None:
+    """Record that level_actors answered for a different loaded world.
+
+    The scan never loads maps; a mismatched request must not look like an
+    empty level or a successful read of the requested asset (design 6.1).
+    """
+    engine_version = (document.get("editor_state") or {}).get("engine_version") or (
+        (document.get("editor") or {}).get("engine_version")
+    )
+    reason = (
+        "level_actors reads the currently loaded Editor world only; "
+        "requested map " + str(requested_asset) + " is not the loaded world "
+        + str(loaded_world or "(none)") + ". Open that map in the Editor and retry; "
+        "the tool does not load or open maps."
+    )
+    unavailable = dict(document.get("unavailable") or {})
+    unavailable["level_actors"] = {
+        "requested_asset": requested_asset,
+        "loaded_world": loaded_world,
+        "reason": reason,
+        "engine_version": engine_version,
+    }
+    document["unavailable"] = unavailable
+    document["actors"] = []
+    document["actor_count"] = 0
+    document["available_actor_count"] = 0
+    validation = dict(document.get("validation") or {})
+    if validation.get("status") == "ok" or not validation.get("status"):
+        validation["status"] = "warning"
+    problems = list(validation.get("problems") or [])
+    problems.append(
+        {
+            "severity": "warning",
+            "code": "level-actors-world-mismatch",
+            "message": reason,
+            "asset": requested_asset,
+        }
+    )
+    validation["problems"] = problems
+    document["validation"] = validation
+
+
 def _mark_data_asset_unavailable(
     document: dict[str, Any],
     problems: Sequence[Mapping[str, Any]],
@@ -276,6 +343,23 @@ def _editor_call_error(exc: BaseException) -> ToolInputError:
         if marker in probe:
             text = probe.split(": ", 1)[1] if probe.startswith("ValueError: ") else probe
             return ToolInputError(text, kind="input", code=code, hint=hint)
+    probe_lower = probe.casefold()
+    if (
+        "stale path" in probe_lower
+        or (
+            "no module named" in probe_lower
+            and "ue_editor_tools" in probe_lower
+        )
+    ):
+        return ToolInputError(
+            probe[:500],
+            kind="input",
+            code="editor-stale-module",
+            hint=(
+                "The Editor process still has ue_editor_tools loaded from a deleted or different "
+                "checkout. Restart the Unreal Editor, then retry with the current repository."
+            ),
+        )
     if remote_line is not None:
         # The Editor ran the command and it failed for another reason.
         return ToolInputError(
@@ -477,6 +561,22 @@ def run_editor_kind(
                     },
                 )
                 facts = {"editor_state": state, **facts}
+                # asset selects which map the caller asked about. The scan only
+                # reads the currently loaded world and never opens another map.
+                if assets:
+                    world = facts.get("world") or {}
+                    loaded = None
+                    if isinstance(world, dict):
+                        loaded = world.get("object_path") or world.get("package")
+                    requested = assets[0]
+                    if not _editor_paths_match(requested, loaded):
+                        facts["_level_actors_mismatch"] = {
+                            "requested_asset": requested,
+                            "loaded_world": loaded,
+                        }
+                        facts["actors"] = []
+                        facts["actor_count"] = 0
+                        facts["available_actor_count"] = 0
 
             editor = editor_identity(session.node or {"node_id": selected})
     except ToolInputError:
@@ -491,6 +591,7 @@ def run_editor_kind(
             code="editor-unavailable",
         )
 
+    level_mismatch = facts.pop("_level_actors_mismatch", None)
     problems = list(facts.pop("problems", []) or [])
     editor_state = facts.get("editor_state") or state
     append_dirty_package_warning(
@@ -523,6 +624,12 @@ def run_editor_kind(
     apply_unavailable_records(document, records)
     if kind == "data_asset":
         _mark_data_asset_unavailable(document, problems)
+    if kind == "level_actors" and isinstance(level_mismatch, dict):
+        _mark_level_actors_mismatch(
+            document,
+            requested_asset=str(level_mismatch.get("requested_asset") or ""),
+            loaded_world=level_mismatch.get("loaded_world"),
+        )
     document["capabilities"] = {
         "support": level,
         "kinds": support,

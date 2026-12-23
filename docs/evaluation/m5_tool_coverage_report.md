@@ -4,6 +4,11 @@
 > 问题集：[location_questions.json](location_questions.json)（44 题，已接受）。
 > 逐题数据：[m5_tool_coverage_results.json](m5_tool_coverage_results.json)。
 
+
+## 引擎版本（当前测试基线）
+
+用户确认：**目前所有的测试都是基于 5.8 的版本**。本报告中的 M5 离线覆盖检查使用的是 Lyra **5.7** 镜像源码与离线图谱（见 `location_questions.json`）；Editor 资产题 EA01–EA07 的现场覆盖检查与后续 Editor 输出修复复核，在运行中的 **UE 5.8** Lyra Editor 上完成。问题集未按 5.8 重写。
+
 ## 1. 这次检查的是什么
 
 设计第 8 节 M5 要求的对照实验，是让 AI 分别在“grep 加读文件”“MCP”“两者结合”三种条件下回答同一组定位问题，比较找到正确文件和位置的比例、读取的文件数、token 用量和调用次数。

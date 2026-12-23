@@ -229,10 +229,39 @@ class EditorSession(AbstractContextManager["EditorSession"]):
         arguments_json = json.dumps(
             arguments or {}, ensure_ascii=False, separators=(",", ":")
         )
+        # Remote command runs inside the Editor process. Detect a stale
+        # ue_editor_tools package (deleted checkout / wrong path) before
+        # import, and raise a clear restart instruction instead of the
+        # opaque "No module named 'ue_editor_tools.runtime'" error.
         command = "\n".join(
             [
-                "import json, sys",
+                "import json, sys, os",
                 f"_edittools_root = {str(edittools_root)!r}",
+                "_pkg = sys.modules.get('ue_editor_tools')",
+                "_stale_paths = []",
+                "if _pkg is not None:",
+                "    _paths = []",
+                "    _file = getattr(_pkg, '__file__', None)",
+                "    if _file:",
+                "        _paths.append(str(_file))",
+                "    for _item in list(getattr(_pkg, '__path__', []) or []):",
+                "        _paths.append(str(_item))",
+                "    _want = os.path.normcase(os.path.abspath(_edittools_root))",
+                "    for _path in _paths:",
+                "        _raw = str(_path)",
+                "        _norm = os.path.normcase(os.path.abspath(_raw))",
+                "        _exists = os.path.exists(_raw) or os.path.exists(os.path.dirname(_raw))",
+                "        _matches = _norm == _want or _norm.startswith(_want + os.sep)",
+                "        if (not _exists) or (not _matches):",
+                "            _stale_paths.append(_raw)",
+                "if _stale_paths:",
+                "    raise RuntimeError(",
+                "        'ue_editor_tools is still loaded in this Editor from a stale path: '",
+                "        + '; '.join(_stale_paths)",
+                "        + '. Expected edittools root: '",
+                "        + _edittools_root",
+                "        + '. Restart the Unreal Editor so it can load the package from the current repository.'",
+                "    )",
                 "if _edittools_root not in sys.path: sys.path.insert(0, _edittools_root)",
                 "for _ue_itps_module in list(sys.modules):",
                 "    if _ue_itps_module.startswith('ue_editor_tools.runtime') or _ue_itps_module in {'ue_editor_tools.message_model', 'ue_editor_tools.data_asset_values', 'ue_editor_tools.blueprint_reachability'}:",
