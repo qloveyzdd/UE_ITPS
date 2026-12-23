@@ -1,0 +1,1474 @@
+{
+  "note": "工具覆盖检查：按预设的关键词调用计划检查 MCP 输出中是否含期望位置。不是 AI 答题结果。",
+  "questions": [
+    {
+      "id": "OV01",
+      "category": "overview",
+      "mcp_plan": [
+        {
+          "tool": "ue_project_overview",
+          "args": {},
+          "keyword_source": "none (overview)"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 4259,
+      "mcp_distinct_files_in_output": 46,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Modules",
+        "Build.cs"
+      ],
+      "grep_matched_files": 54,
+      "grep_filename_hits": 18,
+      "grep_required": 4,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 4,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "两个模块名和两个 Build.cs 路径都在；.uproject 只给文件名，不给声明行"
+    },
+    {
+      "id": "OV02",
+      "category": "overview",
+      "mcp_plan": [
+        {
+          "tool": "ue_project_overview",
+          "args": {},
+          "keyword_source": "none (overview)"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 4259,
+      "mcp_distinct_files_in_output": 46,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        ".uplugin",
+        "GameFeatures"
+      ],
+      "grep_matched_files": 34,
+      "grep_filename_hits": 17,
+      "grep_required": 17,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 17,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "17 个 local_plugins 路径全部出现，GameFeature 可由 Plugins/GameFeatures/ 路径区分"
+    },
+    {
+      "id": "OV03",
+      "category": "overview",
+      "mcp_plan": [
+        {
+          "tool": "ue_project_overview",
+          "args": {},
+          "keyword_source": "none (overview)"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 4259,
+      "mcp_distinct_files_in_output": 46,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Target.cs"
+      ],
+      "grep_matched_files": 0,
+      "grep_filename_hits": 10,
+      "grep_required": 10,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 10,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "10 个 Target 及 Target.cs 路径全部出现"
+    },
+    {
+      "id": "SY01",
+      "category": "symbol",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraEquipmentManagerComponent::EquipItem"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 1552,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "EquipItem"
+      ],
+      "grep_matched_files": 4,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": ".cpp:148"
+    },
+    {
+      "id": "SY02",
+      "category": "symbol",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraPawnData",
+            "kind": "type"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 1071,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "ULyraPawnData"
+      ],
+      "grep_matched_files": 13,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "类型定义文件加类型名，且 5 个成员字段行 37/41/45/49/53 全部出现；类型自身的 at 为 .h:24（UCLASS 行），期望行为 25（class 行）"
+    },
+    {
+      "id": "SY03",
+      "category": "symbol",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "OnExperienceLoaded"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 2264,
+      "mcp_distinct_files_in_output": 6,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "OnExperienceLoaded"
+      ],
+      "grep_matched_files": 15,
+      "grep_filename_hits": 0,
+      "grep_required": 6,
+      "grep_required_file_matched": 6,
+      "grep_required_file_or_name_matched": 6,
+      "grep_required_line_matched": 6,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "6 个候选定义全部列出，各带 文件:行"
+    },
+    {
+      "id": "SY04",
+      "category": "symbol",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraEquipmentManagerComponent",
+            "kind": "type"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 790,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "ULyraEquipmentManagerComponent"
+      ],
+      "grep_matched_files": 8,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 0.5,
+      "mcp_coverage_note": "头文件加类型名；at 为 .h:114（UCLASS 行），期望 :115（class 行）"
+    },
+    {
+      "id": "XR01",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+            "direction": "callers"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 698,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "EquipItem"
+      ],
+      "grep_matched_files": 4,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraQuickBarComponent.cpp:100"
+    },
+    {
+      "id": "XR02",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+            "direction": "callers"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 718,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "InitializeAbilitySystem"
+      ],
+      "grep_matched_files": 4,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraHeroComponent.cpp:164"
+    },
+    {
+      "id": "XR03",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraAbilitySet::GiveToAbilitySystem",
+            "direction": "callers"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 864,
+      "mcp_distinct_files_in_output": 2,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GiveToAbilitySystem"
+      ],
+      "grep_matched_files": 5,
+      "grep_filename_hits": 0,
+      "grep_required": 3,
+      "grep_required_file_matched": 3,
+      "grep_required_file_or_name_matched": 3,
+      "grep_required_line_matched": 3,
+      "mcp_coverage_score": 0.5,
+      "mcp_coverage_note": "3 个必需调用点中出现 2 个；LyraEquipmentManagerComponent.cpp:93 未出现（ue_references 与图谱 neighbors 都没有列出）"
+    },
+    {
+      "id": "XR04",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+            "direction": "callers"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 905,
+      "mcp_distinct_files_in_output": 2,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "UnequipItem"
+      ],
+      "grep_matched_files": 4,
+      "grep_filename_hits": 0,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "两处调用点"
+    },
+    {
+      "id": "XR05",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraGameplayAbility",
+            "kinds": [
+              "inherits"
+            ]
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 1143,
+      "mcp_distinct_files_in_output": 6,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "public ULyraGameplayAbility"
+      ],
+      "grep_matched_files": 7,
+      "grep_filename_hits": 0,
+      "grep_required": 6,
+      "grep_required_file_matched": 6,
+      "grep_required_file_or_name_matched": 6,
+      "grep_required_line_matched": 6,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "6 个直接子类及 文件:行"
+    },
+    {
+      "id": "XR06",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraExperienceManagerComponent::SetCurrentExperience",
+            "direction": "callers"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 711,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "SetCurrentExperience"
+      ],
+      "grep_matched_files": 3,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraGameMode.cpp:297"
+    },
+    {
+      "id": "XR07",
+      "category": "cross_file_references",
+      "mcp_plan": [
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "CallOrRegister_OnExperienceLoaded",
+            "direction": "callers"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 1120,
+      "mcp_distinct_files_in_output": 3,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "CallOrRegister_OnExperienceLoaded"
+      ],
+      "grep_matched_files": 8,
+      "grep_filename_hits": 0,
+      "grep_required": 3,
+      "grep_required_file_matched": 3,
+      "grep_required_file_or_name_matched": 3,
+      "grep_required_line_matched": 3,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "3 个必需位置全部出现"
+    },
+    {
+      "id": "MS01",
+      "category": "messages_tags",
+      "mcp_plan": [
+        {
+          "tool": "ue_message_flow",
+          "args": {
+            "channel": "Lyra.Elimination.Message"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 1101,
+      "mcp_distinct_files_in_output": 4,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Lyra.Elimination.Message",
+        "BroadcastMessage"
+      ],
+      "grep_matched_files": 16,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraHealthComponent.cpp:181"
+    },
+    {
+      "id": "MS02",
+      "category": "messages_tags",
+      "mcp_plan": [
+        {
+          "tool": "ue_message_flow",
+          "args": {
+            "channel": "Lyra.Elimination.Message"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 1101,
+      "mcp_distinct_files_in_output": 4,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Lyra.Elimination.Message",
+        "RegisterListener"
+      ],
+      "grep_matched_files": 10,
+      "grep_filename_hits": 0,
+      "grep_required": 3,
+      "grep_required_file_matched": 3,
+      "grep_required_file_or_name_matched": 3,
+      "grep_required_line_matched": 3,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "3 处监听"
+    },
+    {
+      "id": "MS03",
+      "category": "messages_tags",
+      "mcp_plan": [
+        {
+          "tool": "ue_message_flow",
+          "args": {
+            "channel": "Lyra.Damage.Message"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 866,
+      "mcp_distinct_files_in_output": 3,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Lyra.Damage.Message"
+      ],
+      "grep_matched_files": 2,
+      "grep_filename_hits": 0,
+      "grep_required": 3,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "发出和两处监听"
+    },
+    {
+      "id": "MS04",
+      "category": "messages_tags",
+      "mcp_plan": [
+        {
+          "tool": "ue_message_flow",
+          "args": {
+            "channel": "ElimChain"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 829,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "ElimChain",
+        "BroadcastMessage"
+      ],
+      "grep_matched_files": 17,
+      "grep_filename_hits": 3,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "ElimChainProcessor.cpp:53，channel_status=dynamic，通道写作 ?ElimChainMessage.Verb"
+    },
+    {
+      "id": "MS05",
+      "category": "messages_tags",
+      "mcp_plan": [
+        {
+          "tool": "ue_message_flow",
+          "args": {
+            "channel": "Lyra.Inventory.Message.StackChanged"
+          },
+          "keyword_source": "question"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 560,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Lyra.Inventory.Message.StackChanged"
+      ],
+      "grep_matched_files": 1,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraInventoryManagerComponent.cpp:77"
+    },
+    {
+      "id": "MS06",
+      "category": "messages_tags",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "GamePhase",
+            "only_references": false
+          },
+          "keyword_source": "suggested GamePhase"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "GamePhase"
+          },
+          "keyword_source": "suggested GamePhase"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 2,
+      "mcp_output_bytes": 5401,
+      "mcp_distinct_files_in_output": 5,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GamePhase"
+      ],
+      "grep_matched_files": 7,
+      "grep_filename_hits": 5,
+      "grep_required": 4,
+      "grep_required_file_matched": 4,
+      "grep_required_file_or_name_matched": 4,
+      "grep_required_line_matched": 4,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "only_references=false 时两个配置文件的 4 行都出现；默认 only_references=true 时 matched=0"
+    },
+    {
+      "id": "CF01",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "AssetManagerClassName"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraAssetManager",
+            "kind": "type"
+          },
+          "keyword_source": "derived from config ref /Script/LyraGame.LyraAssetManager, U prefix added"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 2,
+      "mcp_output_bytes": 1549,
+      "mcp_distinct_files_in_output": 2,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "AssetManagerClassName"
+      ],
+      "grep_matched_files": 3,
+      "grep_filename_hits": 0,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultEngine.ini:26 和 LyraAssetManager.h（类型 at 为 :30，期望 :31）"
+    },
+    {
+      "id": "CF02",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "GlobalDefaultGameMode"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 383,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GlobalDefaultGameMode"
+      ],
+      "grep_matched_files": 1,
+      "grep_filename_hits": 0,
+      "grep_required": 2,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultEngine.ini:66，refs 含 /Game/B_LyraGameMode.B_LyraGameMode_C"
+    },
+    {
+      "id": "CF03",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "GameDefaultMap"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 388,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GameDefaultMap"
+      ],
+      "grep_matched_files": 3,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultEngine.ini:68，refs 含 L_LyraFrontEnd"
+    },
+    {
+      "id": "CF04",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "AbilitySystemGlobalsClassName"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "GlobalGameplayCueManagerClass"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 2,
+      "mcp_output_bytes": 814,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "AbilitySystemGlobalsClassName",
+        "GlobalGameplayCueManagerClass"
+      ],
+      "grep_matched_files": 1,
+      "grep_filename_hits": 0,
+      "grep_required": 4,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultGame.ini:15 和 :18"
+    },
+    {
+      "id": "CF05",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "DefaultPawnData"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 415,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "DefaultPawnData"
+      ],
+      "grep_matched_files": 5,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultGame.ini:56，refs 含 DefaultPawnData_EmptyPawn"
+    },
+    {
+      "id": "CF06",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "LyraExperienceDefinition"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 553,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "PrimaryAssetTypesToScan",
+        "LyraExperienceDefinition"
+      ],
+      "grep_matched_files": 21,
+      "grep_filename_hits": 2,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultGame.ini:65，refs 含 /Game/System/Experiences"
+    },
+    {
+      "id": "CF07",
+      "category": "config",
+      "mcp_plan": [
+        {
+          "tool": "ue_config_refs",
+          "args": {
+            "query": "GameFeaturesManagerClassName"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 1,
+      "mcp_pages": 1,
+      "mcp_output_bytes": 407,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GameFeaturesManagerClassName"
+      ],
+      "grep_matched_files": 1,
+      "grep_filename_hits": 0,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "DefaultGame.ini:52，refs 含 LyraGameFeaturePolicy"
+    },
+    {
+      "id": "EA01",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "B_LyraGameMode"
+      ],
+      "grep_matched_files": 1,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "EA02",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "B_LyraDefaultExperience"
+      ],
+      "grep_matched_files": 1,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "EA03",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "HeroData_ShooterGame"
+      ],
+      "grep_matched_files": 0,
+      "grep_filename_hits": 1,
+      "grep_required": 2,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "EA04",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "AbilitySet_ShooterHero",
+        "InputTag"
+      ],
+      "grep_matched_files": 13,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "EA05",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "L_InteractionTestMap"
+      ],
+      "grep_matched_files": 0,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "EA06",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "B_InteractableRock"
+      ],
+      "grep_matched_files": 28,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "EA07",
+      "category": "editor_assets",
+      "mcp_plan": [],
+      "mcp_tool_calls": 0,
+      "mcp_pages": 0,
+      "mcp_output_bytes": 0,
+      "mcp_distinct_files_in_output": 0,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "TagRelationships_ShooterHero"
+      ],
+      "grep_matched_files": 0,
+      "grep_filename_hits": 1,
+      "grep_required": 1,
+      "grep_required_file_matched": 0,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 0,
+      "mcp_coverage_score": null,
+      "mcp_coverage_note": "未测：需要运行中的 Editor，本机没有运行 Editor"
+    },
+    {
+      "id": "L01",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ALyraPlayerState",
+            "kind": "type"
+          },
+          "keyword_source": "suggested LyraPlayerState"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "AbilitySystemComponent"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 10004,
+      "mcp_distinct_files_in_output": 13,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "AbilitySystemComponent",
+        "LyraPlayerState"
+      ],
+      "grep_matched_files": 66,
+      "grep_filename_hits": 5,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "ALyraPlayerState 与 LyraPlayerState.h 出现；字段行 :153 未出现（ue_symbol 类型成员未列出该字段）"
+    },
+    {
+      "id": "L02",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraGamePhaseAbility",
+            "kind": "type"
+          },
+          "keyword_source": "suggested GamePhase"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraGamePhaseSubsystem",
+            "kind": "type"
+          },
+          "keyword_source": "suggested GamePhase"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "GamePhase"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 3,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 8717,
+      "mcp_distinct_files_in_output": 4,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GamePhase"
+      ],
+      "grep_matched_files": 7,
+      "grep_filename_hits": 5,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "两个 Phases 头文件都出现"
+    },
+    {
+      "id": "L03",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "AbilityInputTagPressed"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ProcessAbilityInput"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "InputTag"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 3,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 8113,
+      "mcp_distinct_files_in_output": 2,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "InputTag",
+        "AbilityInputTagPressed",
+        "ProcessAbilityInput"
+      ],
+      "grep_matched_files": 14,
+      "grep_filename_hits": 0,
+      "grep_required": 4,
+      "grep_required_file_matched": 4,
+      "grep_required_file_or_name_matched": 4,
+      "grep_required_line_matched": 4,
+      "mcp_coverage_score": 0.5,
+      "mcp_coverage_note": "LyraAbilitySystemComponent.cpp:186、:216 精确出现；LyraHeroComponent.cpp 只到文件；LyraAbilitySet.cpp:118 未出现"
+    },
+    {
+      "id": "L04",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "TagRelationshipMapping"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraPawnData",
+            "kind": "type"
+          },
+          "keyword_source": "derived: PawnData field owner"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 2,
+      "mcp_output_bytes": 2276,
+      "mcp_distinct_files_in_output": 3,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "TagRelationshipMapping"
+      ],
+      "grep_matched_files": 6,
+      "grep_filename_hits": 2,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 0.5,
+      "mcp_coverage_note": "LyraPawnData.h:45 出现；LyraPawnExtensionComponent.cpp:146 未出现"
+    },
+    {
+      "id": "L05",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "TriggerInteraction"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "Ability.Interaction.Activate"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 2,
+      "mcp_output_bytes": 3627,
+      "mcp_distinct_files_in_output": 1,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Ability.Interaction.Activate",
+        "TriggerInteraction"
+      ],
+      "grep_matched_files": 3,
+      "grep_filename_hits": 0,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraGameplayAbility_Interact.cpp:96 出现，并出现 TAG_Ability_Interaction_Activate"
+    },
+    {
+      "id": "L06",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraInventoryManagerComponent",
+            "kind": "type"
+          },
+          "keyword_source": "derived from suggested InventoryList"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraEquipmentManagerComponent",
+            "kind": "type"
+          },
+          "keyword_source": "derived from suggested EquipmentList"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "InventoryList"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "EquipmentList"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 4,
+      "mcp_pages": 4,
+      "mcp_output_bytes": 8522,
+      "mcp_distinct_files_in_output": 4,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "InventoryList",
+        "EquipmentList",
+        "GetLifetimeReplicatedProps"
+      ],
+      "grep_matched_files": 25,
+      "grep_filename_hits": 0,
+      "grep_required": 4,
+      "grep_required_file_matched": 4,
+      "grep_required_file_or_name_matched": 4,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "Inventory 与 Equipment 两个管理组件文件都出现"
+    },
+    {
+      "id": "L07",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "FLyraEquipmentList::AddEntry"
+          },
+          "keyword_source": "suggested AddEntry"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "FLyraEquipmentList::RemoveEntry"
+          },
+          "keyword_source": "suggested RemoveEntry"
+        },
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "ULyraEquipmentManagerComponent::EquipItem"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 3,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 6373,
+      "mcp_distinct_files_in_output": 2,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "AddEntry",
+        "RemoveEntry",
+        "EquipItem",
+        "UnequipItem"
+      ],
+      "grep_matched_files": 10,
+      "grep_filename_hits": 0,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "AddEntry 内 :86 和 RemoveEntry :109 都出现"
+    },
+    {
+      "id": "L08",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "Experience"
+          },
+          "keyword_source": "suggested"
+        },
+        {
+          "tool": "ue_references",
+          "args": {
+            "symbol": "OnMatchAssignmentGiven",
+            "direction": "callees"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 12221,
+      "mcp_distinct_files_in_output": 15,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "Experience",
+        "OnMatchAssignmentGiven"
+      ],
+      "grep_matched_files": 93,
+      "grep_filename_hits": 27,
+      "grep_required": 3,
+      "grep_required_file_matched": 3,
+      "grep_required_file_or_name_matched": 3,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraGameMode.cpp 出现；ULyraExperienceManagerComponent 的方法位于 LyraExperienceManagerComponent.cpp（期望为 .h:30，规则按组件计）"
+    },
+    {
+      "id": "L09",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_project_overview",
+          "args": {},
+          "keyword_source": "suggested CommonUser"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "UCommonUserSubsystem",
+            "kind": "type"
+          },
+          "keyword_source": "suggested CommonUser"
+        },
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "UCommonSessionSubsystem",
+            "kind": "type"
+          },
+          "keyword_source": "suggested CommonSession"
+        }
+      ],
+      "mcp_tool_calls": 3,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 6451,
+      "mcp_distinct_files_in_output": 48,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "CommonUser",
+        "CommonSession"
+      ],
+      "grep_matched_files": 89,
+      "grep_filename_hits": 14,
+      "grep_required": 2,
+      "grep_required_file_matched": 2,
+      "grep_required_file_or_name_matched": 2,
+      "grep_required_line_matched": 2,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "两个子系统头文件都出现（类型 at 为 UCLASS 行 210/270，期望 211/271）"
+    },
+    {
+      "id": "L10",
+      "category": "holdout_converted",
+      "mcp_plan": [
+        {
+          "tool": "ue_symbol",
+          "args": {
+            "symbol": "ULyraGameplayCueManager",
+            "kind": "type"
+          },
+          "keyword_source": "suggested GameplayCue"
+        },
+        {
+          "tool": "ue_graph_query",
+          "args": {
+            "operation": "search",
+            "query": "GameplayCue"
+          },
+          "keyword_source": "suggested"
+        }
+      ],
+      "mcp_tool_calls": 2,
+      "mcp_pages": 3,
+      "mcp_output_bytes": 12925,
+      "mcp_distinct_files_in_output": 7,
+      "nl_whole_question_graph_search_total": 0,
+      "grep_keywords": [
+        "GameplayCue"
+      ],
+      "grep_matched_files": 50,
+      "grep_filename_hits": 8,
+      "grep_required": 1,
+      "grep_required_file_matched": 1,
+      "grep_required_file_or_name_matched": 1,
+      "grep_required_line_matched": 1,
+      "mcp_coverage_score": 1.0,
+      "mcp_coverage_note": "LyraGameplayCueManager.h 出现"
+    }
+  ],
+  "by_category": {
+    "overview": {
+      "n": 3,
+      "tested": 3,
+      "score": 3.0,
+      "hit": 3,
+      "partial": 0,
+      "miss": 0,
+      "calls": 3,
+      "grep_files": 88
+    },
+    "symbol": {
+      "n": 4,
+      "tested": 4,
+      "score": 3.5,
+      "hit": 3,
+      "partial": 1,
+      "miss": 0,
+      "calls": 4,
+      "grep_files": 40
+    },
+    "cross_file_references": {
+      "n": 7,
+      "tested": 7,
+      "score": 6.5,
+      "hit": 6,
+      "partial": 1,
+      "miss": 0,
+      "calls": 7,
+      "grep_files": 35
+    },
+    "messages_tags": {
+      "n": 6,
+      "tested": 6,
+      "score": 6.0,
+      "hit": 6,
+      "partial": 0,
+      "miss": 0,
+      "calls": 7,
+      "grep_files": 53
+    },
+    "config": {
+      "n": 7,
+      "tested": 7,
+      "score": 7.0,
+      "hit": 7,
+      "partial": 0,
+      "miss": 0,
+      "calls": 9,
+      "grep_files": 35
+    },
+    "editor_assets": {
+      "n": 7,
+      "tested": 0,
+      "score": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "miss": 0,
+      "calls": 0,
+      "grep_files": 43
+    },
+    "holdout_converted": {
+      "n": 10,
+      "tested": 10,
+      "score": 9.0,
+      "hit": 8,
+      "partial": 2,
+      "miss": 0,
+      "calls": 26,
+      "grep_files": 363
+    }
+  }
+}

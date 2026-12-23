@@ -1,0 +1,107 @@
+# M5 工具覆盖检查报告
+
+> 检查对象：UE_ITPS 提交 `fd03f4f` 的 MCP 服务，Lyra 5.7 镜像（Rimor4/LyraStarterGame，提交 `87981b5a`）。
+> 问题集：[location_questions.json](location_questions.json)（44 题，已接受）。
+> 逐题数据：[m5_tool_coverage_results.json](m5_tool_coverage_results.json)。
+
+## 1. 这次检查的是什么
+
+设计第 8 节 M5 要求的对照实验，是让 AI 分别在“grep 加读文件”“MCP”“两者结合”三种条件下回答同一组定位问题，比较找到正确文件和位置的比例、读取的文件数、token 用量和调用次数。
+
+**本次没有做这个对照实验。** 本机没有可以独立运行、并分别置于三种条件下答题的答题模型，因此没有 AI 答题结果，也没有记录读取文件数、token 用量或 AI 的调用次数。下面的数字不能当作 AI 的表现。
+
+本次实际做的是两项**覆盖检查**：
+
+1. **MCP 工具覆盖**：由检查脚本通过 stdio 启动 MCP 服务，对每道不需要 Editor 的题，先从问题或问题集的 `suggested_search_keywords` 中取出符号名、Tag 名或配置键，再按预设的调用计划调用工具（跟随 `next_cursor` 翻页），然后检查返回内容里是否出现期望位置，并按问题集的评分规则打分。关键词是事先选定的，相当于已经知道该搜什么。**这个分数表示“工具输出里有没有正确位置”，不表示“AI 从问题出发能否找到”。**
+2. **grep 检索覆盖**：用问题集的 `suggested_search_keywords` 在 Lyra 镜像中做不区分大小写的固定字符串搜索（`rg -F -i`），统计命中文件数，以及期望位置所在文件、期望行是否被命中。**这同样不是 AI 答题结果**，只表示关键词检索能覆盖到哪些文件。
+
+Editor 资产题（EA01–EA07）需要运行中的 Editor。本机没有运行 Editor，调用 `ue_editor_assets` 返回 `editor-unavailable`（无法为该镜像解析引擎安装），因此这 7 题标为**未测**。没有连接用户的 Editor。其他 UE 版本的题目在问题集中仍是占位，没有补题。
+
+## 2. MCP 工具覆盖得分
+
+评分：命中 1、部分命中 0.5、未命中 0。
+
+| 类别 | 题数 | 已测 | 命中 | 部分命中 | 未命中 | 得分 / 已测 | 预设调用次数 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 概览 overview | 3 | 3 | 3 | 0 | 0 | 3.0 / 3 | 3 |
+| 符号 symbol | 4 | 4 | 3 | 1 | 0 | 3.5 / 4 | 4 |
+| 跨文件引用 cross_file_references | 7 | 7 | 6 | 1 | 0 | 6.5 / 7 | 7 |
+| 消息与 Tag messages_tags | 6 | 6 | 6 | 0 | 0 | 6.0 / 6 | 7 |
+| 配置 config | 7 | 7 | 7 | 0 | 0 | 7.0 / 7 | 9 |
+| Editor 资产 editor_assets | 7 | 0（未测） | - | - | - | - | - |
+| 保留题改写 holdout_converted | 10 | 10 | 8 | 2 | 0 | 9.0 / 10 | 26 |
+| 合计 | 44 | 37 | 33 | 4 | 0 | 35.0 / 37（0.946） | 56 |
+
+预设调用次数是检查脚本的工具调用数，不含翻页；37 题共返回 59 页。它不是 AI 的调用次数。
+
+部分命中的 4 题：
+
+| 题号 | 情况 |
+| --- | --- |
+| SY04 | `ue_symbol` 给出头文件和类型名，类型的 `at` 是 `.h:114`（`UCLASS` 行），期望位置是 `:115`（`class` 行）。按规则“给出头文件加类型名记为部分命中” |
+| XR03 | 3 个必需调用点出现 2 个。`LyraEquipmentManagerComponent.cpp:93` 的调用在依赖分析中是 unresolved，`ue_references` 和图谱 `neighbors` 都没有列出这个位置 |
+| L03 | 4 个必需位置中，`LyraAbilitySystemComponent.cpp:186`、`:216` 精确出现；`LyraHeroComponent.cpp` 只到文件；`LyraAbilitySet.cpp:118` 未出现 |
+| L04 | `LyraPawnData.h:45` 出现；应用位置 `LyraPawnExtensionComponent.cpp:146` 未出现 |
+
+其他观察：
+
+- 类型定义的 `at` 指向 `UCLASS(...)` 所在行，比问题集期望的 `class` 行早一行（SY02、SY04、CF01、L09 等）。SY02 和 L09 的规则接受“文件加类型名”，所以仍记为命中。
+- MS06：`ue_config_refs` 默认 `only_references=true`，查 `GamePhase` 返回 `matched: 0`；传 `only_references=false` 后 4 行声明全部出现。调用计划使用了 `only_references=false`。
+- CF01：用配置引用里的名字 `LyraAssetManager`（不带 `U` 前缀）调用 `ue_symbol` 返回 0 个定义；改用 `ULyraAssetManager` 后找到头文件。
+- L01：`ue_symbol` 给出 `LyraPlayerState.h`，规则接受该文件，记为命中；字段行 `:153` 没有出现在类型成员列表中。
+- 把 44 道题的中文问题整句作为 `ue_graph_query` `search` 的 `query`，44 题全部返回 0 个节点。
+
+## 3. grep 检索覆盖
+
+| 类别 | 题数 | 关键词命中文件数（合计） | 期望必需位置所在文件被内容命中 | 加上文件名命中后 | 期望行被命中 |
+| --- | --- | --- | --- | --- | --- |
+| overview | 3 | 88 | 2 / 31 | 31 / 31 | 0 / 31 |
+| symbol | 4 | 40 | 9 / 9 | 9 / 9 | 9 / 9 |
+| cross_file_references | 7 | 35 | 17 / 17 | 17 / 17 | 17 / 17 |
+| messages_tags | 6 | 53 | 12 / 13 | 12 / 13 | 7 / 13 |
+| config | 7 | 35 | 9 / 12 | 9 / 12 | 8 / 12 |
+| editor_assets | 7 | 43 | 0 / 8 | 8 / 8（只到资产文件名） | 0 / 8 |
+| holdout_converted | 10 | 363 | 23 / 23 | 23 / 23 | 19 / 23 |
+
+说明：
+
+- “命中文件数”是关键词出现过的文件数，包含二进制 LFS 指针文件；它反映检索结果的规模，不代表需要阅读的文件数。
+- 概览题的关键词 `Build.cs`、`.uplugin`、`Target.cs` 是文件名的一部分，内容搜索找不到，按文件名匹配才能找到。
+- 消息题中，调用处使用的是 Tag 宏名（如 `TAG_Lyra_Damage_Message`），Tag 字符串只出现在定义处，所以按 Tag 字符串搜索时调用行本身不一定被命中，但所在文件多数被命中。
+- Editor 资产是 LFS 指针，文本搜索只能通过文件名找到资产文件，看不到资产内部内容。
+
+## 4. `ue_symbol` 观察
+
+对 17 个符号调用了 `ue_symbol`，并与对应源文件逐项核对。
+
+- **函数**：返回定义起始 `文件:行`、签名，以及函数体内引用到的符号和调用，各自带 `文件:行`。例如 `EquipItem` 位于 `.cpp:148`，列出 6 个引用位置（150、153、156、158、160 行），函数体是 148–165 行。这些带行号的引用位置是文件路径本身不提供的索引。输出不带函数结束行。输出体积大于函数体本身：`EquipItem` 输出 1550 字节，函数体 445 字节；`RemoveEntry` 输出 1807 字节，函数体 466 字节；`ProcessAbilityInput` 输出 4765 字节，函数体 2719 字节。
+- **同名定义**：`OnExperienceLoaded` 返回全部 6 个候选，各带限定名和 `文件:行`，并注明不替调用方选择。
+- **类型**：返回类型位置、基类和成员列表，成员带 `文件:行`。成员列表并不总是完整：
+  - `ULyraPawnData` 列出了构造函数和 5 个字段，与问题集 SY02 的成员位置一致。
+  - `ULyraEquipmentManagerComponent` 只列出 1 个成员（模板函数 `GetFirstInstanceOfType`），头文件中的 `EquipItem`、`UnequipItem`、`EquipmentList` 等没有列出。
+  - `ALyraPlayerState` 列出 5 个成员，没有列出字段 `AbilitySystemComponent`（`.h:153`）。
+  - `UCommonSessionSubsystem` 只列出构造函数。
+  - `ULyraGamePhaseSubsystem`、`ULyraInventoryManagerComponent`、`ULyraGameplayCueManager` 的成员列表较完整。
+  - 成员列表不完整时，输出中没有标出省略。
+- **类型位置的行号**：类型的 `at` 指向 `UCLASS` 行。
+
+因此，`ue_symbol` 对函数能提供带行号的定义和引用位置；对类型，能提供文件、基类和部分成员位置，但成员列表可能不全，不能当作类型成员的完整清单。
+
+## 5. 紧凑输出抽查
+
+抽查了 7 个离线工具的紧凑输出（`ue_editor_assets` 因没有 Editor 未抽查），包括 `ue_graph_query` 的各 operation。
+
+- 抽查到的 `文件:行` 和文件路径都存在，行号都没有超出文件行数。
+- `ue_references`、`ue_config_refs`、`ue_message_flow`、`ue_symbol` 的条目带 `文件:行`。`ue_project_overview` 的条目带文件路径。
+- 图谱节点的位置只到文件，不到行；行号可以通过 `evidence` 加 `rel_id` 取得（例如 `LyraEquipmentManagerComponent.cpp:153`）。
+- 部分图谱节点没有位置：`search` 命中的类节点（如 `ULyraPawnData`）和 `overview` 中的 `gameplay_tag` 节点没有 `at`。
+- `ue_graph_query` `domain` 的汇总只给 `top_node_ids`，不带文件路径；结果中的 `next` 指出可以用 `operation=search` 或 `inspect` 继续查。
+- `uncertainty` 在 `detail=full` 下列出的关系只有 `rel_id`、`from`/`to` 节点 ID，没有名称和位置；另外传入 `relation` 和 `certainty` 过滤后，首页仍包含其他关系类型（`UNSUBSCRIBES_EVENT`）。用 `select` 指定节点时仍只返回汇总，提示语仍是 “add relation/kind/select filters to list items”。节点 ID 可以用 `inspect` 换成名称和文件。
+- `evidence` 传入节点 ID 时返回空页（`returned: 0`），没有说明需要 `rel_id`。
+- 输出文本中没有发现结论性判断或修改建议；关键词匹配到的 “Debug”“Debugger” 是符号名的一部分。
+
+以上问题只记录，没有修改工具行为。
+
+## 6. 测试
+
+在 Python 3.11.18 下运行：`python -m tests --suite core` 267 项通过；`python -m tests --suite components` 38 项通过。两次运行都没有跳过项。

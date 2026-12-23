@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ue-itps": {
+      "command": "<PYTHON_3_11_OR_NEWER>",
+      "args": [
+        "-m", "mcp_server",
+        "--project", "<PROJECT_DIR>/<PROJECT>.uproject"
+      ],
+      "cwd": "<UE_ITPS_REPO_DIR>"
+    }
+  }
+}

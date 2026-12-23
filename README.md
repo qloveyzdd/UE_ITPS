@@ -26,6 +26,7 @@ UE ITPS 用于回答“这个 Unreal Engine 工程里有什么、它们如何关
 | `information_pool/` | 扫描工程文件并生成带证据的 SQLite 文件图谱 |
 | `show/` | 在浏览器中本地搜索文件、证据和关系 |
 | `mcp_connection_pool/` | 被动匹配宿主已暴露的 UE 只读连接 |
+| `mcp_server/`、`compact/` | 可选的 stdio MCP 服务和紧凑输出投影 |
 | `tests/` | 统一运行核心、组件和 Lyra 回归测试 |
 
 ## 快速开始
@@ -81,6 +82,83 @@ npm run dev
 npm test
 ```
 
+## MCP 服务（可选）
+
+`mcp_server/` 把常用的离线分析和 Editor 证据查询封装成一个 stdio MCP 服务，供支持 MCP 的客户端调用。服务对工程只读；`ue_graph_build` 只写服务自己的缓存目录。它的作用是告诉调用方工程里有什么、在哪里，不判断错误，也不给出修改建议。现有 CLI 的参数、输出和退出码不受影响。
+
+### 安装与启动
+
+MCP 依赖是可选项，需要 Python 3.11 或更高版本：
+
+```bash
+python -m pip install -r requirements-mcp.txt
+```
+
+在仓库根目录启动：
+
+```bash
+python -m mcp_server --project D:/Projects/MyGame/MyGame.uproject
+```
+
+服务通过 stdin/stdout 交换 MCP 协议消息，日志写到 stderr。缺少 `mcp` 依赖时，服务在 stderr 给出安装提示并以退出码 2 结束。
+
+| 启动参数 | 作用 |
+| --- | --- |
+| `--project X.uproject` | 工具调用的默认 `.uproject`。设置后，调用时可以省略 `project` 参数。必须是已存在的 `.uproject` 文件 |
+| `--cache-dir DIR` | 图谱和分析结果的缓存目录。默认是用户缓存目录：Windows 为 `%LOCALAPPDATA%/ue-itps/cache`，macOS 为 `~/Library/Caches/ue-itps`，Linux 为 `$XDG_CACHE_HOME/ue-itps` 或 `~/.cache/ue-itps` |
+| `--no-disk-cache` | 不写磁盘缓存，只在当前进程内缓存 |
+| `--allow-root DIR` | 路径参数必须位于该目录内，可以重复指定。默认是 `--project` 所在目录 |
+
+`--project` 和 `--allow-root` 都没有给出时，允许目录为空，工具调用中的路径会被拒绝并返回 `path-outside-allow-root`。因此至少应给出其中之一。调用参数里的相对路径，在有 `--project` 时相对该 `.uproject` 所在目录解析；否则相对唯一的 `--allow-root`；再否则相对当前工作目录。
+
+### 工具
+
+| 工具 | 用途 |
+| --- | --- |
+| `ue_project_overview` | 工程组成索引：`.uproject` 声明的模块及 Build.cs 路径、EngineAssociation 与解析到的引擎版本、插件声明统计、Target 及 Target.cs 路径、本地 `.uplugin` 列表，可选 Editor 会话和单个模块的依赖与文件数 |
+| `ue_graph_build` | 用离线 C++ 依赖、配置和 C++ Gameplay Message（可选已保存的 Editor 证据或现场 Editor 扫描）构建或刷新知识图谱，返回 `graph_id`、指纹、统计和校验状态，不返回图本身 |
+| `ue_graph_query` | 在已构建的图谱上查询：`search`、`inspect`、`neighbors`、`trace`、`impact`、`evidence`、`uncertainty`、`domain`、`compare`、`overview` |
+| `ue_references` | 工程内 C++ 调用方/被调用方、继承和字段关系；不给 `symbol` 时返回汇总计数，给 `symbol` 时返回带 `文件:行` 的关系 |
+| `ue_message_flow` | 按通道列出 C++ Gameplay Message 的发布、订阅和取消订阅位置；`include_editor=true` 时合并现场 Blueprint 消息扫描，`tags=true` 时附带 Gameplay Tag 信息 |
+| `ue_editor_assets` | 现场 Editor 证据：Blueprint 结构与引用、资产依赖、DataTable、DataAsset、Primary Asset 和关卡 Actor，定位到资产、图表、节点或属性。需要运行中且启用了 Python Remote Execution 的 Editor |
+| `ue_config_refs` | 配置声明及其中写出的资产、类和 Gameplay Tag 引用，以及 Primary Asset 类型规则；不带过滤条件时返回计数和文件汇总，带 `query`、`file` 或 `reference_kind` 时返回带 `文件:行` 的声明 |
+| `ue_symbol` | 定位 C++ 函数或类型定义。只有一个匹配时返回签名、`文件:行`、引用到的符号或成员；同名定义有多个时返回候选列表（限定名和 `文件:行`），不替调用方选择 |
+
+所有工具都接受 `project`（默认用 `--project`）、`detail`（`summary` / `compact` / `full`）、`limit`、`cursor`、`max_bytes`、`limits`、`warnings` 和 `format`。各工具自己的参数见客户端列出的工具说明。
+
+### 输出约定
+
+- **默认紧凑输出。** `format` 默认为 `compact`，返回不缩进的 JSON；`pretty` 返回同样内容的缩进 JSON；`cli` 返回对应 CLI 写出的原始文档，使用 `indent=2`。
+- **8 KB 上限与分页。** 单次结果默认上限 8 KB，可用 `max_bytes` 调整，最大 64 KB。列表默认每页 50 条，`limit` 最大 200。结果带 `page: {returned, total, next_cursor}`，没有后续页时省略 `next_cursor`。超过字节上限时按条目截断，标记 `truncated: true` 并给出 `next_cursor`；把 `next_cursor` 作为下一次调用的 `cursor` 继续读取。cursor 对应的快照变化后返回 `cursor_stale`，需要重新查询。
+- **省略的字段。** 紧凑输出省略默认值和空值，字段缺失表示默认值或空，不表示未知。
+- **limits。** 结果默认只带 `limits_ref`；完整的职责和边界说明通过资源 `ue-itps://limits/v1` 读取，或传 `limits=true` 内联。
+- **warnings。** `warnings` 可选 `grouped`（默认，按代码分组计数）、`all` 或 `none`。
+- **`unavailable`。** 表示某项信息这次没能取得，并附原因和引擎版本（能取得时），例如 Editor 缺少 Blueprint 工具集而改用回退读取、DataAsset 或属性读取失败、GameplayTagsToolset 不可用。它不等于“工程里没有这项内容”，也不应被当作空列表。
+- **错误。** 参数、输入或读取失败，以及找不到可用 Editor 时，结果为 `isError: true`，内容是 `{error: {kind, code, message}, hint?}`，例如 `editor-unavailable`。分析完成但有阻断问题的结果仍正常返回，`status` 为 `error`。
+
+### 客户端配置示例
+
+通用的 stdio 配置（`mcpServers` 格式），把占位路径换成实际路径，`command` 指向安装了 `requirements-mcp.txt` 的 Python 3.11+ 解释器：
+
+```json
+{
+  "mcpServers": {
+    "ue-itps": {
+      "command": "<PYTHON_3_11_OR_NEWER>",
+      "args": [
+        "-m", "mcp_server",
+        "--project", "<PROJECT_DIR>/<PROJECT>.uproject"
+      ],
+      "cwd": "<UE_ITPS_REPO_DIR>"
+    }
+  }
+}
+```
+
+需要改缓存位置、关闭磁盘缓存或允许多个目录时，在 `args` 中追加 `--cache-dir`、`--no-disk-cache` 或 `--allow-root`。Windows 路径在 JSON 中要把反斜杠写成 `\\`，或改用 `/`。同一份示例另存为 [docs/mcp_client_config.example.json](docs/mcp_client_config.example.json)。
+
+定位检测问题集和 M5 的工具覆盖检查见 [docs/evaluation/](docs/evaluation/)。
+
 ## 仓库结构
 
 | 路径 | 内容 |
@@ -91,6 +169,7 @@ npm test
 | `show/` | 本地图谱浏览器 |
 | `schemas/`、`edittools/schemas/` | CLI 输出契约 |
 | `docs/` | 架构、开发和测试说明 |
+| `mcp_server/`、`compact/` | MCP 服务与紧凑输出 |
 | `tests/` | Python 回归测试 |
 | `parsers/tree-sitter-ue-cpp/` | 独立维护的语法子模块 |
 | `LyraStarterGame/`、`ExternalProjects/` | 本地参考工程，默认不纳入仓库分发 |

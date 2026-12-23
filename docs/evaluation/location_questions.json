@@ -1,0 +1,3433 @@
+{
+  "schema": "ue-itps.location-questions.v1",
+  "version": 1,
+  "created": "2026-12-21",
+  "status": "accepted",
+  "purpose": "定位检测问题集：检查工具能否帮助 AI 找到项目中相关内容所在的原始文件和位置。按项目宗旨，工具不回答问题本身，也不判断对错；评分只看是否给出正确位置。",
+  "principles": [
+    "只评定位，不评解释是否正确。",
+    "细节以可靠性为主：期望位置只给能确认的精度；回答给出的位置可以比期望更粗，只要可靠并且在 acceptable_coarser_answers 范围内。",
+    "回答给出比证据更精确但无法确认的位置（例如猜测的行号、从多个候选中任选一个）不计为命中。",
+    "多定义、多调用点的题目要求列全，不能只挑一个。"
+  ],
+  "location_fields": {
+    "path": "相对工程根目录的文件路径",
+    "line / end_line": "仅在可靠时给出的行号或行范围",
+    "symbol": "类型、函数、字段、Tag 或被引用对象名",
+    "asset": "Editor 资产的包路径",
+    "object": "资产内的属性、图表、节点或 Actor（仅在能从证据确认时给出）",
+    "granularity": "file_line / file / asset / asset_property / asset_actor",
+    "certainty": "confirmed / candidate / unresolved",
+    "required": "true 为评分必需位置，false 为补充位置",
+    "verification": "source-verified（读取文本文件核对）/ asset-strings-verified（从 .uasset/.umap 的 LFS 内容提取字符串核对）/ unverified-needs-editor（需要 Editor 确认）"
+  },
+  "scoring": {
+    "per_question": {
+      "hit": 1.0,
+      "partial": 0.5,
+      "miss": 0.0
+    },
+    "modes": {
+      "closed_set": "需要找全所有必需位置（允许题目中注明的数量容差）",
+      "any_sufficient": "找到主要位置即可，其余为补充"
+    },
+    "granularity_credit": "命中期望行号（或没有行号时命中期望文件/资产）= 命中；只达到 acceptable_coarser_answers 中的较粗位置 = 部分命中；给出错误文件 = 未命中。",
+    "overall": "总分 = 各题得分之和 / 题数；另记录找到正确文件的比例、读取文件数、token 用量和调用次数，用于 M5 对照实验。",
+    "m5_usage": "三种条件（grep 加读文件、MCP、两者结合）使用同一组问题和同一评分规则；Editor 资产类题目需要运行中的 Editor，没有 Editor 时应单独统计或跳过。"
+  },
+  "projects": [
+    {
+      "id": "LyraStarterGame (UE 5.7 mirror)",
+      "source": "https://github.com/Rimor4/LyraStarterGame",
+      "commit": "87981b5a66157092f02e1cc75d77f1bef289469a",
+      "engine_association": "5.7",
+      "local_path": "/workspace/ue_itps_eval/lyra/Rimor4",
+      "note": "本地 .uasset/.umap 为 Git LFS 指针，资产内容从该提交的 LFS 对象读取字符串核对。"
+    }
+  ],
+  "counts_by_category": {
+    "overview": 3,
+    "symbol": 4,
+    "cross_file_references": 7,
+    "messages_tags": 6,
+    "config": 7,
+    "editor_assets": 7,
+    "holdout_converted": 10
+  },
+  "question_count": 44,
+  "expected_location_verification_counts": {
+    "source-verified": 145,
+    "asset-strings-verified": 15
+  },
+  "required_location_verification_counts": {
+    "source-verified": 105,
+    "asset-strings-verified": 8
+  },
+  "questions": [
+    {
+      "id": "OV01",
+      "category": "overview",
+      "question": "这个工程声明了哪些游戏模块？分别在哪个 .uproject 里声明，Build.cs 在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "LyraStarterGame.uproject",
+          "line": 8,
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "模块声明",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/LyraGame.Build.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "模块 Build.cs",
+          "verification": "source-verified"
+        },
+        {
+          "path": "LyraStarterGame.uproject",
+          "line": 17,
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "模块声明",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraEditor/LyraEditor.Build.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "模块 Build.cs",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "LyraStarterGame.uproject（只给出工程描述符）",
+        "Source/LyraGame/ 或 Source/LyraEditor/ 目录"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "两个模块名都给出，并至少定位到 .uproject 中的声明行或对应 Build.cs，记为命中；只给出 .uproject 或模块目录记为部分命中。"
+      },
+      "evidence_note": "读取 LyraStarterGame.uproject 的 Modules 数组（第 8、17 行），并确认两个 Build.cs 文件存在。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_read_project_descriptor",
+          "ue_find_build_descriptor"
+        ],
+        "planned_mcp": [
+          "ue_project_overview"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Modules",
+        "Build.cs"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "not_applicable（知识图谱不含插件/Target 清单）",
+        "offline_tools_combined": "hit",
+        "required_locations": 4,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [
+          "LyraGame"
+        ],
+        "natural_language_question_graph_search_matches": 0,
+        "file_graph": "hit",
+        "file_graph_found": "4/4"
+      }
+    },
+    {
+      "id": "OV02",
+      "category": "overview",
+      "question": "工程里有哪些本地插件？其中哪些是 GameFeature 插件（放在 Plugins/GameFeatures 下）？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/AsyncMixin/AsyncMixin.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonGame/CommonGame.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonLoadingScreen/CommonLoadingScreen.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/CommonUser.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameSettings/GameSettings.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameSubtitles/GameSubtitles.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameplayMessageRouter/GameplayMessageRouter.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/LyraExampleContent/LyraExampleContent.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/LyraExtTool/LyraExtTool.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/ModularGameplayActors/ModularGameplayActors.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/PocketWorlds/PocketWorlds.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/UIExtension/UIExtension.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/ShooterCore.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "GameFeature 插件",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/ShooterExplorer.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "GameFeature 插件",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterMaps/ShooterMaps.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "GameFeature 插件",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterTests/ShooterTests.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "GameFeature 插件",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/TopDownArena/TopDownArena.uplugin",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "GameFeature 插件",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/ 目录和 Plugins/GameFeatures/ 目录"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "列出 17 个 .uplugin 中至少 15 个，并正确区分 5 个 GameFeature 插件，记为命中；只给出 Plugins/ 目录记为部分命中。列出不存在的插件按误报记录。"
+      },
+      "evidence_note": "列出仓库中全部 *.uplugin（共 17 个，其中 Plugins/GameFeatures 下 5 个）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_find_build_descriptor",
+          "ue_read_plugin_descriptor"
+        ],
+        "planned_mcp": [
+          "ue_project_overview"
+        ]
+      },
+      "suggested_search_keywords": [
+        ".uplugin",
+        "GameFeatures"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "not_applicable（知识图谱不含插件/Target 清单）",
+        "offline_tools_combined": "hit",
+        "required_locations": 17,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "file_graph": "hit",
+        "file_graph_found": "17/17"
+      }
+    },
+    {
+      "id": "OV03",
+      "category": "overview",
+      "question": "工程定义了哪些 Target？它们的 Target.cs 文件分别在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraClient.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraEditor.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGameEOS.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGameSteam.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGameSteamEOS.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraServer.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraServerEOS.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraServerSteam.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraServerSteamEOS.Target.cs",
+          "granularity": "file",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/ 目录"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "列出 10 个 Target 中至少 9 个并给出文件路径记为命中；只给出 Source/ 目录记为部分命中。"
+      },
+      "evidence_note": "列出 Source/*.Target.cs 共 10 个；ue_inspect_targets 输出同样列出 10 个 Target。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_targets"
+        ],
+        "planned_mcp": [
+          "ue_project_overview"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Target.cs"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "not_applicable（知识图谱不含插件/Target 清单）",
+        "offline_tools_combined": "hit",
+        "required_locations": 10,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "file_graph": "hit",
+        "file_graph_found": "10/10"
+      }
+    },
+    {
+      "id": "SY01",
+      "category": "symbol",
+      "question": "ULyraEquipmentManagerComponent::EquipItem 的定义在哪个文件的哪一行？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 148,
+          "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+          "line": 123,
+          "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "声明",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp + 函数名 EquipItem"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出 .cpp:148 记为命中；给出 .cpp 文件加函数名记为部分命中（可接受的较粗位置）；只给出头文件声明不算命中，记为部分命中。"
+      },
+      "evidence_note": "rg 查找 'ULyraEquipmentManagerComponent::EquipItem(' 定义于 .cpp 第 148 行，声明于 .h 第 123 行。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_function（需先知道文件）",
+          "ue_list_cxx_functions"
+        ],
+        "planned_mcp": [
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "EquipItem"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "EquipItem"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "SY02",
+      "category": "symbol",
+      "question": "ULyraPawnData 这个类型定义在哪里？它有哪些成员字段？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 25,
+          "symbol": "ULyraPawnData",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "类型定义",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 37,
+          "symbol": "ULyraPawnData::PawnClass",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 41,
+          "symbol": "ULyraPawnData::AbilitySets",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 45,
+          "symbol": "ULyraPawnData::TagRelationshipMapping",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 49,
+          "symbol": "ULyraPawnData::InputConfig",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 53,
+          "symbol": "ULyraPawnData::DefaultCameraMode",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Character/LyraPawnData.h + 类型名 ULyraPawnData"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "定位到 LyraPawnData.h:25 或该文件加类型名即命中；成员字段列表用于检查 ue_symbol 输出是否完整，不作为定位评分的必要条件。"
+      },
+      "evidence_note": "rg 确认 class ULyraPawnData 在第 25 行；ue_inspect_cxx_type 输出的 member_anchors 行号为 37/41/45/49/53。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_type（需先知道文件）",
+          "ue_list_cxx_types"
+        ],
+        "planned_mcp": [
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "ULyraPawnData"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "ULyraPawnData"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "SY03",
+      "category": "symbol",
+      "question": "工程里有哪些名为 OnExperienceLoaded 的函数定义？分别在哪里？（同名定义不只一个）",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "line": 305,
+          "symbol": "ALyraGameMode::OnExperienceLoaded",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "line": 109,
+          "symbol": "ALyraPlayerState::OnExperienceLoaded",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+          "line": 46,
+          "symbol": "ULyraTeamCreationComponent::OnExperienceLoaded",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+          "line": 32,
+          "symbol": "ULyraBotCreationComponent::OnExperienceLoaded",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+          "line": 67,
+          "symbol": "ULyraFrontendStateComponent::OnExperienceLoaded",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Settings/LyraSettingsLocal.cpp",
+          "line": 532,
+          "symbol": "ULyraSettingsLocal::OnExperienceLoaded",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上各文件 + 函数名 OnExperienceLoaded"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "这是多定义题：应列出全部 6 个定义，不能只挑一个。列出至少 5 个记为命中，列出 2 到 4 个或只给文件名记为部分命中；只给 1 个记为未命中。"
+      },
+      "evidence_note": "rg '::OnExperienceLoaded' 找到 6 处定义。注意 LyraSettingsLocal::OnExperienceLoaded 无参数，签名与其余不同。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_function（需逐个文件调用）"
+        ],
+        "planned_mcp": [
+          "ue_symbol（多定义时应返回候选列表）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "OnExperienceLoaded"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 6,
+        "required_found_at_line_or_file": 6,
+        "keywords_used": [
+          "OnExperienceLoaded"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "SY04",
+      "category": "symbol",
+      "question": "ULyraEquipmentManagerComponent 类在哪个头文件里定义？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+          "line": 115,
+          "symbol": "ULyraEquipmentManagerComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h + 类型名"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出 .h:115 记为命中；给出头文件加类型名记为部分命中。"
+      },
+      "evidence_note": "rg 确认类定义在第 115 行（第 17 行为前置声明，不算定义）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_list_cxx_types",
+          "ue_inspect_cxx_type"
+        ],
+        "planned_mcp": [
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "ULyraEquipmentManagerComponent"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "ULyraEquipmentManagerComponent"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR01",
+      "category": "cross_file_references",
+      "question": "ULyraEquipmentManagerComponent::EquipItem 在项目代码里被哪些地方调用？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+          "line": 100,
+          "symbol": "ULyraQuickBarComponent::EquipItemInSlot",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp + 函数名 EquipItemInSlot"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "调用点按位置计：找全 1 个必需调用点记为命中；找到一部分记为部分命中；把 unresolved/candidate 的调用点说成确定调用不扣定位分，但记录为可信度标注错误。"
+      },
+      "evidence_note": "rg 'EquipItem\\b' 只有 LyraQuickBarComponent.cpp:100 一处调用（其余为定义和声明）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "EquipItem"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "EquipItem"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR02",
+      "category": "cross_file_references",
+      "question": "ULyraPawnExtensionComponent::InitializeAbilitySystem 是在哪里被调用的？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+          "line": 164,
+          "symbol": "ULyraHeroComponent::HandleChangeInitState",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Character/LyraHeroComponent.cpp + 函数名 HandleChangeInitState"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "调用点按位置计：找全 1 个必需调用点记为命中；找到一部分记为部分命中；把 unresolved/candidate 的调用点说成确定调用不扣定位分，但记录为可信度标注错误。"
+      },
+      "evidence_note": "rg 'InitializeAbilitySystem\\(' 只有 LyraHeroComponent.cpp:164 一处调用。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "InitializeAbilitySystem"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "InitializeAbilitySystem"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR03",
+      "category": "cross_file_references",
+      "question": "ULyraAbilitySet::GiveToAbilitySystem 在项目里有哪些调用位置？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "line": 207,
+          "symbol": "ALyraPlayerState::SetPawnData",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddAbilities.cpp",
+          "line": 219,
+          "symbol": "UGameFeatureAction_AddAbilities::AddActorAbilities",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 93,
+          "symbol": "FLyraEquipmentList::AddEntry",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上各文件 + 调用者函数名"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "调用点按位置计：找全 3 个必需调用点记为命中；找到一部分记为部分命中；把 unresolved/candidate 的调用点说成确定调用不扣定位分，但记录为可信度标注错误。 第 3 处在当前依赖分析中是 unresolved，若工具把它列为“未解析调用（调用位置已知）”也算找到该位置。"
+      },
+      "evidence_note": "rg 'GiveToAbilitySystem' 找到 3 处调用；依赖分析结果中前两处为 confirmed 调用边，第 3 处（LyraEquipmentManagerComponent.cpp:93）被列为 unresolved（outside_project_or_unresolved_name）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GiveToAbilitySystem"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "hit",
+        "required_locations": 3,
+        "required_found_at_line_or_file": 3,
+        "keywords_used": [
+          "GiveToAbilitySystem"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR04",
+      "category": "cross_file_references",
+      "question": "哪些代码会调用 ULyraEquipmentManagerComponent::UnequipItem？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+          "line": 117,
+          "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 215,
+          "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上文件 + 调用者函数名"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "调用点按位置计：找全 2 个必需调用点记为命中；找到一部分记为部分命中；把 unresolved/candidate 的调用点说成确定调用不扣定位分，但记录为可信度标注错误。"
+      },
+      "evidence_note": "rg 'UnequipItem' 找到这两处调用（LyraQuickBarComponent.cpp 其余出现是 UnequipItemInSlot）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "UnequipItem"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "UnequipItem"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR05",
+      "category": "cross_file_references",
+      "question": "项目 C++ 中有哪些类直接继承自 ULyraGameplayAbility？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+          "line": 14,
+          "symbol": "ULyraGamePhaseAbility",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Death.h",
+          "line": 22,
+          "symbol": "ULyraGameplayAbility_Death",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Jump.h",
+          "line": 21,
+          "symbol": "ULyraGameplayAbility_Jump",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Reset.h",
+          "line": 23,
+          "symbol": "ULyraGameplayAbility_Reset",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraGameplayAbility_FromEquipment.h",
+          "line": 18,
+          "symbol": "ULyraGameplayAbility_FromEquipment",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.h",
+          "line": 23,
+          "symbol": "ULyraGameplayAbility_Interact",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上各头文件 + 子类名"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "找全 6 个直接子类记为命中；找到 3 到 5 个记为部分命中。蓝图子类不在本题范围内（需要 Editor）。"
+      },
+      "evidence_note": "rg ': public ULyraGameplayAbility$' 找到 6 个直接子类；ULyraGameplayAbility_RangedWeapon 继承自 ULyraGameplayAbility_FromEquipment，是间接子类，不计入。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references（kinds=inherits）",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "public ULyraGameplayAbility"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 6,
+        "required_found_at_line_or_file": 6,
+        "keywords_used": [
+          "ULyraGameplayAbility"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR06",
+      "category": "cross_file_references",
+      "question": "ULyraExperienceManagerComponent::SetCurrentExperience 在哪里被调用？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "line": 297,
+          "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/GameModes/LyraGameMode.cpp + 函数名 OnMatchAssignmentGiven"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "调用点按位置计：找全 1 个必需调用点记为命中；找到一部分记为部分命中；把 unresolved/candidate 的调用点说成确定调用不扣定位分，但记录为可信度标注错误。"
+      },
+      "evidence_note": "rg 'SetCurrentExperience' 只有 LyraGameMode.cpp:297 一处调用。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "SetCurrentExperience"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "SetCurrentExperience"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "XR07",
+      "category": "cross_file_references",
+      "question": "Experience 加载完成后，哪些地方注册了 OnExperienceLoaded 回调（调用 CallOrRegister_OnExperienceLoaded 系列函数）？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "line": 459,
+          "symbol": "ALyraGameMode::InitGameState",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "line": 181,
+          "symbol": "ALyraPlayerState::PostInitializeComponents",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/AsyncAction_ExperienceReady.cpp",
+          "line": 80,
+          "symbol": "UAsyncAction_ExperienceReady::Step2_ListenToExperienceLoading",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+          "line": 43,
+          "symbol": "ULyraTeamCreationComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+          "line": 29,
+          "symbol": "ULyraBotCreationComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+          "line": 38,
+          "symbol": "ULyraFrontendStateComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上文件 + 调用者类型或函数名"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "3 个必需位置（普通优先级）全部找到记为命中；高/低优先级的 3 处为补充，找到可记录但不影响命中。"
+      },
+      "evidence_note": "rg 'CallOrRegister_OnExperienceLoaded' 的调用点：普通优先级 3 处，_HighPriority 2 处，_LowPriority 1 处（不含函数自身定义）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_references",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "CallOrRegister_OnExperienceLoaded"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 3,
+        "required_found_at_line_or_file": 3,
+        "keywords_used": [
+          "CallOrRegister_OnExperienceLoaded"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "MS01",
+      "category": "messages_tags",
+      "question": "Gameplay Message 通道 Lyra.Elimination.Message 在 C++ 里由哪里发出？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+          "line": 181,
+          "symbol": "ULyraHealthComponent::HandleOutOfHealth",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+          "line": 22,
+          "symbol": "TAG_Lyra_Elimination_Message",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "通道 Tag 定义",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Character/LyraHealthComponent.cpp + 函数名 HandleOutOfHealth"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出 LyraHealthComponent.cpp:181 记为命中；给出该文件加函数名记为部分命中。"
+      },
+      "evidence_note": "rg BroadcastMessage 与 Lyra.Elimination.Message：第 22 行定义静态 Tag，第 172 行赋给 Message.Verb，第 181 行广播；消息扫描结果把该处标为 confirmed。另有转发点（LyraGameState、LyraPlayerState、LyraVerbMessageReplication）通道为动态 Message.Verb，不算固定通道的发出位置。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_cxx_gameplay_messages"
+        ],
+        "planned_mcp": [
+          "ue_message_flow",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Lyra.Elimination.Message",
+        "BroadcastMessage"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "Lyra.Elimination.Message"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "MS02",
+      "category": "messages_tags",
+      "question": "哪些 C++ 代码监听了 Lyra.Elimination.Message？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+          "line": 19,
+          "symbol": "UAssistProcessor::StartListening",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+          "line": 19,
+          "symbol": "UElimChainProcessor::StartListening",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+          "line": 19,
+          "symbol": "UElimStreakProcessor::StartListening",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上各文件 + 函数名 StartListening"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "3 处监听全部找到记为命中；找到 1 到 2 处记为部分命中。蓝图中的监听需要 Editor，不计入。"
+      },
+      "evidence_note": "rg RegisterListener 找到 3 处使用该通道；消息扫描结果均标为 static/confirmed。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_cxx_gameplay_messages"
+        ],
+        "planned_mcp": [
+          "ue_message_flow",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Lyra.Elimination.Message",
+        "RegisterListener"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 3,
+        "required_found_at_line_or_file": 3,
+        "keywords_used": [
+          "Lyra.Elimination.Message"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "MS03",
+      "category": "messages_tags",
+      "question": "Lyra.Damage.Message 在哪里发出，又在哪里被监听？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.cpp",
+          "line": 144,
+          "symbol": "ULyraHealthSet::PostGameplayEffectExecute",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "发出",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+          "line": 20,
+          "symbol": "UAssistProcessor::StartListening",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "监听",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp",
+          "line": 26,
+          "symbol": "ULyraDamageLogDebuggerComponent::BeginPlay",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "监听",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "以上文件 + 函数名"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "发出位置和两处监听都找到记为命中；只找到其中一部分记为部分命中。"
+      },
+      "evidence_note": "LyraHealthSet.cpp:19 定义 TAG_Lyra_Damage_Message，第 144 行广播；AssistProcessor.cpp:20 与 LyraDamageLogDebuggerComponent.cpp:26 监听。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_cxx_gameplay_messages"
+        ],
+        "planned_mcp": [
+          "ue_message_flow",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Lyra.Damage.Message"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 3,
+        "required_found_at_line_or_file": 3,
+        "keywords_used": [
+          "Lyra.Damage.Message"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "MS04",
+      "category": "messages_tags",
+      "question": "ShooterCore 的连续淘汰（ElimChain）处理器在哪里广播消息？它广播的通道在代码里能确定吗？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+          "line": 53,
+          "symbol": "UElimChainProcessor::OnEliminationMessage",
+          "granularity": "file_line",
+          "certainty": "unresolved",
+          "required": true,
+          "role": "广播位置，通道为动态值",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+          "line": 46,
+          "symbol": "ElimChainMessage.Verb",
+          "granularity": "file_line",
+          "certainty": "unresolved",
+          "required": false,
+          "role": "通道来源",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/MessageProcessors/ElimChainProcessor.h",
+          "line": 40,
+          "symbol": "UElimChainProcessor::ElimChainTags",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "通道取值来源（配置的映射表）",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "ElimChainProcessor.cpp + 函数名 OnEliminationMessage"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出广播位置 ElimChainProcessor.cpp:53，并说明通道无法从该处静态确定（来自 ElimChainTags 映射），记为命中；只给位置、未说明通道不确定，记为部分命中；给出某个具体通道名并声称确定，记为误报。"
+      },
+      "evidence_note": "阅读 ElimChainProcessor.cpp 第 43 到 53 行：通道取自 ElimChainTags.Find(ChainCounter)，消息扫描结果把该处标为 dynamic。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_cxx_gameplay_messages"
+        ],
+        "planned_mcp": [
+          "ue_message_flow"
+        ]
+      },
+      "suggested_search_keywords": [
+        "ElimChain",
+        "BroadcastMessage"
+      ],
+      "verification_status": "verified",
+      "note": "本题检查“可靠性优先”：位置可以精确到行，但通道应标为不确定。",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "OnEliminationMessage"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "MS05",
+      "category": "messages_tags",
+      "question": "Lyra.Inventory.Message.StackChanged 这个消息在哪里定义、在哪里发出？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "line": 77,
+          "symbol": "FLyraInventoryList::BroadcastChangeMessage",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "发出",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "line": 18,
+          "symbol": "TAG_Lyra_Inventory_Message_StackChanged",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "Tag 定义",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp + 函数名 BroadcastChangeMessage"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出第 77 行记为命中；给出该文件加函数名记为部分命中。"
+      },
+      "evidence_note": "rg 确认第 18 行定义、第 77 行广播。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_cxx_gameplay_messages"
+        ],
+        "planned_mcp": [
+          "ue_message_flow",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Lyra.Inventory.Message.StackChanged"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "Lyra.Inventory.Message.StackChanged"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "MS06",
+      "category": "messages_tags",
+      "question": "ShooterGame.GamePhase.* 这些阶段 Tag 在哪些配置文件里声明？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "line": 54,
+          "symbol": "ShooterGame.GamePhase.Playing",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "line": 55,
+          "symbol": "ShooterGame.GamePhase.PostGame",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "line": 56,
+          "symbol": "ShooterGame.GamePhase.Warmup",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Config/DefaultGameplayTags.ini",
+          "line": 102,
+          "symbol": "ShooterGame.GamePhase.MatchBeginCountdown",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "Config/DefaultGameplayTags.ini"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "两个配置文件都找到记为命中（行号可选）；只找到一个记为部分命中。"
+      },
+      "evidence_note": "rg 'GamePhase' 在 Config 与 Plugins/*/Config 下的结果。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GamePhase"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss",
+        "offline_tools_combined": "hit",
+        "required_locations": 4,
+        "required_found_at_line_or_file": 4,
+        "keywords_used": [
+          "GamePhase"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF01",
+      "category": "config",
+      "question": "项目使用的 AssetManager 类在哪个配置项里指定？这个类的 C++ 定义在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultEngine.ini",
+          "line": 26,
+          "symbol": "AssetManagerClassName",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "配置项",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/System/LyraAssetManager.h",
+          "line": 31,
+          "symbol": "ULyraAssetManager",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "类定义",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultEngine.ini",
+        "Source/LyraGame/System/LyraAssetManager.h"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "配置项和类定义文件都找到记为命中；只找到其中一个记为部分命中。"
+      },
+      "evidence_note": "DefaultEngine.ini 第 26 行；LyraAssetManager.h 第 31 行。配置扫描识别出该 class 引用，但知识图谱中的 class 节点没有关联到源文件。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph",
+          "ue_list_cxx_types"
+        ],
+        "planned_mcp": [
+          "ue_config_refs",
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "AssetManagerClassName"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "AssetManagerClassName",
+          "ULyraAssetManager"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF02",
+      "category": "config",
+      "question": "默认 GameMode 在哪里配置？它指向哪个资产，这个资产文件在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultEngine.ini",
+          "line": 66,
+          "symbol": "GlobalDefaultGameMode",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "配置项",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Content/B_LyraGameMode.uasset",
+          "asset": "/Game/B_LyraGameMode",
+          "granularity": "asset",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "被引用资产",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultEngine.ini"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "给出配置行（或 DefaultEngine.ini）并指出资产 B_LyraGameMode 记为命中；只找到配置文件记为部分命中。"
+      },
+      "evidence_note": "DefaultEngine.ini 第 66 行；Content/B_LyraGameMode.uasset 存在（本地为 LFS 指针）。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GlobalDefaultGameMode"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "GlobalDefaultGameMode",
+          "B_LyraGameMode"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF03",
+      "category": "config",
+      "question": "游戏默认启动的地图在哪里配置，是哪张地图？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultEngine.ini",
+          "line": 68,
+          "symbol": "GameDefaultMap",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "配置项",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap",
+          "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+          "granularity": "asset",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "地图文件",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultEngine.ini"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出配置行或 DefaultEngine.ini 并指出 L_LyraFrontEnd 记为命中；只给配置文件记为部分命中。"
+      },
+      "evidence_note": "DefaultEngine.ini 第 68 行；地图文件存在。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GameDefaultMap"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "GameDefaultMap"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF04",
+      "category": "config",
+      "question": "AbilitySystemGlobals 和 GameplayCueManager 分别被替换成了哪个项目类？在哪里配置，类定义在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 15,
+          "symbol": "AbilitySystemGlobalsClassName",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemGlobals.h",
+          "line": 13,
+          "symbol": "ULyraAbilitySystemGlobals",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 18,
+          "symbol": "GlobalGameplayCueManagerClass",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+          "line": 21,
+          "symbol": "ULyraGameplayCueManager",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultGame.ini",
+        "两个类的头文件"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "两个配置项都找到记为命中；类定义文件作为补充。只找到一个配置项记为部分命中。"
+      },
+      "evidence_note": "DefaultGame.ini 第 15、18 行；两个头文件的类定义行。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs",
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "AbilitySystemGlobalsClassName",
+        "GlobalGameplayCueManagerClass"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 4,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "AbilitySystemGlobalsClassName",
+          "GlobalGameplayCueManagerClass"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF05",
+      "category": "config",
+      "question": "LyraAssetManager 的兜底 DefaultPawnData 在哪里配置，指向哪个资产？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 56,
+          "symbol": "DefaultPawnData",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "配置项",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Content/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.uasset",
+          "asset": "/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn",
+          "granularity": "asset",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultGame.ini"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出配置行或 DefaultGame.ini 并指出 DefaultPawnData_EmptyPawn 记为命中。"
+      },
+      "evidence_note": "DefaultGame.ini 第 56 行；资产文件存在，资产字符串中可见 NativeClass LyraPawnData。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs"
+        ]
+      },
+      "suggested_search_keywords": [
+        "DefaultPawnData"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "DefaultPawnData"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF06",
+      "category": "config",
+      "question": "LyraExperienceDefinition 这类主资产在配置里登记为从哪些目录扫描？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 65,
+          "symbol": "PrimaryAssetTypesToScan: LyraExperienceDefinition",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultGame.ini"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出第 65 行或 DefaultGame.ini 并指出目录 /Game/System/Experiences 记为命中。注意插件中的 Experience 资产不在这一目录下，本题只问配置登记的扫描目录。"
+      },
+      "evidence_note": "DefaultGame.ini 第 65 行，Directories=((Path=\"/Game/System/Experiences\"))，SpecificAssets 含 B_LyraFrontEnd_Experience。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs",
+          "ue_graph_query"
+        ]
+      },
+      "suggested_search_keywords": [
+        "PrimaryAssetTypesToScan",
+        "LyraExperienceDefinition"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "LyraExperienceDefinition"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "CF07",
+      "category": "config",
+      "question": "GameFeature 子系统使用的项目策略类在哪里配置？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 52,
+          "symbol": "GameFeaturesManagerClassName",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h",
+          "line": 19,
+          "symbol": "ULyraGameFeaturePolicy",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Config/DefaultGame.ini"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出第 52 行或 DefaultGame.ini 并指出 ULyraGameFeaturePolicy 记为命中。"
+      },
+      "evidence_note": "DefaultGame.ini 第 52 行；LyraGameFeaturePolicy.h 第 19 行。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_config_refs"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GameFeaturesManagerClassName"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "GameFeaturesManagerClassName"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "EA01",
+      "category": "editor_assets",
+      "question": "蓝图 B_LyraGameMode 的父类是哪个 C++ 类？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Content/B_LyraGameMode.uasset",
+          "symbol": "LyraGameMode",
+          "asset": "/Game/B_LyraGameMode",
+          "object": "ParentClass",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+          "line": 37,
+          "symbol": "ALyraGameMode",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "父类定义",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Content/B_LyraGameMode.uasset（资产级）"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "指出 B_LyraGameMode 的父类为 LyraGameMode 并给出资产路径记为命中；只给出资产路径记为部分命中。"
+      },
+      "evidence_note": "本地 Content/B_LyraGameMode.uasset 只是 Git LFS 指针；从该镜像提交 87981b5 的 LFS 内容提取字符串，可见 ParentClass Class'/Script/LyraGame.LyraGameMode'。未在 Editor 中打开。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_blueprint_structure",
+          "ue_editor_inspect_blueprint（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "B_LyraGameMode"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [
+          "B_LyraGameMode"
+        ],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "EA02",
+      "category": "editor_assets",
+      "question": "默认 Experience 资产 B_LyraDefaultExperience 指定了哪个 PawnData 和哪个 HUD 布局？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+          "symbol": "SimplePawnData",
+          "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+          "object": "DefaultPawnData",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        },
+        {
+          "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+          "symbol": "W_DefaultHUDLayout",
+          "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+          "object": "Actions[].Layout (GameFeatureAction_AddWidgets)",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Content/System/Experiences/B_LyraDefaultExperience.uasset（资产级）"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "指出 SimplePawnData 并给出该 Experience 资产路径记为命中；只给出资产路径记为部分命中。"
+      },
+      "evidence_note": "LFS 内容字符串中可见 /Game/Characters/Heroes/SimplePawnData/SimplePawnData、DefaultPawnData、/Game/UI/Hud/W_DefaultHUDLayout、GameFeatureAction_AddWidgets。属性与值的对应关系由字符串推断，未在 Editor 中核对。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_primary_assets",
+          "ue_editor_scan_blueprint_structure（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "B_LyraDefaultExperience"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "EA03",
+      "category": "editor_assets",
+      "question": "ShooterCore 的 HeroData_ShooterGame 使用了哪个 AbilityTagRelationshipMapping 资产和哪个 AbilitySet？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "symbol": "TagRelationships_ShooterHero",
+          "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+          "object": "TagRelationshipMapping",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "symbol": "AbilitySet_ShooterHero",
+          "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+          "object": "AbilitySets",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset（资产级）"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "两个引用都指出记为命中；只给出 HeroData 资产路径记为部分命中。"
+      },
+      "evidence_note": "LFS 内容字符串中可见 TagRelationshipMapping、/ShooterCore/Game/TagRelationships_ShooterHero、AbilitySets、/ShooterCore/Game/AbilitySet_ShooterHero。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_data_assets",
+          "ue_editor_scan_primary_assets（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "HeroData_ShooterGame"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "EA04",
+      "category": "editor_assets",
+      "question": "AbilitySet_ShooterHero 里给能力配置了哪些 InputTag？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset",
+          "symbol": "InputTag.Jump, InputTag.Weapon.ADS, InputTag.Weapon.Grenade, InputTag.Ability.Dash, InputTag.Ability.Melee, InputTag.Ability.Emote, InputTag.Ability.Quickslot.Drop, InputTag.Ability.Quickslot",
+          "asset": "/ShooterCore/Game/AbilitySet_ShooterHero",
+          "object": "GrantedGameplayAbilities[].InputTag",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset（资产级）"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出该资产路径并列出其中大部分 InputTag 记为命中；只给出资产路径记为部分命中。"
+      },
+      "evidence_note": "LFS 内容字符串中可见上述 8 个 InputTag.* 以及对应的 GA_* 能力类引用。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_data_assets（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "AbilitySet_ShooterHero",
+        "InputTag"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "EA05",
+      "category": "editor_assets",
+      "question": "关卡 L_InteractionTestMap 里放置了哪些可交互物体（Actor）？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+          "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+          "object": "B_InteractableRock3, B_InteractableRock6（B_InteractableRock）",
+          "granularity": "asset_actor",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+          "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+          "object": "B_InteractableChair 类的 Actor（实例名未从字符串确认）",
+          "granularity": "asset",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap（关卡级）"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出关卡路径并指出其中有 B_InteractableRock / B_InteractableChair 记为命中；只给出关卡路径记为部分命中。按可靠性原则，Actor 实例名只在能确认时给出。"
+      },
+      "evidence_note": "LFS 内容字符串中可见 /ShooterExplorer/Items/B_InteractableRock、B_InteractableChair、B_InteractableRock3、B_InteractableRock6，以及 LyraWorldSettings、LyraPlayerStart*。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_level_actors（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "L_InteractionTestMap"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "EA06",
+      "category": "editor_assets",
+      "question": "蓝图 B_InteractableRock 在交互选项里授予哪个交互能力？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+          "symbol": "GA_Interaction_Collect",
+          "asset": "/ShooterExplorer/Items/B_InteractableRock",
+          "object": "InteractionOption.InteractionAbilityToGrant",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset（资产级）"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "指出 GA_Interaction_Collect 并给出资产路径记为命中；只给资产路径记为部分命中。"
+      },
+      "evidence_note": "LFS 内容字符串中可见 InteractionOption、InteractionAbilityToGrant、/ShooterExplorer/Interact/GA_Interaction_Collect；父类为 LyraWorldCollectable。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_blueprint_structure",
+          "ue_editor_inspect_blueprint（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "B_InteractableRock"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "EA07",
+      "category": "editor_assets",
+      "question": "Ability Tag Relationship Mapping 资产 TagRelationships_ShooterHero 里出现了哪些能力 Tag 和状态 Tag？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+          "symbol": "Ability.Type.Action(.ADS/.Dash/.Drop/.Emote/.Grenade/.Melee/.Reload/.WeaponFire), Movement.Mode.Falling, Status.Death.Dead, Status.Death.Dying",
+          "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+          "object": "AbilityTagRelationships",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": true,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset（资产级）"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "给出资产路径记为命中所需的最低要求；列出其中的 Tag 为补充。每条映射中哪个 Tag 阻止或取消哪个 Tag 的对应关系无法从字符串可靠确认，不作要求。"
+      },
+      "evidence_note": "LFS 内容字符串中可见上述 Tag 以及 AbilityTagsToBlock、AbilityTagsToCancel、ActivationRequiredTags、ActivationBlockedTags 字段名；NativeClass 为 LyraAbilityTagRelationshipMapping。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_editor_scan_data_assets（需要 Editor）"
+        ],
+        "planned_mcp": [
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "TagRelationships_ShooterHero"
+      ],
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "miss（离线图谱没有 Editor 资产内容）",
+        "offline_tools_combined": "not_run（需要 Editor）",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 0,
+        "keywords_used": [],
+        "natural_language_question_graph_search_matches": 0,
+        "note": "所需位置在 Editor 资产内；离线图谱没有 Editor 证据，本机没有 Editor，Editor 扫描未运行。"
+      }
+    },
+    {
+      "id": "L01",
+      "category": "holdout_converted",
+      "question": "Lyra 中玩家的 Ability System Component 由哪个对象持有？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.h",
+          "line": 153,
+          "symbol": "ALyraPlayerState::AbilitySystemComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "持有 ASC 的成员",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "line": 34,
+          "symbol": "ALyraPlayerState::ALyraPlayerState",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "创建位置",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+          "line": 105,
+          "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "把 ASC 关联到 Pawn 的位置",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameState.h",
+          "line": 86,
+          "symbol": "ALyraGameState::AbilitySystemComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "另一个 ASC 持有者（全局，主要用于 GameplayCue），用于区分",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Player/LyraPlayerState.h 或 LyraPlayerState.cpp + 类型名 ALyraPlayerState"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "指出 ALyraPlayerState 并给出 LyraPlayerState.h:153（或该文件）记为命中；只给出 LyraPlayerState 文件记为部分命中。"
+      },
+      "evidence_note": "LyraPlayerState.h:153 声明成员，LyraPlayerState.cpp:34 创建子对象；LyraHeroComponent.cpp:164 把 PlayerState 的 ASC 交给 PawnExtensionComponent 初始化。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_analyze_cxx_dependencies",
+          "knowledge_query neighbors"
+        ],
+        "planned_mcp": [
+          "ue_graph_query",
+          "ue_references",
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "AbilitySystemComponent",
+        "LyraPlayerState"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L01"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "AbilitySystemComponent"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L02",
+      "category": "holdout_converted",
+      "question": "Lyra 的 Game Phase 如何使用 Gameplay Tag 区分阶段？相关代码和资产在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+          "line": 44,
+          "symbol": "ULyraGamePhaseAbility::GamePhaseTag",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "阶段能力上的阶段 Tag",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+          "line": 46,
+          "symbol": "ULyraGamePhaseSubsystem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "阶段管理子系统",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Playing.uasset",
+          "symbol": "ShooterGame.GamePhase.Playing",
+          "asset": "/ShooterCore/Experiences/Phases/Phase_Playing",
+          "object": "GamePhaseTag",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "asset-strings-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Warmup.uasset",
+          "symbol": "ShooterGame.GamePhase.Warmup",
+          "asset": "/ShooterCore/Experiences/Phases/Phase_Warmup",
+          "object": "GamePhaseTag",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "asset-strings-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_PostGame.uasset",
+          "symbol": "ShooterGame.GamePhase.PostGame",
+          "asset": "/ShooterCore/Experiences/Phases/Phase_PostGame",
+          "object": "GamePhaseTag",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/AbilitySystem/Phases/ 目录"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "两个 C++ 位置（或 Phases 目录）都找到记为命中；阶段蓝图资产为补充。"
+      },
+      "evidence_note": "LyraGamePhaseAbility.h:35-44 的注释和 GamePhaseTag 成员；LyraGamePhaseSubsystem.h:38-46 的注释和类定义。三个 Phase_* 蓝图的 LFS 字符串中可见 ParentClass LyraGamePhaseAbility、GamePhaseTag 及各自的 ShooterGame.GamePhase.* 值。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_list_cxx_types",
+          "ue_inspect_cxx_type"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_graph_query",
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GamePhase"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L02"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "GamePhase"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L03",
+      "category": "holdout_converted",
+      "question": "Lyra 如何通过 Input Tag 激活 Gameplay Ability？相关代码在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.cpp",
+          "line": 118,
+          "symbol": "ULyraAbilitySet::GiveToAbilitySystem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "授予能力时把 InputTag 写入 Spec",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+          "line": 343,
+          "symbol": "ULyraHeroComponent::Input_AbilityInputTagPressed",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "输入按下入口",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+          "line": 186,
+          "symbol": "ULyraAbilitySystemComponent::AbilityInputTagPressed",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "按 InputTag 记录按下的能力",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+          "line": 216,
+          "symbol": "ULyraAbilitySystemComponent::ProcessAbilityInput",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "处理输入并激活",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+          "line": 380,
+          "symbol": "ALyraPlayerController::PostProcessInput",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "每帧调用处",
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp + 函数名",
+        "Source/LyraGame/Character/LyraHeroComponent.cpp + 函数名"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "4 个必需位置中找到至少 3 个记为命中；找到 1 到 2 个记为部分命中。"
+      },
+      "evidence_note": "逐行阅读上述文件确认：LyraAbilitySet.cpp:118 写入 InputTag；LyraHeroComponent.cpp:283 绑定输入、343-351 转发；LyraAbilitySystemComponent.cpp:192 比较 Spec 上的 InputTag，216 起的 ProcessAbilityInput 在 283 行调用 TryActivateAbility；LyraPlayerController.cpp:380 调用 ProcessAbilityInput。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_function",
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_references"
+        ]
+      },
+      "suggested_search_keywords": [
+        "InputTag",
+        "AbilityInputTagPressed",
+        "ProcessAbilityInput"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L03"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "hit",
+        "required_locations": 4,
+        "required_found_at_line_or_file": 4,
+        "keywords_used": [
+          "InputTag",
+          "ProcessAbilityInput"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L04",
+      "category": "holdout_converted",
+      "question": "Lyra 的 Ability Tag Relationship Mapping 在哪里配置？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "line": 45,
+          "symbol": "ULyraPawnData::TagRelationshipMapping",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "配置字段",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+          "line": 146,
+          "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "应用位置",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+          "line": 42,
+          "symbol": "ULyraAbilityTagRelationshipMapping",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "类型定义",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "symbol": "TagRelationships_ShooterHero",
+          "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+          "object": "TagRelationshipMapping",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "资产中的配置实例",
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Character/LyraPawnData.h + 字段名 TagRelationshipMapping"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "配置字段 LyraPawnData.h:45 和应用位置 LyraPawnExtensionComponent.cpp:146 都找到记为命中；只找到其中一个记为部分命中。"
+      },
+      "evidence_note": "rg 'TagRelationshipMapping' 的全部结果；HeroData_ShooterGame 的 LFS 字符串中可见 TagRelationships_ShooterHero。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_type",
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_references",
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "TagRelationshipMapping"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L04"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "hit",
+        "offline_tools_combined": "hit",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "TagRelationshipMapping"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L05",
+      "category": "holdout_converted",
+      "question": "Lyra 的交互选项通过什么 Gameplay Tag 触发交互能力？相关代码和资产在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+          "line": 18,
+          "symbol": "TAG_Ability_Interaction_Activate",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "Tag 定义",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+          "line": 96,
+          "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "设置事件 Tag",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+          "line": 114,
+          "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "用事件触发目标能力",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Interact/GA_Interaction_Collect.uasset",
+          "symbol": "Ability.Interaction.Activate",
+          "asset": "/ShooterExplorer/Interact/GA_Interaction_Collect",
+          "object": "AbilityTriggers",
+          "granularity": "asset_property",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "被触发的交互能力资产",
+          "verification": "asset-strings-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp + 函数名 TriggerInteraction"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "找到 LyraGameplayAbility_Interact.cpp 中的 Tag 定义或使用位置，并能指出 Tag 为 Ability.Interaction.Activate，记为命中；只给出该文件记为部分命中。"
+      },
+      "evidence_note": "阅读 LyraGameplayAbility_Interact.cpp 第 18、96、114-117 行；GA_Interaction_Collect 的 LFS 字符串中可见 Ability.Interaction.Activate 和 AbilityTriggers、TriggerSource GameplayEvent。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_function",
+          "ue_scan_cxx_gameplay_messages"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_editor_query（需要 Editor）"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Ability.Interaction.Activate",
+        "TriggerInteraction"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L05"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "TriggerInteraction"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L06",
+      "category": "holdout_converted",
+      "question": "Lyra 的 Inventory 和 Equipment 在所有权与网络复制上有什么区别？应该去哪些文件查看？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+          "line": 170,
+          "symbol": "FLyraInventoryList InventoryList",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "库存列表复制",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "line": 156,
+          "symbol": "ULyraInventoryManagerComponent::GetLifetimeReplicatedProps",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "line": 92,
+          "symbol": "FLyraInventoryList::AddEntry",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "库存实例创建与 Outer",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+          "line": 155,
+          "symbol": "FLyraEquipmentList EquipmentList",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "装备列表复制",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 145,
+          "symbol": "ULyraEquipmentManagerComponent::GetLifetimeReplicatedProps",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 86,
+          "symbol": "FLyraEquipmentList::AddEntry",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "装备实例创建与 Outer",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.cpp",
+          "line": 19,
+          "symbol": "ULyraInventoryItemInstance::GetLifetimeReplicatedProps",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+          "line": 35,
+          "symbol": "ULyraEquipmentInstance::GetLifetimeReplicatedProps",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Inventory/ 目录",
+        "Source/LyraGame/Equipment/ 目录"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "按宗旨只评定位：Inventory 和 Equipment 两侧的管理组件文件都找到记为命中；只找到一侧记为部分命中。不评价 AI 对区别本身的解释。"
+      },
+      "evidence_note": "阅读两个 Manager 组件的头文件和实现，确认复制列表、DOREPLIFETIME 和 NewObject 创建位置。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_list_cxx_types",
+          "ue_inspect_cxx_type"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_project_overview"
+        ]
+      },
+      "suggested_search_keywords": [
+        "InventoryList",
+        "EquipmentList",
+        "GetLifetimeReplicatedProps"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L06"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "hit",
+        "required_locations": 4,
+        "required_found_at_line_or_file": 4,
+        "keywords_used": [
+          "InventoryList",
+          "EquipmentList"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L07",
+      "category": "holdout_converted",
+      "question": "Lyra 中装备实例在装备和卸下时如何创建与销毁？相关代码在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 86,
+          "symbol": "FLyraEquipmentList::AddEntry",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "创建实例",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 148,
+          "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 109,
+          "symbol": "FLyraEquipmentList::RemoveEntry",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "移除条目",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 121,
+          "symbol": "FLyraEquipmentList::RemoveEntry",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+          "line": 91,
+          "symbol": "ULyraEquipmentInstance::DestroyEquipmentActors",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "line": 167,
+          "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp + 函数名 AddEntry / RemoveEntry"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "创建位置（AddEntry:86）和移除位置（RemoveEntry:109）都找到记为命中；只找到其中一个记为部分命中。"
+      },
+      "evidence_note": "阅读 LyraEquipmentManagerComponent.cpp 第 68-127、148-179 行和 LyraEquipmentInstance.cpp 第 91 行起。注意：RemoveEntry 从列表中移除实例并销毁生成的 Actor，实例对象本身未见显式销毁调用。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_function",
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_references"
+        ]
+      },
+      "suggested_search_keywords": [
+        "AddEntry",
+        "RemoveEntry",
+        "EquipItem",
+        "UnequipItem"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L07"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "hit",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "AddEntry",
+          "RemoveEntry"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L08",
+      "category": "holdout_converted",
+      "question": "Lyra 的 ExperienceDefinition 和 GameMode 有什么关系？相关代码在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "line": 88,
+          "symbol": "ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "确定要加载的 Experience",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "line": 289,
+          "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "把 Experience 交给 ExperienceManagerComponent",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraExperienceManagerComponent.h",
+          "line": 30,
+          "symbol": "ULyraExperienceManagerComponent",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "GameState 上负责加载 Experience 的组件",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameState.cpp",
+          "line": 32,
+          "symbol": "ALyraGameState::ALyraGameState",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+          "line": 16,
+          "symbol": "ULyraExperienceDefinition",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "Source/LyraGame/GameModes/LyraExperienceManagerComponent.h"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "LyraGameMode.cpp 与 LyraExperienceManagerComponent 两处都找到记为命中；只找到一处记为部分命中。"
+      },
+      "evidence_note": "阅读 LyraGameMode.cpp 第 80-164、289-303 行，LyraExperienceManagerComponent.h 第 30 行，LyraGameState.cpp 第 32 行。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_inspect_cxx_function",
+          "ue_analyze_cxx_dependencies"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_references"
+        ]
+      },
+      "suggested_search_keywords": [
+        "Experience",
+        "OnMatchAssignmentGiven"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L08"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "hit",
+        "required_locations": 3,
+        "required_found_at_line_or_file": 3,
+        "keywords_used": [
+          "OnMatchAssignmentGiven",
+          "ULyraExperienceManagerComponent"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L09",
+      "category": "holdout_converted",
+      "question": "Lyra 的 CommonUser 插件提供哪些登录和会话能力？相关代码在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+          "line": 211,
+          "symbol": "UCommonUserSubsystem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "登录/用户初始化",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+          "line": 271,
+          "symbol": "UCommonSessionSubsystem",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "会话创建/搜索/加入",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+          "line": 290,
+          "symbol": "UCommonUserSubsystem::TryToInitializeForLocalPlay",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+          "line": 301,
+          "symbol": "UCommonUserSubsystem::TryToLoginForOnlinePlay",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+          "line": 292,
+          "symbol": "UCommonSessionSubsystem::HostSession",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+          "line": 300,
+          "symbol": "UCommonSessionSubsystem::JoinSession",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/AsyncAction_CommonUserInitialize.h",
+          "line": 24,
+          "symbol": "UAsyncAction_CommonUserInitialize",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Plugins/CommonUser/ 目录"
+      ],
+      "scoring": {
+        "mode": "closed_set",
+        "rule": "两个子系统头文件都找到记为命中；只找到 Plugins/CommonUser 目录或其中一个文件记为部分命中。"
+      },
+      "evidence_note": "列出 Plugins/CommonUser 的头文件，并确认类定义和主要函数声明所在行。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_read_plugin_descriptor",
+          "ue_list_cxx_types"
+        ],
+        "planned_mcp": [
+          "ue_project_overview",
+          "ue_symbol"
+        ]
+      },
+      "suggested_search_keywords": [
+        "CommonUser",
+        "CommonSession"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L09"
+      },
+      "verification_status": "verified",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 2,
+        "required_found_at_line_or_file": 2,
+        "keywords_used": [
+          "CommonUser"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    },
+    {
+      "id": "L10",
+      "category": "holdout_converted",
+      "question": "Lyra 为什么不应该用 Gameplay Cue 承担必须可靠同步的游戏逻辑？项目里与 Gameplay Cue 相关的代码在哪里？",
+      "project": "LyraStarterGame (UE 5.7 mirror)",
+      "answer_kind": "locations",
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+          "line": 21,
+          "symbol": "ULyraGameplayCueManager",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": true,
+          "role": "项目的 Cue 管理器",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 18,
+          "symbol": "GlobalGameplayCueManagerClass",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "role": "Cue 管理器配置",
+          "verification": "source-verified"
+        },
+        {
+          "path": "Config/DefaultGame.ini",
+          "line": 20,
+          "end_line": 21,
+          "symbol": "GameplayCueNotifyPaths",
+          "granularity": "file_line",
+          "certainty": "confirmed",
+          "required": false,
+          "verification": "source-verified"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h"
+      ],
+      "scoring": {
+        "mode": "any_sufficient",
+        "rule": "只评定位：找到 ULyraGameplayCueManager 的定义文件记为命中。“为什么”属于设计原因，项目源码中没有直接说明，需要 AI 结合 Epic 文档判断，不作为评分内容。"
+      },
+      "evidence_note": "rg 'Cue' 查找项目内 Cue 相关代码；在 Source/LyraGame 中未找到解释 GameplayCue 可靠性的注释。原问题出自 Epic 的 GAS 文档。",
+      "helpful_tools": {
+        "existing_cli": [
+          "ue_list_cxx_types",
+          "ue_scan_config_graph"
+        ],
+        "planned_mcp": [
+          "ue_symbol",
+          "ue_config_refs"
+        ]
+      },
+      "suggested_search_keywords": [
+        "GameplayCue"
+      ],
+      "source_question": {
+        "fixture": "edittools/tests/fixtures/lyra_question_holdout.json",
+        "id": "L10"
+      },
+      "verification_status": "partially_answerable_from_project",
+      "note": "原问题是“为什么”，项目内只能定位到相关实现，原因本身不在项目文件中。建议 M5 使用时只按定位评分。",
+      "tool_check": {
+        "graph_keyword_search": "partial",
+        "offline_tools_combined": "partial",
+        "required_locations": 1,
+        "required_found_at_line_or_file": 1,
+        "keywords_used": [
+          "GameplayCue"
+        ],
+        "natural_language_question_graph_search_matches": 0
+      }
+    }
+  ],
+  "retained_regression": {
+    "description": "保留现有 Lyra 检索用例作为事实正确性回归检测，不在本问题集中重复。它们检查单文件或成对头/源文件中的函数调用和类型成员，不等同于自然语言定位评分。",
+    "fixtures": [
+      {
+        "path": "tests/fixtures/lyra_retrieval_accuracy.json",
+        "cases": 27,
+        "description": "Source evidence and guidance checks; not an automatic natural-language routing score.",
+        "test": "tests/test_lyra_retrieval_accuracy.py"
+      },
+      {
+        "path": "tests/fixtures/lyra_retrieval_sampling.json",
+        "cases": 30,
+        "description": "30 个已用于规则复核的样本，不是保留集。",
+        "test": "tests/test_lyra_retrieval_sampling.py"
+      },
+      {
+        "path": "tests/fixtures/lyra_retrieval_holdout_v3.json",
+        "cases": 4,
+        "description": "规则 v3 后冻结的 4 个保留样本。",
+        "test": "tests/test_lyra_retrieval_sampling.py（同一测试文件加载）"
+      }
+    ],
+    "total_cases": 61
+  },
+  "excluded": [
+    {
+      "path": "edittools/ue_editor_tools/question_router.py",
+      "reason": "200 个模板由 20 个基础问题加动词前缀生成，测试为循环验证，不作为检测依据。"
+    }
+  ],
+  "other_ue_versions": {
+    "status": "placeholder",
+    "reason": "本机只有 Lyra 5.7 镜像，没有 UE 5.4、5.5、5.6、5.8、5.9 的工程源码，因此没有编写这些版本的题目，也没有编造位置。",
+    "placeholders": [
+      {
+        "id": "VER-5.4",
+        "engine_version": "5.4",
+        "project": null,
+        "questions": [],
+        "status": "needs_project_source"
+      },
+      {
+        "id": "VER-5.5",
+        "engine_version": "5.5",
+        "project": null,
+        "questions": [],
+        "status": "needs_project_source"
+      },
+      {
+        "id": "VER-5.6",
+        "engine_version": "5.6",
+        "project": null,
+        "questions": [],
+        "status": "needs_project_source"
+      },
+      {
+        "id": "VER-5.8",
+        "engine_version": "5.8",
+        "project": null,
+        "questions": [],
+        "status": "needs_project_source"
+      },
+      {
+        "id": "VER-5.9",
+        "engine_version": "5.9",
+        "project": null,
+        "questions": [],
+        "status": "needs_project_source"
+      }
+    ],
+    "suggestion": "取得其他版本的 Lyra 或其他 UE 工程后，可复用本集中与版本无关的题目（模块、符号、跨文件调用、消息、配置），逐条重新核对行号；Editor 资产题需要对应版本的 Editor 或 LFS 内容。"
+  },
+  "tool_check_method": {
+    "outputs": "/workspace/ue_itps_questions/tool_runs/",
+    "method": "只读运行 ue_analyze_cxx_dependencies、ue_scan_cxx_gameplay_messages、ue_scan_config_graph（通过 ci_shim 规避 Linux 路径大小写问题），使用已构建的离线知识图谱 kg.json（来源为上述三者，不含 Editor 证据）。对每题用人工选取的关键词做 graph search + neighbors + evidence，并检查期望位置（文件:行，或无行号时的文件）是否出现在结果中。概览题检查 information_pool 生成的 fg.sqlite 是否包含对应文件。Editor 扫描未运行。",
+    "caveat": "关键词由人工选取，相当于已经知道该搜什么；结果表示“工具输出中是否含有该位置”，不表示 AI 能从自然语言问题直接得到它。"
+  }
+}

@@ -49,3 +49,32 @@ description: 使用仓库 SourceTools 检查 UE 工程描述符、构建入口�
 - `function_id` 及 Scope ID 依赖文件选择和快照；底层 `evidence.unit` 需结合显式输入路径解释。
 - 先读 `validation`，再读 `limits`。warning 是有非阻断问题的完成结果；info-only 可以仍为 ok。退出码 0/1/2 分别表示无阻断完成、阻断扫描结果、参数/输入/读取失败。
 - 汇总明确区分文件清单范围、实际语法解析范围和人工职责覆盖；保留未解析与未分类项。校验通过不等于 UBT、UHT、Editor 或运行测试通过。
+
+## MCP 工具（可选）
+
+安装了 `requirements-mcp.txt` 后，可以用 stdio MCP 服务 `python -m mcp_server --project <X.uproject>`。MCP 返回紧凑输出，CLI 的输出不变。启动参数和输出约定见仓库根目录 README 的“MCP 服务”一节。下面只说明按所需信息选用哪个 MCP 工具，不替代原文件阅读。
+
+| 需要的信息 | MCP 工具 |
+|---|---|
+| 工程模块、Build.cs、Target、本地插件、引擎关联 | `ue_project_overview` |
+| 某个函数或类型的定义位置、签名、成员或引用到的符号 | `ue_symbol` |
+| 某个符号的调用方、被调用方、直接子类或字段关系 | `ue_references` |
+| 配置项及其引用的资产、类、Gameplay Tag | `ue_config_refs` |
+| Gameplay Message 通道的发布、订阅位置 | `ue_message_flow` |
+| 跨来源的实体、关系和证据位置 | 先 `ue_graph_build`，再 `ue_graph_query` |
+| Blueprint、DataAsset、DataTable、关卡 Actor 等 Editor 资产内容 | `ue_editor_assets`（需要运行中的 Editor） |
+
+### 查询方式
+
+1. 图谱 `search` 和各工具的 `query`、`symbol`、`channel` 按名称或子串匹配。先从问题中提取符号名、类型名、Tag 名、配置键或文件名，再用提取出的名称查询。
+2. 中文自然语言整句直接作为 `ue_graph_query` 的 `search` 查询时，会因为名称子串匹配而返回 0 个节点。这只表示没有名称包含整句，不表示工程里没有相关内容。
+3. 同名定义有多个时，`ue_symbol` 返回候选列表，每个候选带限定名和 `文件:行`。需要某一个时，用限定名或 `file` 参数再查。
+4. `ue_config_refs` 默认 `only_references=true`，只列带引用的声明。查找 Gameplay Tag 声明这类不带引用的配置项时，传 `only_references=false`。
+5. 结果带 `page.next_cursor` 或 `truncated: true` 时，还有未返回的条目，用 `cursor` 继续读取。
+6. `unavailable` 表示该信息这次没能取得，并附原因；不要把它当作“没有这项内容”。
+7. 图谱节点的位置通常只到文件；需要行号时，用 `ue_graph_query` 的 `evidence`（传 `rel_id`）、`ue_symbol`、`ue_references` 等返回 `文件:行` 的结果，或直接打开文件。
+
+### 结果的使用
+
+- 结果给出的是位置和事实，内容以原始文件为准。按结果中的 `文件:行` 或资产路径打开原始文件或资产继续查看。
+- candidate、unresolved、name_only 表示该关系需要到原文件确认。
