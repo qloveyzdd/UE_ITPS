@@ -501,3 +501,101 @@ class CliFormatTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RebudgetKeepsContinuationTests(_Base):
+    """Problem 3 follow-up: a second byte-budget pass must keep the continuation.
+
+    The projection budgets a page and leaves a next_cursor. ue_editor_assets then
+    adds tool/kind/evidence metadata, which can push the page over the budget
+    again. When the second pass can keep every item of that window (the page
+    only fits once next_cursor/truncated are dropped), the continuation must
+    still be reported, otherwise paging stops early and later items are lost.
+    """
+
+    def _structure_doc(self, count: int = 300) -> dict[str, Any]:
+        return {
+            "schema_version": "ue_editor_scan_blueprint_structure",
+            "kind": "blueprint_structure",
+            "editor": {"node_id": "n", "engine_version": "5.8.4-0+UE5"},
+            "blueprints": [
+                {
+                    "asset": f"/Game/Folder/B_Something_With_Long_Name_{i:03d}",
+                    "parent_class": "/Script/Engine.Actor",
+                    "graphs": [],
+                    "variables": [],
+                    "references": [],
+                }
+                for i in range(count)
+            ],
+            "validation": {"status": "ok", "problem_count": 0, "problems": []},
+        }
+
+    def test_rebudget_of_truncated_window_keeps_next_cursor(self) -> None:
+        from compact.paging import apply_byte_budget, encode_cursor
+
+        items = [{"asset": f"/Game/B_{i:03d}", "at": f"/Game/B_{i:03d}"} for i in range(10)]
+        cursor = encode_cursor(offset=10, snapshot=None)
+        doc = {
+            "items": items,
+            "page": {"returned": 10, "total": 100, "next_cursor": cursor},
+            "truncated": True,
+        }
+        base = size_bytes(dumps(doc))
+        for budget in range(base - 80, base):
+            out = apply_byte_budget(doc, list_keys=("items",), max_bytes=budget)
+            page = out.get("page") or {}
+            self.assertLessEqual(size_bytes(dumps(out)), budget)
+            self.assertEqual(page.get("returned"), len(out["items"]))
+            self.assertIn("next_cursor", page, (budget, page))
+            self.assertTrue(out.get("truncated"))
+            if len(out["items"]) == len(items):
+                kept_all_seen = True
+                self.assertEqual(page["next_cursor"], cursor)
+
+    def test_rebudget_of_finished_list_adds_no_cursor(self) -> None:
+        from compact.paging import apply_byte_budget
+
+        items = [{"asset": f"/Game/B_{i:03d}", "at": f"/Game/B_{i:03d}"} for i in range(10)]
+        doc = {"items": items, "page": {"returned": 10, "total": 10}}
+        out = apply_byte_budget(doc, list_keys=("items",), max_bytes=size_bytes(dumps(doc)) + 10)
+        self.assertNotIn("next_cursor", out["page"])
+        self.assertNotIn("truncated", out)
+
+    def test_structure_walk_with_added_metadata_covers_every_blueprint(self) -> None:
+        # Entry sizes chosen so that, on the unfixed code, the second budget
+        # pass kept the whole window of page 1 and dropped its next_cursor.
+        doc = self._structure_doc(400)
+        for row in doc["blueprints"]:
+            row["asset"] = row["asset"] + "x" * 57
+        collected: list[Any] = []
+        cursor = None
+        pages = 0
+        stopped_early = False
+        while pages < 200:
+            with mock.patch.object(
+                editor_assets_module, "run_editor_kind", return_value=json.loads(json.dumps(doc))
+            ), mock.patch.object(
+                editor_assets_module,
+                "_cache_editor_document",
+                return_value={
+                    "cache": "fresh",
+                    "fingerprint": "362dc3cfd3ed",
+                    "path": "E:/cache/editor_evidence/6367a86f4cb72281/362dc3cfd3ed1963a806d85a0ff494b2cd3f4a54571141d4e582a3afcdf400aa.json",
+                    "kind": "editor_evidence",
+                },
+            ):
+                outcome = run_editor_assets(self.cfg, kind="blueprint_structure", cursor=cursor)
+            compact = outcome.compact
+            pages += 1
+            items = compact.get("items") or []
+            page = compact.get("page") or {}
+            self.assertEqual(page.get("returned"), len(items))
+            self.assertLessEqual(size_bytes(compact), 8192)
+            collected.extend(items)
+            cursor = page.get("next_cursor")
+            if not cursor:
+                stopped_early = len(collected) < len(doc["blueprints"])
+                break
+        self.assertFalse(stopped_early, f"paging stopped after {pages} pages with {len(collected)} items")
+        self.assertEqual([i["asset"] for i in collected], [b["asset"] for b in doc["blueprints"]])

@@ -125,6 +125,31 @@ def apply_byte_budget(
         return out
 
     items = list(out[target_key])
+    # The incoming page may already be a truncated window (for example a
+    # byte-budgeted page that later grew past the budget because metadata
+    # was added). Keeping every item of that window does not mean the list
+    # is finished: if the input carried a next_cursor, or more items exist
+    # after this window according to page.total, the continuation must stay.
+    incoming_page = out.get("page") if isinstance(out.get("page"), Mapping) else {}
+    incoming_next = incoming_page.get("next_cursor")
+    incoming_total = incoming_page.get("total")
+    more_after_window = bool(incoming_next) or (
+        isinstance(incoming_total, int) and page_offset + len(items) < incoming_total
+    )
+
+    def _mark_continuation(candidate: dict[str, Any], page: dict[str, Any], mid: int) -> None:
+        if mid < len(items) or more_after_window:
+            if mid == len(items) and incoming_next:
+                page["next_cursor"] = incoming_next
+            else:
+                page["next_cursor"] = encode_cursor(
+                    offset=page_offset + mid, snapshot=snapshot
+                )
+            candidate["truncated"] = True
+        else:
+            page.pop("next_cursor", None)
+            candidate.pop("truncated", None)
+
     # Binary search the largest prefix that fits.
     low, high = 0, len(items)
     best = 0
@@ -136,14 +161,7 @@ def apply_byte_budget(
         page["returned"] = mid
         if "total" not in page:
             page["total"] = page.get("total", len(items) + page_offset)
-        if mid < len(items):
-            page["next_cursor"] = encode_cursor(
-                offset=page_offset + mid, snapshot=snapshot
-            )
-            candidate["truncated"] = True
-        else:
-            page.pop("next_cursor", None)
-            candidate.pop("truncated", None)
+        _mark_continuation(candidate, page, mid)
         candidate["page"] = page
         if size_bytes(dumps(candidate)) <= budget:
             best = mid
@@ -152,14 +170,17 @@ def apply_byte_budget(
         else:
             high = mid - 1
 
-    if best < len(items):
+    if best < len(items) or (more_after_window and not (out.get("page") or {}).get("next_cursor")):
         out["truncated"] = True
         page = dict(out.get("page") or {})
         page["returned"] = best
         page.setdefault("total", len(items) + page_offset)
-        page["next_cursor"] = encode_cursor(
-            offset=page_offset + best, snapshot=snapshot
-        )
+        if best == len(items) and incoming_next:
+            page["next_cursor"] = incoming_next
+        else:
+            page["next_cursor"] = encode_cursor(
+                offset=page_offset + best, snapshot=snapshot
+            )
         out["page"] = page
         out[target_key] = items[:best]
     return out
