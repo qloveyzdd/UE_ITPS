@@ -22,6 +22,8 @@ from mcp_server.paths import AllowRoots  # noqa: E402
 from mcp_server.tools.config_refs import config_refs_compact  # noqa: E402
 from mcp_server.tools.references import _symbol_matches, run_references  # noqa: E402
 from mcp_server.tools.symbol import _name_matches, run_symbol  # noqa: E402
+from mcp_server.tools.graph_query import run_graph_query  # noqa: E402
+from compact.paging import decode_cursor  # noqa: E402
 
 LYRA_ROOT = Path(os.environ.get("UE_ITPS_LYRA_ROOT", "/workspace/ue_itps_eval/lyra/Rimor4"))
 LYRA = LYRA_ROOT / "LyraStarterGame.uproject"
@@ -225,6 +227,31 @@ class LyraCoverageFixLiveTests(unittest.TestCase):
             and str(edge.get("at") or "").endswith("LyraEquipmentManagerComponent.cpp:93")
         ]
         self.assertEqual(len(unresolved), 1)
+
+    def test_uncertainty_full_pages_advance(self) -> None:
+        cursor = None
+        seen: list[str] = []
+        offsets: list[int] = []
+        for _ in range(4):
+            kwargs = {"operation": "uncertainty", "detail": "full", "limit": 20}
+            if cursor:
+                kwargs["cursor"] = cursor
+            compact = run_graph_query(self.cfg, **kwargs).compact
+            relations = compact.get("relations") or []
+            ids = [str(item.get("rel_id")) for item in relations]
+            self.assertTrue(ids)
+            self.assertTrue(set(ids).isdisjoint(seen), "page repeated earlier relations")
+            seen.extend(ids)
+            page = compact.get("page") or {}
+            nxt = page.get("next_cursor")
+            self.assertTrue(nxt, "expected another uncertainty page")
+            offset, _ = decode_cursor(nxt)
+            if offsets:
+                self.assertGreater(offset, offsets[-1], "next_cursor did not advance")
+            offsets.append(offset)
+            self.assertNotEqual(nxt, cursor)
+            cursor = nxt
+        self.assertGreaterEqual(len(seen), 40)
 
     def test_tag_relationship_mapping_finds_application_call(self) -> None:
         out = run_references(self.cfg, symbol="TagRelationshipMapping", direction="both")

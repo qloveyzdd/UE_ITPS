@@ -1235,6 +1235,7 @@ def _project_uncertainty(
             if at:
                 item["to_at"] = at
         items.append(item)
+    offset, _ = decode_cursor(cursor)
     window, page = apply_page(
         items, limit=limit, cursor=cursor, snapshot=None, unbounded=(limit is None)
     )
@@ -1249,7 +1250,9 @@ def _project_uncertainty(
         out["hint"] = "no uncertain relations matched the given select/relation/certainty filters"
     _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
     if max_bytes is not None:
-        return apply_byte_budget(out, list_keys=("relations",), max_bytes=max_bytes)
+        return apply_byte_budget(
+            out, list_keys=("relations",), max_bytes=max_bytes, page_offset=offset
+        )
     return out
 
 
