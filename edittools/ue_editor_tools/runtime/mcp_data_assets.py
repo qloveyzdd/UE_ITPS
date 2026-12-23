@@ -172,6 +172,43 @@ def serialize_value_mcp(
         return {"kind": "cycle", "type": type(value).__name__}
     seen.add(identity)
     try:
+        type_name = type(value).__name__
+        is_map = kind == "map" or isinstance(value, dict) or (
+            callable(getattr(value, "items", None))
+            and not isinstance(value, (list, tuple, set, frozenset, str, bytes))
+            and type_name.casefold() not in {"array", "fixedarray", "set"}
+        )
+        if is_map:
+            try:
+                entries = list(value.items())
+            except Exception:
+                entries = []
+            entries.sort(key=lambda item: str(item[0]).casefold())
+            selected = entries[:max_items]
+            return {
+                "kind": "map",
+                "type": type_name,
+                "items": [
+                    {
+                        "key": serialize_value_mcp(
+                            key,
+                            max_depth=max_depth,
+                            max_items=max_items,
+                            _depth=_depth + 1,
+                            _seen=seen,
+                        ),
+                        "value": serialize_value_mcp(
+                            item,
+                            max_depth=max_depth,
+                            max_items=max_items,
+                            _depth=_depth + 1,
+                            _seen=seen,
+                        ),
+                    }
+                    for key, item in selected
+                ],
+                "truncated_count": max(0, len(entries) - len(selected)),
+            }
         is_builtin_collection = isinstance(value, (list, tuple, set, frozenset))
         is_sequence_wrapper = (
             not hasattr(value, "get_editor_property")
@@ -179,8 +216,7 @@ def serialize_value_mcp(
             and hasattr(value, "__len__")
             and not isinstance(value, (str, bytes, dict))
         )
-        type_name = type(value).__name__
-        is_unreal_array = type_name in {"Array", "Set", "Map", "FixedArray"} or (
+        is_unreal_array = type_name in {"Array", "Set", "FixedArray"} or (
             hasattr(value, "__iter__")
             and hasattr(value, "__len__")
             and not hasattr(value, "get_path_name")

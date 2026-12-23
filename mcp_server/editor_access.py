@@ -246,6 +246,7 @@ def _mark_level_actors_mismatch(
         }
     )
     validation["problems"] = problems
+    validation["problem_count"] = len(problems)
     document["validation"] = validation
 
 
