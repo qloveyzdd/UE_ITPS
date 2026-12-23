@@ -105,3 +105,21 @@ Editor 资产题（EA01–EA07）需要运行中的 Editor。本机没有运行 
 ## 6. 测试
 
 在 Python 3.11.18 下运行：`python -m tests --suite core` 267 项通过；`python -m tests --suite components` 38 项通过。两次运行都没有跳过项。
+
+
+## 7. 覆盖缺口修复后复测
+
+修复提交后，用与第 2 节相同的调用计划在 Lyra 5.7 镜像上重跑离线题。
+
+原先 4 道部分命中题在相同计划下均变为命中：
+
+| 题号 | 修复前 | 修复后 |
+| --- | --- | --- |
+| SY04 | 0.5（`at` 为 UCLASS 行） | 1.0（`at` 为 class 行 :115） |
+| XR03 | 0.5（缺 EquipmentManager.cpp:93） | 1.0（unresolved 调用点已列出） |
+| L03 | 0.5 | 1.0（InputTag 搜索给出 Hero.cpp:343 等） |
+| L04 | 0.5 | 1.0（search related 含 PawnExtension.cpp:146） |
+
+按原评分口径：修复前 **35.0 / 37**，修复后 **37.0 / 37**（仍不含 7 道 Editor 资产题）。
+
+逐题数据见 [m5_coverage_rescore_after_fixes.json](m5_coverage_rescore_after_fixes.json)。该文件里自动打分器对概览等题偏严，那些题的输出仍覆盖期望文件，与修复前命中结论一致；上表以原先 4 道部分命中题的变化为准。

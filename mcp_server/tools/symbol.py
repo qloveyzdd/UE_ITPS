@@ -29,12 +29,28 @@ def _simple_name(qualified: str) -> str:
     return qualified.rsplit("::", 1)[-1]
 
 
+_UE_TYPE_PREFIXES = ("U", "A", "F", "E", "I", "S", "T")
+
+
 def _name_matches(candidate: str, symbol: str) -> bool:
     if not candidate:
         return False
     if candidate == symbol:
         return True
-    if "::" not in symbol and _simple_name(candidate) == symbol:
+    simple = _simple_name(candidate)
+    if "::" not in symbol and simple == symbol:
+        return True
+    # Config/Blueprint names often omit the UE type prefix (LyraAssetManager -> ULyraAssetManager).
+    if (
+        "::" not in symbol
+        and len(symbol) >= 3
+        and len(simple) == len(symbol) + 1
+        and simple.startswith(_UE_TYPE_PREFIXES)
+        and simple[1:] == symbol
+    ):
+        return True
+    # Input handlers: AbilityInputTagPressed matches Input_AbilityInputTagPressed.
+    if "::" not in symbol and len(symbol) >= 8 and simple.endswith(symbol) and simple != symbol:
         return True
     return False
 
@@ -203,6 +219,48 @@ def _compact_function_details(
     }
 
 
+
+def _type_declaration_line(header: Path, annotation_line: int | None) -> int | None:
+    """Find the class/struct/enum line at or after a UE annotation line.
+
+    UE reflection macros (UCLASS/USTRUCT/...) sit on the line above the type
+    keyword. Prefer that keyword line when it is unambiguous.
+    """
+    if not header.is_file() or not isinstance(annotation_line, int) or annotation_line < 1:
+        return None
+    try:
+        lines = header.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    start = max(0, annotation_line - 1)
+    for index in range(start, min(len(lines), start + 8)):
+        text = lines[index].lstrip()
+        if text.startswith(("class ", "struct ", "enum ", "enum\t", "class\t", "struct\t")):
+            return index + 1
+        if text.startswith(("UCLASS", "USTRUCT", "UENUM", "UINTERFACE")):
+            continue
+        if text.startswith("//") or text.startswith("/*") or not text:
+            continue
+        # Stop if another declaration appears before the keyword.
+        break
+    return None
+
+def _member_at(
+    ev: Mapping[str, Any],
+    cand_files: Sequence[str],
+) -> str | None:
+    member_at = from_evidence(ev)
+    if member_at or not cand_files or not ev.get("line"):
+        return member_at
+    chosen = cand_files[0]
+    if ev.get("unit") == "header":
+        for rel in cand_files:
+            if rel.casefold().endswith((".h", ".hpp", ".hxx", ".inl")):
+                chosen = rel
+                break
+    return f"{chosen}:{ev.get('line')}"
+
+
 def _compact_type_details(
     document: Mapping[str, Any],
     root: Path,
@@ -215,56 +273,83 @@ def _compact_type_details(
     cand_files = list(candidate.get("files") or [])
     for match in matches:
         evidence = match.get("evidence") or {}
-        at = from_evidence(evidence)
-        if not at:
-            line = evidence.get("line") or match.get("line")
-            unit = evidence.get("unit")
-            path_value = evidence.get("path") or match.get("file")
-            if path_value:
-                rel = relative_to_root(str(path_value), root)
-                at = f"{rel}:{line}" if line else rel
-            elif cand_files:
-                chosen = cand_files[0]
-                if unit == "header":
-                    for rel in cand_files:
-                        if rel.casefold().endswith((".h", ".hpp", ".hxx", ".inl")):
-                            chosen = rel
-                            break
-                at = f"{chosen}:{line}" if line else chosen
-        members = []
-        for fn in match.get("member_functions") or match.get("member_anchors") or []:
+        unit = evidence.get("unit")
+        path_value = evidence.get("path") or match.get("file")
+        annotation_line = evidence.get("line") or match.get("line")
+        # Resolve a header path for declaration-line lookup.
+        header_rel = None
+        if path_value:
+            header_rel = relative_to_root(str(path_value), root)
+        elif cand_files:
+            header_rel = cand_files[0]
+            if unit == "header":
+                for rel in cand_files:
+                    if rel.casefold().endswith((".h", ".hpp", ".hxx", ".inl")):
+                        header_rel = rel
+                        break
+        decl_line = None
+        if header_rel and isinstance(annotation_line, int):
+            decl_line = _type_declaration_line(root / header_rel, int(annotation_line))
+        line = decl_line if isinstance(decl_line, int) else annotation_line
+        if header_rel:
+            at = f"{header_rel}:{line}" if line else header_rel
+        else:
+            at = from_evidence(evidence) or candidate.get("at")
+
+        # member_anchors includes fields and method declarations in the header.
+        # member_functions only lists method definitions found in the selected files
+        # and can omit fields entirely when non-empty — prefer anchors, then merge.
+        anchors = list(match.get("member_anchors") or [])
+        functions = list(match.get("member_functions") or [])
+        members: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for fn in anchors + functions:
+            name = str(fn.get("qualified_name") or fn.get("name") or "")
+            key = name.casefold()
+            if not name or key in seen:
+                continue
+            seen.add(key)
             ev = fn.get("evidence") or {}
-            member_at = from_evidence(ev)
-            if not member_at and cand_files and ev.get("line"):
-                chosen = cand_files[0]
-                if ev.get("unit") == "header":
-                    for rel in cand_files:
-                        if rel.casefold().endswith((".h", ".hpp", ".hxx", ".inl")):
-                            chosen = rel
-                            break
-                member_at = f"{chosen}:{ev.get('line')}"
-            members.append(
-                omit_empty(
-                    {
-                        "name": fn.get("qualified_name") or fn.get("name"),
-                        "signature": fn.get("signature"),
-                        "at": member_at,
-                    }
-                )
-            )
-        items.append(
-            omit_empty(
+            entry = omit_empty(
                 {
-                    "name": match.get("qualified_name") or match.get("name") or candidate.get("name"),
-                    "kind": match.get("kind") or candidate.get("type_kind"),
-                    "at": at or candidate.get("at"),
-                    "files": cand_files,
-                    "base_types": list(match.get("base_types") or candidate.get("base_types") or []),
-                    "members": members,
-                    "fields": match.get("fields") or match.get("member_variables"),
+                    "name": name,
+                    "kind": fn.get("kind"),
+                    "signature": fn.get("signature"),
+                    "type": fn.get("type_expression"),
+                    "at": _member_at(ev, cand_files),
                 }
             )
+            members.append(entry)
+
+        incomplete = False
+        incomplete_reason = None
+        # Anchors come from the type body in selected files; if the inspect
+        # boundary says members are restricted to selected files, say so when
+        # the header list looks sparse relative to typical UE types — only when
+        # anchors were empty but we still returned something from functions.
+        if not anchors and functions:
+            incomplete = True
+            incomplete_reason = "member list is from method definitions in selected files only; header fields may be missing"
+        elif not anchors and not functions:
+            incomplete = True
+            incomplete_reason = "no members recognized in selected files"
+
+        item = omit_empty(
+            {
+                "name": match.get("qualified_name") or match.get("name") or candidate.get("name"),
+                "kind": match.get("kind") or candidate.get("type_kind"),
+                "at": at or candidate.get("at"),
+                "files": cand_files,
+                "base_types": list(match.get("base_types") or candidate.get("base_types") or []),
+                "members": members,
+                "member_count": len(members),
+            }
         )
+        if incomplete:
+            item["members_incomplete"] = True
+            if incomplete_reason:
+                item["members_incomplete_reason"] = incomplete_reason
+        items.append(item)
     return {
         "kind": "type",
         "definitions": items,
@@ -329,6 +414,21 @@ def run_symbol(
 
     total = len(function_hits) + len(type_hits)
     if total == 0:
+        suggestions: list[str] = []
+        if kind in {"type", "auto"} and symbol_text and not any(
+            symbol_text.startswith(p) for p in _UE_TYPE_PREFIXES
+        ):
+            # Suggest only names that actually exist in the dependency index.
+            for item in (document.get("graph") or {}).get("nodes") or []:
+                name = str(item.get("name") or "")
+                simple = _simple_name(name)
+                if (
+                    len(simple) == len(symbol_text) + 1
+                    and simple.startswith(_UE_TYPE_PREFIXES)
+                    and simple[1:] == symbol_text
+                ):
+                    suggestions.append(name)
+            suggestions = sorted(set(suggestions))[:8]
         compact = omit_empty(
             {
                 "tool": "ue_symbol",
@@ -339,6 +439,7 @@ def run_symbol(
                 "cache": origin,
                 "status": "ok",
                 "note": "No project-local definition matched; engine or generated symbols are outside this index.",
+                "suggested_symbols": suggestions or None,
                 "limits_ref": "ue_itps.limits/v1#symbol",
             }
         )
@@ -409,9 +510,36 @@ def run_symbol(
                 item["external_symbols"] = item["external_symbols"][:20]
                 item["external_symbols_truncated"] = True
             if isinstance(item, dict) and "members" in item:
-                item["members"] = item["members"][:20]
-                item["members_truncated"] = True
+                members = list(item.get("members") or [])
+                # Keep fields first so UPROPERTY members are not dropped before methods.
+                fields = [m for m in members if m.get("kind") == "variable"]
+                others = [m for m in members if m.get("kind") != "variable"]
+                kept = fields + others
+                limit = 40 if fields else 20
+                if len(kept) > limit:
+                    item["members"] = kept[:limit]
+                    item["members_truncated"] = True
+                    item["members_incomplete"] = True
+                    item["members_incomplete_reason"] = (
+                        f"member list truncated to {limit} entries to fit the byte budget; "
+                        "fields are kept before methods"
+                    )
+                else:
+                    item["members"] = kept
         compact["truncated"] = True
+        # Re-check; if still over budget, drop method members more aggressively.
+        if size_bytes(compact) > budget:
+            for item in compact.get("definitions") or []:
+                if not isinstance(item, dict) or "members" not in item:
+                    continue
+                fields = [m for m in item.get("members") or [] if m.get("kind") == "variable"]
+                methods = [m for m in item.get("members") or [] if m.get("kind") != "variable"]
+                item["members"] = fields + methods[:10]
+                item["members_truncated"] = True
+                item["members_incomplete"] = True
+                item["members_incomplete_reason"] = (
+                    "member list truncated to fit the byte budget; fields kept, methods limited"
+                )
     del detail  # detail reserved; inspect view stays factual
     status = str(compact.get("status") or "ok")
     return ToolOutcome(

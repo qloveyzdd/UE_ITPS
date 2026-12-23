@@ -277,6 +277,25 @@ def config_refs_compact(
         out["config_files"] = files[:20]
         if len(files) > 20:
             out["config_files_total"] = len(files)
+        # Default only_references=true hides declarations that have no refs.
+        # Tell the caller when the query would match those, so "matched: 0" is
+        # not read as "this key does not exist in config".
+        if only_references and (query or file):
+            broader = _filter_declarations(
+                declarations,
+                query=query,
+                file=file,
+                reference_kind=reference_kind,
+                only_references=False,
+            )
+            without_refs = [d for d in broader if not (d.get("references") or [])]
+            if without_refs:
+                out["declarations_without_references"] = len(without_refs)
+                out["hint"] = (
+                    "no declarations with references matched; "
+                    f"{len(without_refs)} declaration(s) match without references — "
+                    "pass only_references=false to list them"
+                )
     _attach_common(out, document, inline_limits=inline_limits, warnings=warnings)
     out = omit_empty(out)
     if max_bytes is not None:

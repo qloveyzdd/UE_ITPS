@@ -1,0 +1,313 @@
+{
+  "summary": {
+    "tested": 37,
+    "hits": 29,
+    "partial": 8,
+    "miss": 0,
+    "score": 33.0,
+    "max": 37
+  },
+  "questions": [
+    {
+      "id": "OV01",
+      "category": "overview",
+      "score": 0.5,
+      "note": "partial exact=0 file=4/4",
+      "plan_calls": 1
+    },
+    {
+      "id": "OV02",
+      "category": "overview",
+      "score": 0.5,
+      "note": "partial exact=0 file=17/17",
+      "plan_calls": 1
+    },
+    {
+      "id": "OV03",
+      "category": "overview",
+      "score": 0.5,
+      "note": "partial exact=0 file=10/10",
+      "plan_calls": 1
+    },
+    {
+      "id": "SY01",
+      "category": "symbol",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "SY02",
+      "category": "symbol",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "SY03",
+      "category": "symbol",
+      "score": 1.0,
+      "note": "all 6 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "SY04",
+      "category": "symbol",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR01",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 1 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR02",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 1 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR03",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 3 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR04",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 2 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR05",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 6 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR06",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 1 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "XR07",
+      "category": "cross_file_references",
+      "score": 1.0,
+      "note": "all 3 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "MS01",
+      "category": "messages_tags",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "MS02",
+      "category": "messages_tags",
+      "score": 1.0,
+      "note": "all 3 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "MS03",
+      "category": "messages_tags",
+      "score": 1.0,
+      "note": "all 3 exact",
+      "plan_calls": 1
+    },
+    {
+      "id": "MS04",
+      "category": "messages_tags",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "MS05",
+      "category": "messages_tags",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "MS06",
+      "category": "messages_tags",
+      "score": 1.0,
+      "note": "all 4 exact",
+      "plan_calls": 2
+    },
+    {
+      "id": "CF01",
+      "category": "config",
+      "score": 1.0,
+      "note": "both exact",
+      "plan_calls": 2
+    },
+    {
+      "id": "CF02",
+      "category": "config",
+      "score": 0.5,
+      "note": "partial exact=1 file=0/2",
+      "plan_calls": 1
+    },
+    {
+      "id": "CF03",
+      "category": "config",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "CF04",
+      "category": "config",
+      "score": 0.5,
+      "note": "partial exact=2 file=0/4",
+      "plan_calls": 2
+    },
+    {
+      "id": "CF05",
+      "category": "config",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "CF06",
+      "category": "config",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "CF07",
+      "category": "config",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 1
+    },
+    {
+      "id": "EA01",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "EA02",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "EA03",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "EA04",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "EA05",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "EA06",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "EA07",
+      "category": "editor_assets",
+      "score": null,
+      "note": "untested editor"
+    },
+    {
+      "id": "L01",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 2
+    },
+    {
+      "id": "L02",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "both exact",
+      "plan_calls": 3
+    },
+    {
+      "id": "L03",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "hit exact=3 file=0/4",
+      "plan_calls": 3
+    },
+    {
+      "id": "L04",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "both exact",
+      "plan_calls": 2
+    },
+    {
+      "id": "L05",
+      "category": "holdout_converted",
+      "score": 0.5,
+      "note": "partial exact=1 file=1/2",
+      "plan_calls": 2
+    },
+    {
+      "id": "L06",
+      "category": "holdout_converted",
+      "score": 0.5,
+      "note": "partial exact=2 file=2/4",
+      "plan_calls": 4
+    },
+    {
+      "id": "L07",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "both exact",
+      "plan_calls": 3
+    },
+    {
+      "id": "L08",
+      "category": "holdout_converted",
+      "score": 0.5,
+      "note": "partial exact=0 file=3/3",
+      "plan_calls": 2
+    },
+    {
+      "id": "L09",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "both exact",
+      "plan_calls": 3
+    },
+    {
+      "id": "L10",
+      "category": "holdout_converted",
+      "score": 1.0,
+      "note": "exact 1/1",
+      "plan_calls": 2
+    }
+  ]
+}

@@ -18,6 +18,19 @@ KIND_MAP = {"calls": "direct_call", "inherits": "inheritance", "fields": "field"
 DIRECTIONS = ("callers", "callees", "both")
 
 
+def _symbol_simple(name: str) -> str:
+    text = str(name or "")
+    if "::" in text:
+        text = text.rsplit("::", 1)[-1]
+    if "." in text:
+        text = text.rsplit(".", 1)[-1]
+    # Drop trailing template args / call parens fragments: Foo<Bar> / Foo()
+    for sep in ("<", "("):
+        if sep in text:
+            text = text.split(sep, 1)[0]
+    return text
+
+
 def _symbol_matches(name: str, symbol: str) -> bool:
     if not name:
         return False
@@ -25,7 +38,33 @@ def _symbol_matches(name: str, symbol: str) -> bool:
         return True
     if symbol in name.split("::"):
         return True
-    return name.endswith("::" + symbol)
+    if name.endswith("::" + symbol):
+        return True
+    simple_name = _symbol_simple(name)
+    simple_symbol = _symbol_simple(symbol)
+    if simple_name and simple_name == simple_symbol:
+        return True
+    # UE accessors: TagRelationshipMapping matches SetTagRelationshipMapping.
+    if (
+        simple_symbol
+        and len(simple_symbol) >= 8
+        and simple_name in {
+            f"Get{simple_symbol}",
+            f"Set{simple_symbol}",
+            f"On{simple_symbol}",
+            f"Is{simple_symbol}",
+            f"Has{simple_symbol}",
+        }
+    ):
+        return True
+    if (
+        simple_symbol
+        and len(simple_symbol) >= 8
+        and simple_name.endswith(simple_symbol)
+        and simple_name != simple_symbol
+    ):
+        return True
+    return False
 
 
 def _edge_matches_symbol(edge: Mapping[str, Any], symbol: str, direction: str) -> bool:
@@ -163,6 +202,38 @@ def run_references(
             if certainty_filter and resolution not in certainty_filter:
                 continue
             edges.append(_compact_call_edge(edge, detail=detail_level))
+
+        # Unresolved calls are stored separately. Keep the call site and mark the
+        # target as unresolved instead of omitting the location. Only expand them
+        # when a symbol filter is present so an unfiltered listing stays compact.
+        include_unresolved = bool(symbol_text) and (
+            (not certainty_filter) or ("unresolved" in certainty_filter)
+        )
+        if include_unresolved:
+            for item in (document.get("call_graph") or {}).get("unresolved_calls") or []:
+                callee = str(item.get("callee") or "")
+                source = str(item.get("source") or "")
+                if symbol_text:
+                    # Callers of X: callee matches X. Callees of X: source matches X.
+                    if direction == "callers" and not _symbol_matches(callee, symbol_text):
+                        continue
+                    if direction == "callees" and not _symbol_matches(source, symbol_text):
+                        continue
+                    if direction == "both" and not (
+                        _symbol_matches(callee, symbol_text) or _symbol_matches(source, symbol_text)
+                    ):
+                        continue
+                synthetic = {
+                    "source": source,
+                    "target": callee or None,
+                    "kind": "direct_call",
+                    "callee": callee,
+                    "resolution": "unresolved",
+                    "resolution_reasons": [item.get("reason")] if item.get("reason") else [],
+                    "evidence": item.get("evidence"),
+                    "source_id": item.get("source_id"),
+                }
+                edges.append(_compact_call_edge(synthetic, detail=detail_level))
 
     type_kinds = {KIND_MAP[k] for k in wanted_kinds if k != "calls"}
     if type_kinds:

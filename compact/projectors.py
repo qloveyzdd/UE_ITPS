@@ -186,6 +186,12 @@ def _project_neighbors(
     # into the page-local "nodes" list afterwards. The nodes list carries each
     # node's full ID, qualified name and reliable location, so dropping the
     # readable "edge" label loses neither names nor locations.
+    evidence_by_rel: dict[str, list[Mapping[str, Any]]] = {}
+    for item in result.get("evidence") or []:
+        rid = str(item.get("relation_id") or "")
+        if rid:
+            evidence_by_rel.setdefault(rid, []).append(item)
+
     edges: list[dict[str, Any]] = []
     for rel in result.get("relations") or []:
         kind = rel.get("kind") or "?"
@@ -201,6 +207,12 @@ def _project_neighbors(
             reasons = (rel.get("properties") or {}).get("resolution_reasons")
             if reasons:
                 edge["why"] = list(reasons)
+        rid = str(rel.get("relation_id") or "")
+        ev_items = evidence_by_rel.get(rid) or []
+        if ev_items:
+            at = _evidence_at(ev_items[0])
+            if at:
+                edge["at"] = at
         if detail == "full":
             props = rel.get("properties") or {}
             if props:
@@ -470,6 +482,16 @@ def _project_evidence(
     if not relations and evidence:
         # Evidence without relations: still return the locations.
         out["evidence"] = [_compact_evidence_item(item) for item in evidence]
+    if not relations and not evidence:
+        request = document.get("request") or {}
+        select = request.get("select") or []
+        out["hint"] = (
+            "no evidence rows for this select; pass a relation id (rel_id) from "
+            "neighbors/trace, or select a node that participates in CALLS_FUNCTION/"
+            "REFERENCES/DECLARES relations"
+        )
+        if select:
+            out["select"] = select
     grouped = _warnings(document, mode=warnings)
     if grouped:
         out["warnings"] = grouped
@@ -923,12 +945,20 @@ def _project_summary_operation(
                 "relation_counts": dict(s.get("relation_counts") or {}),
             }
             top = [_summary_node(n) for n in (s.get("top_nodes") or [])]
-            if detail == "full":
-                entry["top_nodes"] = top
-            elif top:
-                entry["top_node_ids"] = [n.get("id") for n in top[:3]]
-                if len(top) > 3:
-                    entry["top_nodes_total"] = len(top)
+            if top:
+                # Names + locations for the first few; keep top_node_ids at three
+                # for compatibility with existing compact clients/tests.
+                trimmed = []
+                for node in top[:5]:
+                    item = {k: node.get(k) for k in ("id", "name", "kind", "at") if node.get(k)}
+                    trimmed.append(item)
+                if detail == "full":
+                    entry["top_nodes"] = trimmed
+                else:
+                    entry["top_nodes"] = trimmed[:3]
+                    entry["top_node_ids"] = [n.get("id") for n in top[:3]]
+                    if len(top) > 3:
+                        entry["top_nodes_total"] = len(top)
             if s.get("folded_relation_counts"):
                 entry["folded_relation_counts"] = dict(s["folded_relation_counts"])
             systems.append(entry)
@@ -1051,7 +1081,7 @@ def _project_search(
             "kind": node.get("kind"),
             "name": _qn_node(node),
         }
-        at = from_canonical_key(node.get("canonical_key"))
+        at = from_node(node) or from_canonical_key(node.get("canonical_key"))
         if at:
             hit["at"] = at
         if detail == "full":
@@ -1068,6 +1098,39 @@ def _project_search(
     # apply_page total is len(hits); prefer reported match_count when larger.
     page["total"] = total if isinstance(total, int) else page["total"]
 
+    # Attach evidence locations for related relations when present so a search
+    # can surface call sites / field declaration lines without a second hop.
+    evidence_by_rel: dict[str, list[Mapping[str, Any]]] = {}
+    for item in result.get("evidence") or []:
+        rid = str(item.get("relation_id") or "")
+        if rid:
+            evidence_by_rel.setdefault(rid, []).append(item)
+
+    related_rows: list[dict[str, Any]] = []
+    for rel in result.get("relations") or []:
+        row: dict[str, Any] = {
+            "rel_id": rel.get("relation_id"),
+            "kind": rel.get("kind"),
+            "from": rel.get("source_name") or rel.get("source_id"),
+            "to": rel.get("target_name") or rel.get("target_id"),
+        }
+        member = (rel.get("properties") or {}).get("member")
+        if member:
+            row["member"] = member
+        certainty = rel.get("certainty") or "confirmed"
+        if certainty != "confirmed":
+            row["certainty"] = certainty
+        rid = str(rel.get("relation_id") or "")
+        ev_items = evidence_by_rel.get(rid) or []
+        if ev_items:
+            at = _evidence_at(ev_items[0])
+            if at:
+                row["at"] = at
+        cleaned = {k: v for k, v in row.items() if v is not None}
+        # Prefer rows with openable locations; skip nameless scaffolding.
+        if cleaned.get("at") or detail == "full":
+            related_rows.append(cleaned)
+
     out: dict[str, Any] = {
         "op": "search",
         "query": request.get("query"),
@@ -1075,9 +1138,15 @@ def _project_search(
         "page": page,
         "status": _status_from_validation(document),
     }
-    related = result.get("relations") or []
-    if related:
-        out["related_relations_count"] = len(related)
+    related_total = len(result.get("relations") or [])
+    if related_rows:
+        # Cap related rows in the first page to protect the 8 KB budget.
+        out["related"] = related_rows[:8]
+        out["related_relations_count"] = related_total
+        if len(related_rows) > 8 or related_total > len(related_rows):
+            out["related_truncated"] = True
+    elif related_total:
+        out["related_relations_count"] = related_total
     grouped = _warnings(document, mode=warnings)
     if grouped:
         out["warnings"] = grouped
@@ -1086,7 +1155,7 @@ def _project_search(
         offset, _ = decode_cursor(cursor)
         out = apply_byte_budget(
             out,
-            list_keys=("hits",),
+            list_keys=("hits", "related"),
             max_bytes=max_bytes,
             snapshot=snapshot,
             page_offset=offset,
@@ -1105,29 +1174,20 @@ def _project_uncertainty(
     warnings: str,
 ) -> dict[str, Any]:
     result = document.get("result") or {}
+    request = document.get("request") or {}
     relations = list(result.get("relations") or [])
     total = result.get("relation_match_count", len(relations))
+    has_filters = bool(
+        (request.get("select") or request.get("relation") or request.get("certainty") or request.get("kind"))
+    )
 
-    # Default / summary: counts only (design §4.4).
-    if detail in {"summary", "compact"} and detail != "full":
-        # Use full match counts when the document only returned a page.
-        # Prefer walking a side channel if present; otherwise count returned
-        # relations and scale via relation_match_count for the total only.
+    # Summary only when there are no filters and detail is summary/compact.
+    if detail in {"summary", "compact"} and not has_filters:
         by_kind_certainty: Counter[str] = Counter()
-        # When we only have a page of relations, the prototype's summary was
-        # built from the full matching set stored elsewhere. For a pure
-        # projection of the given document, count what we have and report
-        # total_uncertain from relation_match_count.
         for rel in relations:
             kind = rel.get("kind") or "?"
             certainty = rel.get("certainty") or "confirmed"
             by_kind_certainty[f"{kind}|{certainty}"] += 1
-
-        # If the page is smaller than total, the per-kind breakdown on the
-        # page alone would under-count. The design prototype reported the
-        # full-graph breakdown. When relation_match_count > len(relations),
-        # keep page counts but expose total_uncertain as the full total and
-        # mark breakdown_scope=page.
         summary: dict[str, Any] = {
             "total_uncertain": total if isinstance(total, int) else len(relations),
             "by_kind_certainty": dict(by_kind_certainty),
@@ -1135,11 +1195,10 @@ def _project_uncertainty(
         if isinstance(total, int) and total > len(relations):
             summary["breakdown_scope"] = "page"
             summary["page_relations"] = len(relations)
-
         out: dict[str, Any] = {
             "op": "uncertainty",
             "summary": summary,
-            "hint": "add relation/kind/select filters to list items",
+            "hint": "add relation/kind/select filters or detail=full to list items",
             "status": _status_from_validation(document),
         }
         grouped = _warnings(document, mode=warnings)
@@ -1148,7 +1207,7 @@ def _project_uncertainty(
         _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
         return out
 
-    # detail=full: list relations with locations where nodes provide them.
+    # List relations with endpoint names and reliable locations.
     nodes = {n["node_id"]: n for n in (result.get("nodes") or []) if "node_id" in n}
     items: list[dict[str, Any]] = []
     for rel in relations:
@@ -1160,10 +1219,21 @@ def _project_uncertainty(
             "certainty": rel.get("certainty"),
         }
         source = nodes.get(rel.get("source_id"))
+        target = nodes.get(rel.get("target_id"))
+        from_name = (_qn_node(source) if source else "") or rel.get("source_name")
+        to_name = (_qn_node(target) if target else "") or rel.get("target_name")
+        if from_name:
+            item["from_name"] = from_name
+        if to_name:
+            item["to_name"] = to_name
         if source:
-            at = from_canonical_key(source.get("canonical_key"))
+            at = from_node(source) or from_canonical_key(source.get("canonical_key"))
             if at:
                 item["from_at"] = at
+        if target:
+            at = from_node(target) or from_canonical_key(target.get("canonical_key"))
+            if at:
+                item["to_at"] = at
         items.append(item)
     window, page = apply_page(
         items, limit=limit, cursor=cursor, snapshot=None, unbounded=(limit is None)
@@ -1175,6 +1245,8 @@ def _project_uncertainty(
         "page": page,
         "status": _status_from_validation(document),
     }
+    if has_filters and not items:
+        out["hint"] = "no uncertain relations matched the given select/relation/certainty filters"
     _attach_limits(out, document, "knowledge_query", inline_limits=inline_limits)
     if max_bytes is not None:
         return apply_byte_budget(out, list_keys=("relations",), max_bytes=max_bytes)

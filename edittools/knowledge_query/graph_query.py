@@ -450,15 +450,21 @@ class KnowledgeGraphQuery:
                 self.summary.relations[relation_id], relation_kinds, certainties
             )
         ]
+        # CALLS_FUNCTION / OVERRIDES / DECLARES_TAG are common in UE graphs but
+        # are not all listed in DISPLAY_RELATIONS; still expand them for evidence.
+        evidence_kinds = set(DISPLAY_RELATIONS) | {
+            "REFERENCES",
+            "SOFT_REFERENCES",
+            "CALLS_FUNCTION",
+            "OVERRIDES",
+            "DECLARES_TAG",
+        }
         for node_id in entity_ids:
             relations.extend(
                 relation
                 for relation in self.summary.relations_by_node.get(node_id, [])
                 if self._relation_allowed(relation, relation_kinds, certainties)
-                and (
-                    str(relation.get("kind")) in DISPLAY_RELATIONS
-                    or str(relation.get("kind")) in {"REFERENCES", "SOFT_REFERENCES"}
-                )
+                and str(relation.get("kind")) in evidence_kinds
             )
         unique = {
             str(item.get("relation_id")): item
@@ -490,12 +496,15 @@ class KnowledgeGraphQuery:
         selectors: Iterable[str] = (),
         query: str = "",
         certainties: Iterable[str] = (),
+        relation_kinds: Iterable[str] = (),
     ) -> dict[str, Any]:
         selector_values = [str(item).strip() for item in selectors if str(item).strip()]
         selected_entities = self._resolve_entities(selector_values) if selector_values else []
         requested = set(certainties) or {"candidate", "unresolved", "name_only"}
         node_ids = self._matching_nodes(query, certainties=requested)
-        relations = self._matching_relations(query, certainties=requested)
+        relations = self._matching_relations(
+            query, kinds=relation_kinds, certainties=requested
+        )
         if selected_entities:
             scope = set(selected_entities)
             relations = [
@@ -519,11 +528,22 @@ class KnowledgeGraphQuery:
                     for relation in relations
                 )
             ]
+        endpoint_ids = {
+            endpoint
+            for relation in relations
+            for endpoint in (str(relation.get("source_id")), str(relation.get("target_id")))
+            if endpoint in self.summary.nodes
+        }
+        display_node_ids = list(
+            dict.fromkeys(
+                [*node_ids, *self.summary._sorted_node_ids(endpoint_ids)]
+            )
+        )[: self.summary.max_nodes]
         return {
             "requested_certainties": sorted(requested),
             "nodes": [
                 self.summary.compact_node(node_id)
-                for node_id in node_ids[: self.summary.max_nodes]
+                for node_id in display_node_ids
             ],
             "relations": [
                 self.summary.compact_relation(relation)
@@ -661,6 +681,7 @@ class KnowledgeGraphQuery:
                 selectors=selectors,
                 query=query,
                 certainties=certainties,
+                relation_kinds=relation_kinds,
             )
         if operation == "domain":
             return self.domain(query=query, selectors=selectors)

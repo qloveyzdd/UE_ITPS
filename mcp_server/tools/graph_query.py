@@ -92,6 +92,112 @@ def _fit_after_envelope(compact, document, **kwargs):
     return compact
 
 
+def _tag_declaration_location(engine: KnowledgeGraphQuery, node_id: str) -> dict[str, Any] | None:
+    """Best-effort file:line for a gameplay_tag via DECLARES_TAG source."""
+    from compact.locations import from_node
+
+    for relation in engine.summary.relations_by_node.get(node_id, []):
+        if str(relation.get("kind")) != "DECLARES_TAG":
+            continue
+        if str(relation.get("target_id")) != node_id:
+            continue
+        source = engine.summary.nodes.get(str(relation.get("source_id")))
+        if not source:
+            continue
+        at = from_node(source)
+        if not at:
+            continue
+        # from_node may return path or path:line; split for properties.files/line.
+        if ":" in at:
+            path, _, line_text = at.rpartition(":")
+            if line_text.isdigit():
+                return {"files": [path], "line": int(line_text)}
+        return {"files": [at]}
+    return None
+
+
+def _enrich_nodes_with_tag_locations(engine: KnowledgeGraphQuery, nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    enriched: list[dict[str, Any]] = []
+    for node in nodes:
+        if not isinstance(node, dict):
+            enriched.append(node)
+            continue
+        if node.get("kind") != "gameplay_tag":
+            enriched.append(node)
+            continue
+        props = dict(node.get("properties") or {})
+        if props.get("files"):
+            enriched.append(node)
+            continue
+        extra = _tag_declaration_location(engine, str(node.get("node_id") or ""))
+        if not extra:
+            enriched.append(node)
+            continue
+        props.update(extra)
+        enriched.append({**node, "properties": props})
+    return enriched
+
+
+def _restore_location_properties(engine: KnowledgeGraphQuery, nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Put files/line back onto compact nodes (graph summary omits them by default)."""
+    restored: list[dict[str, Any]] = []
+    for node in nodes:
+        if not isinstance(node, dict):
+            restored.append(node)
+            continue
+        node_id = str(node.get("node_id") or "")
+        full = engine.summary.nodes.get(node_id) if node_id else None
+        if not full:
+            restored.append(node)
+            continue
+        props = dict(node.get("properties") or {})
+        full_props = full.get("properties") or {}
+        changed = False
+        for key in ("files", "line", "path"):
+            if key in full_props and key not in props and full_props[key] not in (None, "", [], {}):
+                props[key] = full_props[key]
+                changed = True
+        restored.append({**node, "properties": props} if changed else node)
+    return restored
+
+
+def _enrich_query_result(engine: KnowledgeGraphQuery, operation: str, result: dict[str, Any]) -> dict[str, Any]:
+    """Attach locations and neighbor call-site evidence for MCP projection."""
+    updated = dict(result)
+
+    def enrich_list(values: list[dict[str, Any]] | None) -> list[dict[str, Any]] | None:
+        if not isinstance(values, list):
+            return values
+        return _enrich_nodes_with_tag_locations(
+            engine, _restore_location_properties(engine, values)
+        )
+
+    if operation in {"search", "overview", "domain", "inspect", "neighbors", "uncertainty", "evidence", "compare", "trace", "impact"}:
+        if isinstance(updated.get("nodes"), list):
+            updated["nodes"] = enrich_list(updated["nodes"])
+        if isinstance(updated.get("featured_nodes"), list):
+            updated["featured_nodes"] = enrich_list(updated["featured_nodes"])
+        if isinstance(updated.get("matches"), list):
+            updated["matches"] = enrich_list(updated["matches"])
+        if isinstance(updated.get("top_nodes"), list):
+            updated["top_nodes"] = enrich_list(updated["top_nodes"])
+        for system in updated.get("systems") or []:
+            if isinstance(system, dict) and isinstance(system.get("top_nodes"), list):
+                system["top_nodes"] = enrich_list(system["top_nodes"])
+        entities = updated.get("entities")
+        if isinstance(entities, dict):
+            for entity in entities.values():
+                if isinstance(entity, dict) and isinstance(entity.get("nodes"), list):
+                    entity["nodes"] = enrich_list(entity["nodes"])
+
+    if operation in {"neighbors", "trace", "impact", "search"} and not updated.get("evidence"):
+        relations = updated.get("relations") or []
+        if relations:
+            updated["evidence"] = engine._evidence_for_relations(relations)
+
+    return updated
+
+
 def run_graph_query(
     config: ServerConfig,
     *,
@@ -177,6 +283,9 @@ def run_graph_query(
             )
     except ValueError as exc:
         raise ToolInputError(str(exc), kind="argument", code="argument-error") from exc
+
+    if isinstance(result, dict):
+        result = _enrich_query_result(engine, operation, result)
 
     content = {
         "source_schema": "ue_build_knowledge_graph",
