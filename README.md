@@ -1,8 +1,8 @@
 # UE ITPS
 
 <p align="center">
-  <strong>面向 Unreal Engine 工程的只读分析工具集</strong><br />
-  将工程描述符、构建规则、C++/C# 源码和可选的 Editor 证据转换为可检索的结构化结果。
+  <strong>面向 Unreal Engine 工程的只读定位工具集</strong><br />
+  告诉 AI 和开发者工程里有什么、内容在哪里，并给出可以回到原始文件核对的位置。
 </p>
 
 <p align="center">
@@ -12,10 +12,22 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/ue-itps-overview.svg" alt="UE ITPS architecture overview" />
+  <img src="docs/assets/ue-itps-overview.svg" alt="UE ITPS 总览：工程材料经只读工具生成结构化结果，再用于继续定位" />
 </p>
 
-UE ITPS 用于回答“这个 Unreal Engine 工程里有什么、它们如何关联、我应该从哪里继续阅读”这类问题。工具只读明确选择的文件、配置范围或 Editor 证据，并输出带有 `validation` 和 `limits` 的 JSON，方便脚本、浏览器和 Agent 继续消费。
+UE ITPS 用于回答“这个 Unreal Engine 工程里有什么、它们如何关联、我应该从哪里继续阅读”这类问题。工具只读明确选择的文件、配置范围或 Editor 证据，把工程描述符、构建规则、C++/C# 源码和配置转换为带有 `validation` 和 `limits` 的结构化结果，供 AI、脚本和浏览器继续使用。
+
+工具本身不替调用方解决问题：它指出相关内容在哪里，由调用方打开原始文件阅读和判断。结果给出位置，不给出结论或修改建议。
+
+**目录：** [定位流程](#定位流程) · [能力范围](#能力范围) · [快速开始](#快速开始) · [MCP 服务](#mcp-服务可选) · [评估](#评估) · [测试与验证](#测试与验证) · [设计边界](#设计边界)
+
+## 定位流程
+
+<p align="center">
+  <img src="docs/assets/ue-itps-workflow.svg" alt="定位流程：AI 或使用者提出定位问题，经 MCP 服务或 CLI 调用只读分析，得到带 文件:行 或资产路径的结果，再按位置打开原始文件" />
+</p>
+
+面向 AI 的主要入口是 [MCP 服务](#mcp-服务可选)：它把常用的离线分析和 Editor 证据查询封装为 8 个工具，默认返回紧凑、分页的结果。CLI 提供同一套分析能力的命令行入口，输出完整 JSON，适合脚本调用和人工排查。
 
 ## 能力范围
 
@@ -113,6 +125,10 @@ python -m mcp_server --project D:/Projects/MyGame/MyGame.uproject
 
 ### 工具
 
+<p align="center">
+  <img src="docs/assets/ue-itps-mcp-tools.svg" alt="MCP 工具地图：8 个工具分为工程与配置、符号与引用、知识图谱、消息与资产四组，结果带有 文件:行 或资产路径" />
+</p>
+
 | 工具 | 用途 |
 | --- | --- |
 | `ue_project_overview` | 工程组成索引：`.uproject` 声明的模块及 Build.cs 路径、EngineAssociation 与解析到的引擎版本、插件声明统计、Target 及 Target.cs 路径、本地 `.uplugin` 列表，可选 Editor 会话和单个模块的依赖与文件数 |
@@ -157,7 +173,22 @@ python -m mcp_server --project D:/Projects/MyGame/MyGame.uproject
 
 需要改缓存位置、关闭磁盘缓存或允许多个目录时，在 `args` 中追加 `--cache-dir`、`--no-disk-cache` 或 `--allow-root`。Windows 路径在 JSON 中要把反斜杠写成 `\\`，或改用 `/`。同一份示例另存为 [docs/mcp_client_config.example.json](docs/mcp_client_config.example.json)。
 
-定位检测问题集和 M5 的工具覆盖检查见 [docs/evaluation/](docs/evaluation/)。
+## 评估
+
+定位检测问题集、M5 工具覆盖检查和三条件 AI 对照实验见 [docs/evaluation/](docs/evaluation/)。
+
+三条件对照实验在 UE 5.8 Lyra 上执行，只评位置，不评解释。37 道离线题的得分（满分 37）如下：
+
+| 条件 | 离线题得分（满分 37） |
+| --- | ---: |
+| A：grep 加读文件 | 36.5 |
+| B：只用 MCP | 37 |
+| C：两者结合 | 37 |
+| D：MCP，不提供 `ue_symbol` | 36 |
+
+Editor 题 EA01–EA07 中，A 和 C 均为 7/7；B 和 D 因 Editor 不可用没有得分。各条件的离线定位得分都接近满分，差别很小。实验没有记录 Token 用量，因此这些结果不能说明哪种方式更快或更省。逐题得分和偏差记录见[实验结果](docs/evaluation/m5_three_condition_experiment/README.md)。
+
+当前测试与评估基于 UE 5.8。
 
 ## 仓库结构
 

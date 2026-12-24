@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">UE ITPS 定位流程</title>
+  <desc id="desc">AI 提出定位问题，经 MCP 服务或 CLI 调用只读分析，得到带 文件:行 或资产路径的结果，再据此打开 UE 工程中的原始文件核对。结果只给出位置，不下结论，不修改工程。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220" />
+      <stop offset="1" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#a78bfa" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.45" />
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#7dd3fc" />
+    </marker>
+    <marker id="arrowm" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="28" fill="url(#background)" />
+  <circle cx="1100" cy="40" r="170" fill="#2563eb" opacity="0.12" />
+  <circle cx="90" cy="540" r="190" fill="#7c3aed" opacity="0.12" />
+
+  <text x="60" y="78" fill="#f8fafc" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="34" font-weight="700">定位流程：从问题到原始文件</text>
+  <text x="62" y="116" fill="#bae6fd" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="19">工具回答“工程里有什么、在哪里”，判断与修改由调用方在原始文件上完成</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="160" width="220" height="250" rx="20" fill="#111c33" stroke="#334155" />
+    <rect x="325" y="160" width="240" height="250" rx="20" fill="#111c33" stroke="#334155" />
+    <rect x="610" y="160" width="245" height="250" rx="20" fill="#111c33" stroke="#334155" />
+    <rect x="900" y="160" width="240" height="250" rx="20" fill="#111c33" stroke="#334155" />
+  </g>
+
+  <g fill="none" stroke="#7dd3fc" stroke-width="3">
+    <path d="M280 285H317" marker-end="url(#arrow)" />
+    <path d="M565 285H602" marker-end="url(#arrow)" />
+    <path d="M855 285H892" marker-end="url(#arrow)" />
+    <path d="M1020 410V468H170V420" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arrowm)" />
+  </g>
+  <rect x="470" y="452" width="292" height="32" rx="16" fill="#0f1a30" stroke="#334155" />
+  <text x="616" y="474" text-anchor="middle" fill="#e2e8f0" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="17">按返回的位置打开原始文件</text>
+
+  <g font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+    <text x="84" y="204" fill="#7dd3fc" font-size="16" font-weight="700">ASK</text>
+    <text x="84" y="244" fill="#f8fafc" font-size="24" font-weight="700">AI 或使用者</text>
+    <text x="84" y="284" fill="#cbd5e1" font-size="17">提出定位问题</text>
+    <text x="84" y="312" fill="#cbd5e1" font-size="17">某个类型、配置或</text>
+    <text x="84" y="340" fill="#cbd5e1" font-size="17">资产定义在哪里</text>
+
+    <text x="349" y="204" fill="#a78bfa" font-size="16" font-weight="700">ENTRY</text>
+    <text x="349" y="244" fill="#f8fafc" font-size="24" font-weight="700">调用入口</text>
+    <text x="349" y="284" fill="#cbd5e1" font-size="17">MCP 服务（stdio）</text>
+    <text x="349" y="312" fill="#cbd5e1" font-size="17">8 个只读工具</text>
+    <text x="349" y="340" fill="#cbd5e1" font-size="17">CLI</text>
+    <text x="349" y="368" fill="#cbd5e1" font-size="17">sourcetools / edittools</text>
+
+    <text x="634" y="204" fill="#67e8f9" font-size="16" font-weight="700">LOCATE</text>
+    <text x="634" y="244" fill="#f8fafc" font-size="24" font-weight="700">只读分析</text>
+    <text x="634" y="284" fill="#cbd5e1" font-size="17">工程描述符与构建规则</text>
+    <text x="634" y="312" fill="#cbd5e1" font-size="17">C++ / C# 源码与配置</text>
+    <text x="634" y="340" fill="#cbd5e1" font-size="17">知识图谱与引用关系</text>
+    <text x="634" y="368" fill="#cbd5e1" font-size="17">可选的 Editor 证据</text>
+
+    <text x="924" y="204" fill="#86efac" font-size="16" font-weight="700">RESULT</text>
+    <text x="924" y="244" fill="#f8fafc" font-size="24" font-weight="700">带位置的结果</text>
+    <text x="924" y="284" fill="#cbd5e1" font-size="17">文件:行</text>
+    <text x="924" y="312" fill="#cbd5e1" font-size="17">资产路径</text>
+    <text x="924" y="340" fill="#cbd5e1" font-size="17">validation</text>
+    <text x="924" y="368" fill="#cbd5e1" font-size="17">limits</text>
+  </g>
+
+  <rect x="60" y="512" width="1080" height="2" fill="url(#accent)" opacity="0.8" />
+  <text x="60" y="544" fill="#e2e8f0" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="18">只读：不修改 UE 工程；不给出结论或修改建议。</text>
+</svg>

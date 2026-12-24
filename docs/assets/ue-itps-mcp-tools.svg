@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">UE ITPS MCP 工具地图</title>
+  <desc id="desc">8 个 MCP 工具按用途分为四组：工程与配置、符号与引用、知识图谱、消息与资产。各组结果都带有文件:行或资产路径，指向原始文件。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220" />
+      <stop offset="1" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#a78bfa" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.45" />
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#7dd3fc" />
+    </marker>
+    <marker id="arrowm" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <rect width="1200" height="580" rx="28" fill="url(#background)" />
+  <circle cx="1100" cy="40" r="170" fill="#2563eb" opacity="0.12" />
+  <circle cx="90" cy="560" r="190" fill="#7c3aed" opacity="0.12" />
+
+  <text x="60" y="78" fill="#f8fafc" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="34" font-weight="700">MCP 工具地图</text>
+  <text x="62" y="116" fill="#bae6fd" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="19">8 个只读工具按要查的内容分组</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="160" width="255" height="250" rx="20" fill="#111c33" stroke="#334155" />
+    <rect x="335" y="160" width="255" height="250" rx="20" fill="#111c33" stroke="#334155" />
+    <rect x="610" y="160" width="255" height="250" rx="20" fill="#111c33" stroke="#334155" />
+    <rect x="885" y="160" width="255" height="250" rx="20" fill="#111c33" stroke="#334155" />
+  </g>
+  <g font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+    <text x="84" y="204" fill="#7dd3fc" font-size="16" font-weight="700">PROJECT</text>
+    <text x="84" y="240" fill="#f8fafc" font-size="23" font-weight="700">工程与配置</text>
+    <text x="84" y="282" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_project_overview</text>
+    <text x="84" y="308" fill="#cbd5e1" font-size="15.5">模块、插件、Target 与引擎版本</text>
+    <text x="84" y="344" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_config_refs</text>
+    <text x="84" y="370" fill="#cbd5e1" font-size="15.5">配置中的资产、类与 Tag 引用</text>
+    <text x="359" y="204" fill="#a78bfa" font-size="16" font-weight="700">SYMBOL</text>
+    <text x="359" y="240" fill="#f8fafc" font-size="23" font-weight="700">符号与引用</text>
+    <text x="359" y="282" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_symbol</text>
+    <text x="359" y="308" fill="#cbd5e1" font-size="15.5">C++ 函数或类型的定义位置</text>
+    <text x="359" y="344" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_references</text>
+    <text x="359" y="370" fill="#cbd5e1" font-size="15.5">调用、继承与字段关系</text>
+    <text x="634" y="204" fill="#67e8f9" font-size="16" font-weight="700">GRAPH</text>
+    <text x="634" y="240" fill="#f8fafc" font-size="23" font-weight="700">知识图谱</text>
+    <text x="634" y="282" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_graph_build</text>
+    <text x="634" y="308" fill="#cbd5e1" font-size="15.5">构建或刷新图谱，返回 graph_id</text>
+    <text x="634" y="344" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_graph_query</text>
+    <text x="634" y="370" fill="#cbd5e1" font-size="15.5">搜索、邻居、追踪、影响与证据</text>
+    <text x="909" y="204" fill="#86efac" font-size="16" font-weight="700">MESSAGES / EDITOR</text>
+    <text x="909" y="240" fill="#f8fafc" font-size="23" font-weight="700">消息与资产</text>
+    <text x="909" y="282" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_message_flow</text>
+    <text x="909" y="308" fill="#cbd5e1" font-size="15.5">Gameplay Message 的发布与订阅位置</text>
+    <text x="909" y="344" fill="#e0f2fe" font-size="18" font-weight="600" font-family="ui-monospace,SFMono-Regular,Consolas,DejaVu Sans Mono,monospace">ue_editor_assets</text>
+    <text x="909" y="370" fill="#cbd5e1" font-size="15.5">Blueprint 与资产的现场证据</text>
+  </g>
+  <g fill="none" stroke="#7dd3fc" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M187.5 410V442" />
+    <path d="M462.5 410V442" />
+    <path d="M737.5 410V442" />
+    <path d="M1012.5 410V442" />
+  </g>
+
+  <rect x="60" y="452" width="1080" height="64" rx="18" fill="#0f1a30" stroke="#38bdf8" stroke-opacity="0.5" />
+  <text x="600" y="491" text-anchor="middle" fill="#f8fafc" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="600">结果带有 文件:行 或资产路径，指向原始文件</text>
+
+  <text x="60" y="556" fill="#e2e8f0" font-family="Inter,Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="18">ue_editor_assets 需要运行中且启用 Python Remote Execution 的 Editor；ue_message_flow 可选用现场 Editor 扫描。</text>
+</svg>
