@@ -1,0 +1,53 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "CF05",
+  "answerer_run": "sand-subagent-585bab26-4cb5-1b6d-ed5e-0dc1b7a05342",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 5,
+  "answer": {
+    "question_id": "CF05",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 56,
+        "end_line": 56,
+        "symbol": "DefaultPawnData",
+        "asset": "/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn",
+        "object": "[/Script/LyraGame.LyraAssetManager]",
+        "role": "兜底 DefaultPawnData 的配置项，位于第 54 行的 [/Script/LyraGame.LyraAssetManager] 段下，指向 /Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn；其他 Config 文件中没有覆盖该项"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.h",
+        "line": 96,
+        "end_line": 97,
+        "symbol": "ULyraAssetManager::DefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "TSoftObjectPtr<ULyraPawnData> DefaultPawnData 属性，带 UPROPERTY(Config) 标记；第 30 行的 UCLASS(Config = Game) 说明它从 Game 配置读取"
+      },
+      {
+        "path": "Content/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "DefaultPawnData_EmptyPawn",
+        "asset": "/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn",
+        "object": "LyraPawnData",
+        "role": "配置所指向的资产，类型为 LyraPawnData（由 strings 输出确认）"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 72,
+        "end_line": 73,
+        "symbol": "ULyraAssetManager::GetDefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "兜底用法：当 Experience 的 DefaultPawnData 为空时，回退到 ULyraAssetManager::Get().GetDefaultPawnData()"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "audit": "5 Shell commands, all through sandbox/a_shell_full. No saved output files opened.",
+  "line_check_5_8": "DefaultGame.ini line 56 is DefaultPawnData=/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn, under the section at line 54. It is the only Config DefaultPawnData setting. LyraAssetManager.h line 96 is UPROPERTY(Config) and line 97 is DefaultPawnData. Line 30 is UCLASS(MinimalAPI, Config = Game). The asset exists and its strings include LyraPawnData. LyraGameMode.cpp line 72 is the fallback comment and line 73 returns GetDefaultPawnData(). The 5.8 expected locations are the ini line and the asset.",
+  "scored": false
+}

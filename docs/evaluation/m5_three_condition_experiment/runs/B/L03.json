@@ -1,0 +1,135 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L03",
+  "answerer_run": "sand-subagent-8e78a705-cc38-3f45-ba98-0384a07249ea",
+  "answer": {
+    "question_id": "L03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Input/LyraInputConfig.h",
+        "line": 30,
+        "end_line": null,
+        "symbol": "FLyraInputAction::InputTag",
+        "asset": null,
+        "object": null,
+        "role": "InputAction 与 Input Tag 的映射字段"
+      },
+      {
+        "path": "Source/LyraGame/Input/LyraInputConfig.h",
+        "line": 60,
+        "end_line": null,
+        "symbol": "ULyraInputConfig::AbilityInputActions",
+        "asset": null,
+        "object": null,
+        "role": "能力输入动作列表，BindAbilityActions 遍历它"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 283,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::InitializePlayerInput",
+        "asset": null,
+        "object": null,
+        "role": "调用 BindAbilityActions，把能力输入的 Pressed/Released 处理函数绑定上去"
+      },
+      {
+        "path": "Source/LyraGame/Input/LyraInputComponent.h",
+        "line": 53,
+        "end_line": null,
+        "symbol": "ULyraInputComponent::BindAbilityActions",
+        "asset": null,
+        "object": null,
+        "role": "Triggered 时绑定 PressedFunc（第 63 行），Completed 时绑定 ReleasedFunc（第 68 行），都把 Action.InputTag 作为参数传入"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 343,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::Input_AbilityInputTagPressed",
+        "asset": null,
+        "object": null,
+        "role": "按下回调，第 351 行转发给 ULyraAbilitySystemComponent::AbilityInputTagPressed"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 357,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::Input_AbilityInputTagReleased",
+        "asset": null,
+        "object": null,
+        "role": "释放回调，第 369 行转发给 ULyraAbilitySystemComponent::AbilityInputTagReleased"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.h",
+        "line": 42,
+        "end_line": null,
+        "symbol": "FLyraAbilitySet_GameplayAbility::InputTag",
+        "asset": null,
+        "object": null,
+        "role": "AbilitySet 中为每个授予的能力配置的 Input Tag"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.cpp",
+        "line": 73,
+        "end_line": null,
+        "symbol": "ULyraAbilitySet::GiveToAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "第 118 行把 InputTag 加到 AbilitySpec 的 DynamicSpecSourceTags，作为能力与输入 Tag 的关联"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 186,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::AbilityInputTagPressed",
+        "asset": null,
+        "object": null,
+        "role": "第 192 行用 DynamicSpecSourceTags 的 HasTagExact 匹配 InputTag，第 194-195 行把匹配的 spec 记入 InputPressedSpecHandles / InputHeldSpecHandles"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 201,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::AbilityInputTagReleased",
+        "asset": null,
+        "object": null,
+        "role": "第 207 行按 InputTag 匹配 spec，记入 InputReleasedSpecHandles 并从 held 中移除"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+        "line": 375,
+        "end_line": null,
+        "symbol": "ALyraPlayerController::PostProcessInput",
+        "asset": null,
+        "object": null,
+        "role": "第 379 行每帧调用 ProcessAbilityInput"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 216,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::ProcessAbilityInput",
+        "asset": null,
+        "object": null,
+        "role": "按 ActivationPolicy 处理 pressed/held/released 的 spec，第 283 行调用 TryActivateAbility 激活能力"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility.h",
+        "line": 195,
+        "end_line": null,
+        "symbol": "ULyraGameplayAbility::ActivationPolicy",
+        "asset": null,
+        "object": null,
+        "role": "激活策略，决定能力是在输入按下时激活还是在按住期间激活"
+      }
+    ],
+    "uncertainty": "工具没有返回函数的结束行，所以 end_line 都是 null。没有 Editor 会话在运行，因此没有检查 InputConfig / AbilitySet 资产里具体配置的 Input Tag。ELyraAbilityActivationPolicy 枚举无法通过 ue_symbol 解析。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 25
+  },
+  "isolation_audit": "mcp_call.py only; truncated list output piped to python3; no file reads. SendToUser progress only.",
+  "scored": false
+}

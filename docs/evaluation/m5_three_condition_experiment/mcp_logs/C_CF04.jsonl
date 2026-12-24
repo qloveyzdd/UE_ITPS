@@ -1,0 +1,3 @@
+{"time": "2026-12-24T14:15:08", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "AbilitySystemGlobals", "detail": "full"}, "is_error": false, "returned_bytes": 4494, "seconds": 0.91}
+{"time": "2026-12-24T14:15:08", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraAbilitySystemGlobals", "kind": "type"}, "is_error": false, "returned_bytes": 834, "seconds": 1.23}
+{"time": "2026-12-24T14:15:11", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGameplayCueManager", "kind": "type"}, "is_error": false, "returned_bytes": 4858, "seconds": 1.19}

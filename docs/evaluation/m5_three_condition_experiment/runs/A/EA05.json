@@ -1,0 +1,53 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "EA05",
+  "answerer_run": "sand-subagent-f62c21cd-d5d9-0188-cd0f-c6c79cc06685",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 31,
+  "answer": {
+    "question_id": "EA05",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableChair_C",
+        "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+        "object": "PersistentLevel: B_InteractableRock_C_1 (ActorLabel Chair1), B_InteractableRock_C_2 (Chair2), B_InteractableRock_C_0 (Chair3), B_InteractableRock_C_4 (Chair4)",
+        "role": "关卡中放置的 4 个可交互椅子 Actor（类 B_InteractableChair_C）。注意对象名以 B_InteractableRock_C 开头，但它们的类是椅子"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableRock_C",
+        "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+        "object": "PersistentLevel: B_InteractableRock_C_3 (ActorLabel B_InteractableRock3), B_InteractableRock_C_5 (ActorLabel B_InteractableRock6)",
+        "role": "关卡中放置的 2 个可交互岩石 Actor（类 B_InteractableRock_C）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableChair.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableChair_C",
+        "asset": "/ShooterExplorer/Items/B_InteractableChair",
+        "object": "InteractionOption / InteractionAbilityToGrant (GA_Interaction_Sit), SmartObjectComponent",
+        "role": "椅子 Actor 的类定义：父类是 LyraWorldCollectable，带交互选项 Sit"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableRock_C",
+        "asset": "/ShooterExplorer/Items/B_InteractableRock",
+        "object": "InteractionOption / InteractionAbilityToGrant (GA_Interaction_Collect)",
+        "role": "岩石 Actor 的类定义：父类是 LyraWorldCollectable，带交互选项 Collect"
+      }
+    ],
+    "uncertainty": "这个 .umap 是二进制文件，所以没有行号。Actor 的类、对象名和 ActorLabel 是用 python3 解析包的导出表得到的，python3 在 a_shell_full 里运行。其余放置的 Actor 是 StaticMeshActor 方块、LyraPlayerStart、灯光、天空、Brush、WorldSettings 和关卡蓝图，都不算可交互物体。",
+    "not_found": false
+  },
+  "isolation_audit": "All 31 Shell calls went through sandbox/a_shell_full, including python3 parsers that opened the map read-only inside the sandbox. No reads outside the sandbox and no saved output files opened. The answerer listed 32 commands, one more than the 31 sandbox calls in the transcript. The answerer posted a progress note and a completion note into the task thread despite the instruction not to message the user; those notes read nothing.",
+  "line_check_5_8": "Required expected actors B_InteractableRock3 and B_InteractableRock6 are named. Optional expected B_InteractableChair actors are named as four chair instances labeled Chair1 through Chair4. Map strings on the 5.8 copy contain B_InteractableChair_C, B_InteractableRock_C, Chair1, Chair2, Chair3, Chair4, B_InteractableRock3, and B_InteractableRock6. The earlier supplementary string check was consistent_by_file_strings.",
+  "scored": false
+}

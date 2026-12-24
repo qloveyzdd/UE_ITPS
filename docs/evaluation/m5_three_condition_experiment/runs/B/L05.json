@@ -1,0 +1,100 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L05",
+  "answerer_run": "sand-subagent-f8b17fec-d41e-4a09-1331-727bcdebd5cb",
+  "answer": {
+    "question_id": "L05",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+        "line": 78,
+        "end_line": null,
+        "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+        "asset": null,
+        "object": null,
+        "role": "遍历 CurrentOptions（FInteractionOption），构造以 TAG_Ability_Interaction_Activate 为 EventTag 的 FGameplayEventData，并通过 InteractionOption.TargetAbilitySystem->TriggerAbilityFromGameplayEvent 触发交互能力"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+        "line": 96,
+        "end_line": null,
+        "symbol": "TAG_Ability_Interaction_Activate",
+        "asset": null,
+        "object": null,
+        "role": "在 TriggerInteraction 中引用该 Tag（Ability.Interaction.Activate）"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+        "line": 103,
+        "end_line": null,
+        "symbol": "IInteractableTarget::CustomizeInteractionEventData",
+        "asset": null,
+        "object": null,
+        "role": "把 TAG_Ability_Interaction_Activate 传给交互目标，让它定制事件数据"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+        "line": 114,
+        "end_line": 117,
+        "symbol": "UAbilitySystemComponent::TriggerAbilityFromGameplayEvent",
+        "asset": null,
+        "object": null,
+        "role": "在选项的 TargetAbilitySystem 上用 TAG_Ability_Interaction_Activate（第 117 行）触发已授予的交互能力"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.h",
+        "line": 37,
+        "end_line": null,
+        "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+        "asset": null,
+        "object": null,
+        "role": "TriggerInteraction 的声明"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/InteractionOption.h",
+        "line": 14,
+        "end_line": null,
+        "symbol": "FInteractionOption",
+        "asset": null,
+        "object": null,
+        "role": "交互选项结构体；InteractionAbilityToGrant 在第 38 行，TargetAbilitySystem 在第 46 行，TargetInteractionAbilityHandle 在第 50 行"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/IInteractableTarget.h",
+        "line": 50,
+        "end_line": null,
+        "symbol": "IInteractableTarget::CustomizeInteractionEventData",
+        "asset": null,
+        "object": null,
+        "role": "接收交互事件 Tag 的定制接口声明"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Tasks/AbilityTask_GrantNearbyInteraction.cpp",
+        "line": 49,
+        "end_line": null,
+        "symbol": "UAbilityTask_GrantNearbyInteraction::QueryInteractables",
+        "asset": null,
+        "object": null,
+        "role": "收集附近的交互选项，并通过 GiveAbility（第 87 行）把选项的交互能力授予角色"
+      },
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 12,
+        "end_line": 12,
+        "symbol": "Ability.Interaction.Activate",
+        "asset": null,
+        "object": null,
+        "role": "该 Gameplay Tag 在配置中的声明"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets（blueprint_references、asset_graph）和 ue_message_flow（include_editor=true）都返回 editor-unavailable（“Cannot resolve one Engine installation for .../LyraStarterGame.uproject”）。因此无法确认引用该 Tag 或调用 TriggerInteraction 的蓝图资产（例如交互能力蓝图，以及监听该事件的能力资产），这些资产的位置没有给出。ue_symbol 找不到 TAG_Ability_Interaction_Activate 的定义，所以它的 C++ 定义行号无法确认；知识图谱里也没有 C++ 调用者连到 TriggerInteraction，调用者很可能在蓝图里。end_line 只在能确认的地方给出。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 41
+  },
+  "isolation_audit": "mcp_call.py only, 43 Shell calls: 2 list + 41 calls. Call log B_L05.jsonl has 41 calls (ue_symbol 12, ue_references 11, ue_graph_query 10, ue_config_refs 4, ue_message_flow 2, ue_editor_assets 2). Truncated outputs were piped to python3. No project file reads and no saved output files opened. 3 editor-unavailable results.",
+  "line_check_5_8": "All cited lines match 5.8: cpp 78 TriggerInteraction, 96 Payload.EventTag = TAG_Ability_Interaction_Activate, 103 CustomizeInteractionEventData, 114-117 TriggerAbilityFromGameplayEvent with the tag at 117; h 37 declaration; InteractionOption.h 14 struct, 38, 46, 50; IInteractableTarget.h 50; AbilityTask_GrantNearbyInteraction.cpp 49 QueryInteractables, 87 GiveAbility; DefaultGameplayTags.ini 12 Ability.Interaction.Activate. Not cited: expected tag definition at LyraGameplayAbility_Interact.cpp line 18, and the optional asset GA_Interaction_Collect (Editor unavailable). L05 is not an Editor-set question, so it stays scored later.",
+  "scored": false
+}

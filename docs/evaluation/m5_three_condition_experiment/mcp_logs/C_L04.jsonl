@@ -1,0 +1,2 @@
+{"time": "2026-12-24T14:04:08", "condition": "C", "tool": "ue_editor_assets", "arguments": {"asset": "/ShooterCore/Game/TagRelationships_ShooterHero"}, "is_error": true, "returned_bytes": 201, "seconds": 0.76}
+{"time": "2026-12-24T14:04:15", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "data_asset", "asset": "/ShooterCore/Game/TagRelationships_ShooterHero", "detail": "full"}, "is_error": true, "returned_bytes": 351, "seconds": 0.74}

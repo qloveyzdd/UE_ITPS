@@ -1,0 +1,46 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "XR03",
+  "answerer_run": "sand-subagent-e110042e-574f-8f0e-799f-60ee60594d3f",
+  "mcp_calls": {
+    "list": 2,
+    "call": 14
+  },
+  "answer": {
+    "question_id": "XR03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 207,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::SetPawnData",
+        "asset": null,
+        "object": null,
+        "role": "调用 ULyraAbilitySet::GiveToAbilitySystem（AbilitySet.GiveToAbilitySystem），已解析为唯一项目定义"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddAbilities.cpp",
+        "line": 219,
+        "end_line": null,
+        "symbol": "UGameFeatureAction_AddAbilities::AddActorAbilities",
+        "asset": null,
+        "object": null,
+        "role": "调用 ULyraAbilitySet::GiveToAbilitySystem（Set.GiveToAbilitySystem），已解析为唯一项目定义"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 93,
+        "end_line": null,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "调用 AbilitySet.GiveToAbilitySystem；工具标记 unresolved（outside_project_or_unresolved_name），但项目中 GiveToAbilitySystem 仅有 ULyraAbilitySet 的定义"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报告 Editor 不可用（editor-unavailable：无法为 /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject 解析 Engine 安装），因此未能检查蓝图中是否存在对 GiveToAbilitySystem 的调用。装备处调用被标记为 unresolved，但其目标依据唯一同名定义判断为 ULyraAbilitySet::GiveToAbilitySystem。",
+    "not_found": false
+  },
+  "isolation_audit": "16 Shell commands, all through mcp_call.py: 2 list, 14 calls. D_XR03.jsonl has 14 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted two progress notes through SendToUser despite the instruction not to message the user; the notes read nothing.",
+  "line_check_5_8": "All three required callers match: LyraPlayerState.cpp 207 SetPawnData, GameFeatureAction_AddAbilities.cpp 219 AddActorAbilities, and LyraEquipmentManagerComponent.cpp 93 AddEntry.",
+  "scored": false
+}

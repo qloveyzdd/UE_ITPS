@@ -1,0 +1,45 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "XR03",
+  "answerer_run": "sand-subagent-d90cac11-86f3-ad14-b5ae-bbdccef49698",
+  "answer": {
+    "question_id": "XR03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 207,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::SetPawnData",
+        "asset": null,
+        "object": null,
+        "role": "调用位置：ALyraPlayerState::SetPawnData 中调用 AbilitySet.GiveToAbilitySystem，调用图已解析到 ULyraAbilitySet::GiveToAbilitySystem"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddAbilities.cpp",
+        "line": 219,
+        "end_line": null,
+        "symbol": "UGameFeatureAction_AddAbilities::AddActorAbilities",
+        "asset": null,
+        "object": null,
+        "role": "调用位置：UGameFeatureAction_AddAbilities::AddActorAbilities 中调用 Set.GiveToAbilitySystem，调用图已解析到目标函数"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 93,
+        "end_line": null,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "调用位置：FLyraEquipmentList::AddEntry 中通过 TObjectPtr<const ULyraAbilitySet> 调用 GiveToAbilitySystem；引用索引把这条边标为 unresolved，但 ue_symbol 显示接收者类型是 ULyraAbilitySet"
+      }
+    ],
+    "uncertainty": "没有运行中的 Editor 会话，所以没有检查 Blueprint 或资产中的引用。GiveToAbilitySystem 的声明位于 LyraAbilitySet.h:134，不是调用位置，因此未列入。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 11
+  },
+  "isolation_audit": "Exported transcript shows mcp_call.py only; truncated list output piped to python3. Call log B_XR03.jsonl has 11 calls.",
+  "scored": false
+}

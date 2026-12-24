@@ -1,0 +1,20 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "SY01",
+  "answerer_run": "sand-subagent-eb1c3a5d-713f-1552-6c38-71dc7b2ebeff",
+  "isolation_audit": "Shell calls only invoked sandbox/mcp_call.py (list twice, one ue_symbol call). No project file reads.",
+  "answer": {
+    "question_id": "SY01",
+    "locations": [
+      {"path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp", "line": 148, "end_line": null, "symbol": "ULyraEquipmentManagerComponent::EquipItem", "asset": null, "object": null, "role": "ULyraEquipmentManagerComponent::EquipItem 的函数定义"}
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "mcp_calls": [
+    {"tool": "tools/list", "logged": false},
+    {"tool": "tools/list", "logged": false, "note": "repeat, piped to python3 to compact output"},
+    {"tool": "ue_symbol", "arguments": {"symbol": "ULyraEquipmentManagerComponent::EquipItem", "kind": "function", "detail": "full"}, "returned_bytes": 1550}
+  ],
+  "note": "mcp_call.py list does not write to the call log; list calls counted from transcript."
+}

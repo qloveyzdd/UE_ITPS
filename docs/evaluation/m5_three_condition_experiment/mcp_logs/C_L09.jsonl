@@ -1,0 +1,3 @@
+{"time": "2026-12-24T13:54:03", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "UCommonUserSubsystem", "kind": "type", "detail": "compact"}, "is_error": false, "returned_bytes": 5356, "seconds": 1.27}
+{"time": "2026-12-24T13:54:04", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "UCommonSessionSubsystem", "kind": "type", "detail": "compact"}, "is_error": false, "returned_bytes": 7941, "seconds": 1.22}
+{"time": "2026-12-24T13:54:12", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "asset": "/Game/UI/Menu/W_UserLoginButton", "detail": "compact"}, "is_error": true, "returned_bytes": 351, "seconds": 0.71}

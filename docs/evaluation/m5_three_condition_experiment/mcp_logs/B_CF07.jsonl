@@ -1,0 +1,6 @@
+{"time": "2026-12-24T12:32:05", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GameFeature", "detail": "full"}, "is_error": false, "returned_bytes": 271, "seconds": 0.91}
+{"time": "2026-12-24T12:32:06", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "Policy", "detail": "full"}, "is_error": false, "returned_bytes": 1163, "seconds": 1.06}
+{"time": "2026-12-24T12:32:10", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GameFeature", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 30683, "seconds": 0.78}
+{"time": "2026-12-24T12:32:10", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "LyraGameFeaturePolicy", "kind": "type", "detail": "compact"}, "is_error": false, "returned_bytes": 2438, "seconds": 1.14}
+{"time": "2026-12-24T12:32:14", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GameFeature", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 30683, "seconds": 0.77}
+{"time": "2026-12-24T12:32:18", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GameFeaturesManagerClassName", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 740, "seconds": 0.79}

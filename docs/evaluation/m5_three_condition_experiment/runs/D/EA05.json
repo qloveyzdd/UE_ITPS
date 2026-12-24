@@ -1,0 +1,21 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA05",
+  "answerer_run": "sand-subagent-3b501132-8fc4-dbe8-9744-534ff085bda0",
+  "mcp_calls": {
+    "list": 2,
+    "call": 20
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets level_actors and asset_graph, and ue_message_flow with include_editor, failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer has empty locations and not_found true.",
+  "answer": {
+    "question_id": "EA05",
+    "locations": [],
+    "uncertainty": "ue_editor_assets（level_actors、asset_graph）报告 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly\"。ue_project_overview 显示 matching_sessions=0。离线知识图谱搜索 L_InteractionTestMap、InteractionTest、TestMap 均为 0 条，88 个 asset 节点中也没有该关卡；ue_config_refs 查询 InteractionTestMap 为 0 条。离线只能看到交互系统的 C++ 定义（IInteractableTarget，以及继承它的 ALyraWorldCollectable），它们不能说明关卡里放置了哪些 Actor。因此无法确定关卡文件路径及其内放置的可交互 Actor。",
+    "not_found": true
+  },
+  "isolation_audit": "19 Shell commands, all through mcp_call.py: 2 list, 20 calls. Literal call count is 18 because one command contains two calls and one for loop issues three calls. D_EA05.jsonl has 20 calls, matching. Truncated output was piped to python3; no saved output files were opened. No project files read. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Not scored at save time. Editor-set question; status editor_unavailable.",
+  "scored": false
+}

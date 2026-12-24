@@ -1,0 +1,271 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L06",
+  "answerer_run": "sand-subagent-8e1ccc83-11f8-27f7-a590-8d17ad76b69e",
+  "mcp_calls": {
+    "list": 2,
+    "call": 76
+  },
+  "answer": {
+    "question_id": "L06",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+        "line": 135,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 管理器类，基类为 UActorComponent，可挂在任意 Actor 上"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraAbilityCost_InventoryItem.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "ULyraAbilityCost_InventoryItem::CheckCost",
+        "asset": null,
+        "object": null,
+        "role": "从 AController（GetControllerFromActorInfo）上按类查找 ULyraInventoryManagerComponent，说明 Inventory 归属 Controller"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraAbilityCost_InventoryItem.cpp",
+        "line": 40,
+        "end_line": null,
+        "symbol": "ULyraAbilityCost_InventoryItem::ApplyCost",
+        "asset": null,
+        "object": null,
+        "role": "同样从 Controller 上取 ULyraInventoryManagerComponent"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 115,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 管理器类，基类为 UPawnComponent，归属 Pawn"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.h",
+        "line": 17,
+        "end_line": null,
+        "symbol": "ULyraQuickBarComponent",
+        "asset": null,
+        "object": null,
+        "role": "QuickBar 是 UControllerComponent，连接 Inventory 物品与 Equipment"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 123,
+        "end_line": 129,
+        "symbol": "ULyraQuickBarComponent::FindEquipmentManager",
+        "asset": null,
+        "object": null,
+        "role": "把自己的 Owner 转成 AController，再在其 Pawn 上查找 ULyraEquipmentManagerComponent，说明 Equipment 归属 Pawn、QuickBar 归属 Controller"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 92,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "以 OwnerComponent.GetOwner() 为 Outer 创建 ULyraInventoryItemInstance（Outer 即持有组件的 Actor）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 86,
+        "end_line": null,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "以 OwnerComponent.GetOwner() 为 Outer 创建 ULyraEquipmentInstance（Outer 即 Pawn）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+        "line": 68,
+        "end_line": null,
+        "symbol": "FLyraInventoryList",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 列表是 FFastArraySerializer，带 NetDeltaSerialize（第 91 行）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+        "line": 170,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::InventoryList",
+        "asset": null,
+        "object": null,
+        "role": "被复制的 Inventory 列表字段"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 53,
+        "end_line": null,
+        "symbol": "FLyraEquipmentList",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 列表是 FFastArraySerializer，带 NetDeltaSerialize（第 74 行）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 155,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::EquipmentList",
+        "asset": null,
+        "object": null,
+        "role": "被复制的 Equipment 列表字段"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 149,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::ULyraInventoryManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "调用 SetIsReplicatedByDefault，默认开启复制"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 137,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::ULyraEquipmentManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "调用 SetIsReplicatedByDefault，默认开启复制"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 152,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "注册 InventoryList 的复制（第 156 行 DOREPLIFETIME）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 141,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "注册 EquipmentList 的复制（第 145 行 DOREPLIFETIME）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 286,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::ReplicateSubobjects",
+        "asset": null,
+        "object": null,
+        "role": "把各个 ULyraInventoryItemInstance 作为子对象复制（第 296 行）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 181,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::ReplicateSubobjects",
+        "asset": null,
+        "object": null,
+        "role": "把各个 ULyraEquipmentInstance 作为子对象复制（第 191 行）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 267,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::ReadyForReplication",
+        "asset": null,
+        "object": null,
+        "role": "使用已注册子对象列表时，把物品实例加入复制子对象（第 280 行 AddReplicatedSubObject）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 221,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::ReadyForReplication",
+        "asset": null,
+        "object": null,
+        "role": "使用已注册子对象列表时，把装备实例加入复制子对象（第 234 行 AddReplicatedSubObject）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.h",
+        "line": 29,
+        "end_line": null,
+        "symbol": "ULyraInventoryItemInstance::IsSupportedForNetworking",
+        "asset": null,
+        "object": null,
+        "role": "物品实例支持作为网络子对象"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.h",
+        "line": 28,
+        "end_line": null,
+        "symbol": "ULyraEquipmentInstance::IsSupportedForNetworking",
+        "asset": null,
+        "object": null,
+        "role": "装备实例支持作为网络子对象"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "ULyraInventoryItemInstance::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "物品实例的属性复制注册（第 23–24 行 DOREPLIFETIME）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 35,
+        "end_line": null,
+        "symbol": "ULyraEquipmentInstance::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "装备实例的属性复制注册（第 39–40 行 DOREPLIFETIME，含 Instigator、SpawnedActors）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.h",
+        "line": 64,
+        "end_line": null,
+        "symbol": "ULyraEquipmentInstance::OnRep_Instigator",
+        "asset": null,
+        "object": null,
+        "role": "装备实例的 Instigator 复制回调；Instigator 字段在第 68 行"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.cpp",
+        "line": 27,
+        "end_line": null,
+        "symbol": "ULyraInventoryItemInstance::RegisterReplicationFragments",
+        "asset": null,
+        "object": null,
+        "role": "Iris 复制片段注册"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 43,
+        "end_line": null,
+        "symbol": "ULyraEquipmentInstance::RegisterReplicationFragments",
+        "asset": null,
+        "object": null,
+        "role": "Iris 复制片段注册"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 28,
+        "end_line": null,
+        "symbol": "ULyraQuickBarComponent::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "QuickBar 的 Slots/ActiveSlotIndex 复制注册（第 32–33 行），它在 Controller 上，是与 Inventory 相关的复制位置"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 返回 editor-unavailable（无法解析引擎安装），ue_project_overview 显示 matching_sessions=0。因此无法在蓝图/资产（如 Experience 的 AddComponents）中确认这两个组件实际挂在哪个 Actor 上；归属关系只来自 C++ 调用点和基类。工具只报告宏名 DOREPLIFETIME，无法确认是否带复制条件（如 COND_OwnerOnly），也无法看到源码注释。end_line 除已标注的范围外未确认。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only. Shell loops issued multiple MCP calls; counting loop iterations, the transcript has 2 list and 76 call invocations, matching B_L06.jsonl (76 calls). Truncated outputs were piped to python3. No project file reads and no saved output files opened. ue_editor_assets returned editor-unavailable; the answerer recorded that in uncertainty and did not switch to reading files. The answerer posted a start note and a completion note into the task thread despite the instruction not to message the user; those notes read nothing.",
+  "line_check_5_8": "All four required expected locations match 5.8: LyraInventoryManagerComponent.h 170 InventoryList, LyraInventoryManagerComponent.cpp 92 AddEntry, LyraEquipmentManagerComponent.h 155 EquipmentList, LyraEquipmentManagerComponent.cpp 86 AddEntry. All four optional expected locations are covered: Inventory GetLifetimeReplicatedProps DOREPLIFETIME line 156 named in the role of the location cited at function start 152; Equipment DOREPLIFETIME line 145 named in the role of the location cited at function start 141; LyraInventoryItemInstance.cpp 19 and LyraEquipmentInstance.cpp 35 given directly. Other cited start lines checked match 5.8.",
+  "scored": false
+}

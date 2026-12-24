@@ -1,0 +1,39 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "CF02",
+  "answerer_run": "sand-subagent-03670bd3-f388-4e4a-8ab0-876223916036",
+  "snapshot": "lyra58_full",
+  "command_count": 4,
+  "mcp_calls": {
+    "list": 3,
+    "call": 2
+  },
+  "answer": {
+    "question_id": "CF02",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "GlobalDefaultGameMode",
+        "asset": null,
+        "object": "[/Script/EngineSettings.GameMapsSettings] GlobalDefaultGameMode",
+        "role": "默认 GameMode 的配置项，值为 /Game/B_LyraGameMode.B_LyraGameMode_C"
+      },
+      {
+        "path": "Content/B_LyraGameMode.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode_C",
+        "asset": "/Game/B_LyraGameMode",
+        "object": "B_LyraGameMode_C",
+        "role": "GlobalDefaultGameMode 指向的蓝图资产文件；父类为 /Script/LyraGame.LyraGameMode"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报告 Editor 不可用（editor-unavailable：Cannot resolve one Engine installation），所以没有拿到 Editor 证据。配置位置和资产文件已由文本搜索、asset_file_list.tsv 和 ue_config_refs 确认。",
+    "not_found": false
+  },
+  "isolation_audit": "9 Shell commands: 4 through a_shell_full and 5 through mcp_call.py (3 list, 2 call). C_CF02.jsonl has 2 calls, matching. No direct file reads outside the two allowed paths and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Both required locations match 5.8: Config/DefaultEngine.ini 71 GlobalDefaultGameMode (moved from 66), value /Game/B_LyraGameMode.B_LyraGameMode_C, and Content/B_LyraGameMode.uasset, which exists.",
+  "scored": false
+}

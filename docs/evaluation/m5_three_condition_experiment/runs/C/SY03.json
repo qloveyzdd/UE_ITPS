@@ -1,0 +1,129 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "SY03",
+  "answerer_run": "sand-subagent-6ad16c8f-eac6-b5ce-07a1-bb5d2ef34cdc",
+  "snapshot": "lyra58_full",
+  "command_count": 6,
+  "mcp_calls": {
+    "list": 3,
+    "call": 4
+  },
+  "answer": {
+    "question_id": "SY03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+        "line": 46,
+        "end_line": 55,
+        "symbol": "ULyraTeamCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "函数定义"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 305,
+        "end_line": 321,
+        "symbol": "ALyraGameMode::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "函数定义"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+        "line": 32,
+        "end_line": 40,
+        "symbol": "ULyraBotCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "函数定义"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 109,
+        "end_line": 122,
+        "symbol": "ALyraPlayerState::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "函数定义"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+        "line": 67,
+        "end_line": 78,
+        "symbol": "ULyraFrontendStateComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "函数定义"
+      },
+      {
+        "path": "Source/LyraGame/Settings/LyraSettingsLocal.cpp",
+        "line": 537,
+        "end_line": 540,
+        "symbol": "ULyraSettingsLocal::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "函数定义（无参数）"
+      },
+      {
+        "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.h",
+        "line": 36,
+        "end_line": 36,
+        "symbol": "ULyraTeamCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": 75,
+        "end_line": 75,
+        "symbol": "ALyraGameMode::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.h",
+        "line": 26,
+        "end_line": 26,
+        "symbol": "ULyraBotCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.h",
+        "line": 138,
+        "end_line": 138,
+        "symbol": "ALyraPlayerState::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.h",
+        "line": 42,
+        "end_line": 42,
+        "symbol": "ULyraFrontendStateComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明"
+      },
+      {
+        "path": "Source/LyraGame/Settings/LyraSettingsLocal.h",
+        "line": 61,
+        "end_line": 61,
+        "symbol": "ULyraSettingsLocal::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 返回 editor-unavailable（无法为 /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject 确定 Engine 安装），因此没有用 Editor 检查 Blueprint。离线字符串扫描全部资产未发现 OnExperienceLoaded。排除的近似名字：ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded（.cpp:82，头文件 .h:56）及它的 _HighPriority/_LowPriority 变体；委托字段 FOnLyraExperienceLoaded OnExperienceLoaded（LyraExperienceManagerComponent.h:100）。",
+    "not_found": false
+  },
+  "isolation_audit": "13 Shell commands: 6 through a_shell_full and 7 through mcp_call.py (3 list, 4 call). C_SY03.jsonl has 4 calls, matching. No direct file reads outside the two allowed paths and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All six required definitions match 5.8: LyraTeamCreationComponent.cpp 46, LyraGameMode.cpp 305, LyraBotCreationComponent.cpp 32, LyraPlayerState.cpp 109, LyraFrontendStateComponent.cpp 67, LyraSettingsLocal.cpp 537 (moved from 532). The six header declarations are listed separately as declarations, not definitions.",
+  "scored": false
+}

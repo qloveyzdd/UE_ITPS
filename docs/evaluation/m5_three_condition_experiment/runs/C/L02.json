@@ -1,0 +1,273 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L02",
+  "answerer_run": "sand-subagent-0df5d13f-fb67-a88d-1d0e-d50141fcef4b",
+  "snapshot": "lyra58_full",
+  "command_count": 11,
+  "mcp_calls": {
+    "list": 3,
+    "call": 6
+  },
+  "answer": {
+    "question_id": "L02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 35,
+        "end_line": 44,
+        "symbol": "ULyraGamePhaseAbility::GamePhaseTag",
+        "asset": null,
+        "object": null,
+        "role": "每个阶段 Ability 用 FGameplayTag GamePhaseTag（EditDefaultsOnly）声明自己属于哪个阶段；注释说明了同级阶段互斥、嵌套阶段共存的规则"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 14,
+        "end_line": 14,
+        "symbol": "ULyraGamePhaseAbility",
+        "asset": null,
+        "object": null,
+        "role": "阶段 Ability 的抽象基类，各阶段蓝图都从它派生"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 22,
+        "end_line": 22,
+        "symbol": "ULyraGamePhaseAbility::GetGamePhaseTag",
+        "asset": null,
+        "object": null,
+        "role": "返回该 Ability 的 GamePhaseTag，供子系统比较阶段"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.cpp",
+        "line": 25,
+        "end_line": 35,
+        "symbol": "ULyraGamePhaseAbility::ActivateAbility",
+        "asset": null,
+        "object": null,
+        "role": "激活时在服务器上调用 PhaseSubsystem->OnBeginPhase，把这个阶段的 Tag 交给子系统"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.cpp",
+        "line": 37,
+        "end_line": 47,
+        "symbol": "ULyraGamePhaseAbility::EndAbility",
+        "asset": null,
+        "object": null,
+        "role": "结束时在服务器上调用 PhaseSubsystem->OnEndPhase"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.cpp",
+        "line": 54,
+        "end_line": 57,
+        "symbol": "ULyraGamePhaseAbility::IsDataValid",
+        "asset": null,
+        "object": null,
+        "role": "校验 GamePhaseTag 必须设置，否则报错"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 38,
+        "end_line": 46,
+        "symbol": "ULyraGamePhaseSubsystem",
+        "asset": null,
+        "object": null,
+        "role": "类注释说明按 Gameplay Tag 的嵌套关系管理阶段：父子阶段可以同时激活，同级阶段不能"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 25,
+        "end_line": 35,
+        "symbol": "EPhaseTagMatchType",
+        "asset": null,
+        "object": null,
+        "role": "观察者匹配阶段 Tag 的方式：ExactMatch 或 PartialMatch"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 86,
+        "end_line": 86,
+        "symbol": "ULyraGamePhaseSubsystem::FLyraGamePhaseEntry::PhaseTag",
+        "asset": null,
+        "object": null,
+        "role": "每个激活阶段条目记录的阶段 Tag"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 136,
+        "end_line": 191,
+        "symbol": "ULyraGamePhaseSubsystem::OnBeginPhase",
+        "asset": null,
+        "object": null,
+        "role": "核心逻辑：第 168 行用 !IncomingPhaseTag.MatchesTag(ActivePhaseTag) 判断，结束所有不是新阶段祖先的已激活阶段；第 180 行记录 Tag；第 183-188 行通知观察者"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 122,
+        "end_line": 134,
+        "symbol": "ULyraGamePhaseSubsystem::IsPhaseActive",
+        "asset": null,
+        "object": null,
+        "role": "用 PhaseEntry.PhaseTag.MatchesTag(PhaseTag) 判断某个阶段 Tag 是否激活（子 Tag 也算匹配父 Tag）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 193,
+        "end_line": 211,
+        "symbol": "ULyraGamePhaseSubsystem::OnEndPhase",
+        "asset": null,
+        "object": null,
+        "role": "阶段结束时取出 EndedPhaseTag，移除条目并通知结束观察者"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 213,
+        "end_line": 224,
+        "symbol": "ULyraGamePhaseSubsystem::FPhaseObserver::IsMatch",
+        "asset": null,
+        "object": null,
+        "role": "观察者按 ExactMatch（==）或 PartialMatch（MatchesTag）匹配阶段 Tag"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 50,
+        "end_line": 70,
+        "symbol": "ULyraGamePhaseSubsystem::StartPhase",
+        "asset": null,
+        "object": null,
+        "role": "把阶段 Ability 交给 GameState 的 ASC 并激活一次（K2_StartPhase 是蓝图入口，第 72-79 行）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 54,
+        "end_line": 56,
+        "symbol": "ShooterGame.GamePhase.Playing / ShooterGame.GamePhase.PostGame / ShooterGame.GamePhase.Warmup",
+        "asset": null,
+        "object": null,
+        "role": "ShooterCore 声明的三个阶段 Tag"
+      },
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 102,
+        "end_line": 102,
+        "symbol": "ShooterGame.GamePhase.MatchBeginCountdown",
+        "asset": null,
+        "object": null,
+        "role": "热身倒计时用的 Gameplay Message 频道 Tag；它不是阶段本身，注释说它作为消息使用时 payload 里带预计时长"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Warmup.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "Phase_Warmup_C",
+        "asset": "/ShooterCore/Experiences/Phases/Phase_Warmup",
+        "object": "GamePhaseTag = ShooterGame.GamePhase.Warmup",
+        "role": "ShooterCore 热身阶段蓝图，父类是 LyraGamePhaseAbility；结束时通过 K2_StartPhase 启动 Phase_Playing，并广播 ShooterGame.GamePhase.MatchBeginCountdown 消息"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Playing.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "Phase_Playing_C",
+        "asset": "/ShooterCore/Experiences/Phases/Phase_Playing",
+        "object": "GamePhaseTag = ShooterGame.GamePhase.Playing",
+        "role": "ShooterCore 游戏进行阶段蓝图，父类是 LyraGamePhaseAbility"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_PostGame.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "Phase_PostGame_C",
+        "asset": "/ShooterCore/Experiences/Phases/Phase_PostGame",
+        "object": "GamePhaseTag = ShooterGame.GamePhase.PostGame",
+        "role": "ShooterCore 赛后阶段蓝图，父类是 LyraGamePhaseAbility"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/Content/Game/Modes/Phase_Warmup.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "Phase_Warmup_C",
+        "asset": "/TopDownArena/Game/Modes/Phase_Warmup",
+        "object": "GamePhaseTag = ShooterGame.GamePhase.Warmup",
+        "role": "TopDownArena 热身阶段蓝图；结束时通过 K2_StartPhase 启动 Phase_Playing"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/Content/Game/Modes/Phase_Playing.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "Phase_Playing_C",
+        "asset": "/TopDownArena/Game/Modes/Phase_Playing",
+        "object": "GamePhaseTag = ShooterGame.GamePhase.Playing",
+        "role": "TopDownArena 游戏进行阶段蓝图"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/Content/Game/Modes/Phase_PostGame.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "Phase_PostGame_C",
+        "asset": "/TopDownArena/Game/Modes/Phase_PostGame",
+        "object": "GamePhaseTag = ShooterGame.GamePhase.PostGame",
+        "role": "TopDownArena 赛后阶段蓝图"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/ControlPoint/B_ControlPointScoring.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_ControlPointScoring",
+        "asset": "/ShooterCore/ControlPoint/B_ControlPointScoring",
+        "object": "K2_StartPhase",
+        "role": "计分组件，用 Start Phase 启动 Phase_Warmup / Phase_PostGame"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Elimination/B_TeamDeathMatchScoring.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_TeamDeathMatchScoring",
+        "asset": "/ShooterCore/Elimination/B_TeamDeathMatchScoring",
+        "object": "K2_StartPhase",
+        "role": "计分组件，用 Start Phase 启动 Phase_Warmup，比赛决出后切换到 Phase_PostGame"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/Content/Game/Modes/B_TopDownArena_GameComponent_Base.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_TopDownArena_GameComponent_Base",
+        "asset": "/TopDownArena/Game/Modes/B_TopDownArena_GameComponent_Base",
+        "object": "K2_StartPhase",
+        "role": "TopDownArena 游戏组件，用 Start Phase 启动 Phase_Warmup / Phase_PostGame"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Blueprint/B_ControlPointVolume.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_ControlPointVolume",
+        "asset": "/ShooterCore/Blueprint/B_ControlPointVolume",
+        "object": "IsPhaseActive(ShooterGame.GamePhase.Playing)",
+        "role": "按阶段 Tag 查询：只有处于 Playing 阶段才允许占领"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Blueprint/B_WeaponSpawner.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_WeaponSpawner",
+        "asset": "/ShooterCore/Blueprint/B_WeaponSpawner",
+        "object": "IsPhaseActive(ShooterGame.GamePhase.PostGame)",
+        "role": "按阶段 Tag 查询 PostGame 阶段是否激活"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/GameplayCues/W_WaitingForPlayers_Message.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "W_WaitingForPlayers_Message",
+        "asset": "/ShooterCore/GameplayCues/W_WaitingForPlayers_Message",
+        "object": "ListenForGameplayMessages(ShooterGame.GamePhase.MatchBeginCountdown)",
+        "role": "监听热身倒计时消息；这是 Gameplay Message，不是阶段子系统的阶段"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报告 Editor 不可用（editor-unavailable：无法解析 Engine 安装）。所以各阶段资产的 GamePhaseTag 取值、GamePhaseTag 属性名，以及 K2_StartPhase / IsPhaseActive 节点，都是从 .uasset 的 strings 字符串推断的，没有在 Editor 里核对属性或图表节点。蓝图里没有找到 When Phase Starts or Is Active / When Phase Ends 的使用者。",
+    "not_found": false
+  },
+  "isolation_audit": "20 Shell commands: 11 a_shell_full invocations, 3 list, 6 calls. C_L02.jsonl has 6 calls (ue_symbol 2, ue_config_refs 2, ue_editor_assets 1, ue_references 1), matching. Only the allowed sandbox and MCP wrapper were used. One asset scan was backgrounded; AwaitShell named the saved terminal file but did not print it, and the transcript shows no later read of that file. Noted, not treated as a deviation. The answerer did not message the user.",
+  "line_check_5_8": "Required LyraGamePhaseAbility.h 44 GamePhaseTag is inside cited 35-44. Required LyraGamePhaseSubsystem.h 46 is inside cited 38-46. Optional Phase_Playing, Phase_Warmup, and Phase_PostGame assets are cited with their GamePhaseTag values.",
+  "scored": false
+}

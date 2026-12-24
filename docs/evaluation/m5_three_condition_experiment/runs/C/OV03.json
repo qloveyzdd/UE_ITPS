@@ -1,0 +1,111 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "OV03",
+  "answerer_run": "sand-subagent-a8796868-2280-8ace-3a81-94a61d3fbc1c",
+  "snapshot": "lyra58_full",
+  "command_count": 4,
+  "mcp_calls": {
+    "list": 1,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "OV03",
+    "locations": [
+      {
+        "path": "Source/LyraGame.Target.cs",
+        "line": 11,
+        "end_line": 286,
+        "symbol": "LyraGameTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game 类型 Target，继承 TargetRules；文件还定义了共享设置 ApplySharedLyraTargetSettings"
+      },
+      {
+        "path": "Source/LyraEditor.Target.cs",
+        "line": 6,
+        "end_line": 25,
+        "symbol": "LyraEditorTarget",
+        "asset": null,
+        "object": null,
+        "role": "Editor 类型 Target，继承 TargetRules"
+      },
+      {
+        "path": "Source/LyraClient.Target.cs",
+        "line": 6,
+        "end_line": 16,
+        "symbol": "LyraClientTarget",
+        "asset": null,
+        "object": null,
+        "role": "Client 类型 Target，继承 TargetRules"
+      },
+      {
+        "path": "Source/LyraServer.Target.cs",
+        "line": 7,
+        "end_line": 19,
+        "symbol": "LyraServerTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server 类型 Target，继承 TargetRules；第 6 行有 [SupportedPlatforms(UnrealPlatformClass.Server)]"
+      },
+      {
+        "path": "Source/LyraGameEOS.Target.cs",
+        "line": 6,
+        "end_line": 22,
+        "symbol": "LyraGameEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game 类型 Target，继承 LyraGameTarget（EOS 配置）"
+      },
+      {
+        "path": "Source/LyraGameSteam.Target.cs",
+        "line": 6,
+        "end_line": 12,
+        "symbol": "LyraGameSteamTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game 类型 Target，继承 LyraGameTarget（Steam 配置）"
+      },
+      {
+        "path": "Source/LyraGameSteamEOS.Target.cs",
+        "line": 8,
+        "end_line": 24,
+        "symbol": "LyraGameSteamEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game 类型 Target，继承 LyraGameTarget（SteamEOS 配置）"
+      },
+      {
+        "path": "Source/LyraServerEOS.Target.cs",
+        "line": 6,
+        "end_line": 22,
+        "symbol": "LyraServerEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server 类型 Target，继承 LyraServerTarget（EOS 配置）"
+      },
+      {
+        "path": "Source/LyraServerSteam.Target.cs",
+        "line": 6,
+        "end_line": 12,
+        "symbol": "LyraServerSteamTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server 类型 Target，继承 LyraServerTarget（Steam 配置）"
+      },
+      {
+        "path": "Source/LyraServerSteamEOS.Target.cs",
+        "line": 6,
+        "end_line": 22,
+        "symbol": "LyraServerSteamEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server 类型 Target，继承 LyraServerTarget（SteamEOS 配置）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "6 Shell commands: 4 through a_shell_full and 2 through mcp_call.py (1 list, 1 call). C_OV03.jsonl has 1 call, matching. No direct file reads outside the two allowed paths and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All 10 required Target.cs files are listed and exist in 5.8. Each cited start line is the class declaration of that target.",
+  "scored": false
+}

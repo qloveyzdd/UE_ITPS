@@ -1,0 +1,62 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "XR04",
+  "answerer_run": "sand-subagent-d9f7475b-9bc2-b95d-0071-537285952807",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 13,
+  "answer": {
+    "question_id": "XR04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 117,
+        "end_line": 117,
+        "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "直接调用：UnequipItemInSlot（函数体在第 111-121 行）中通过 EquipmentManager->UnequipItem(EquippedItem) 调用"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 215,
+        "end_line": 215,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "直接调用：UninitializeComponent（函数体在第 203-219 行）卸载组件时，对每个装备实例调用 UnequipItem(EquipInstance)"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 139,
+        "end_line": 139,
+        "symbol": "ULyraQuickBarComponent::SetActiveSlotIndex_Implementation",
+        "asset": null,
+        "object": null,
+        "role": "间接调用：切换激活槽位时调用 UnequipItemInSlot()，后者再调用 UnequipItem"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 187,
+        "end_line": 187,
+        "symbol": "ULyraQuickBarComponent::RemoveItemFromSlot",
+        "asset": null,
+        "object": null,
+        "role": "间接调用：移除当前激活槽位的物品时调用 UnequipItemInSlot()，后者再调用 UnequipItem"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 126,
+        "end_line": 126,
+        "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "函数声明（第 125 行标记为 UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly)），本身不是调用处"
+      }
+    ],
+    "uncertainty": "前两处是直接调用。第 139 和 187 行只是间接调用，通过 UnequipItemInSlot 调用，是否算入取决于“调用”是否包括间接调用。UnequipItem 虽然可以在蓝图中调用，但我检查了所有 .uasset/.umap（共 8689 个，按 ASCII 和 UTF-16LE 两种编码搜索），没有找到 UnequipItem 字符串；在 Plugins 以及 Content、Config 下的文本文件中也没有找到。所以没有发现蓝图调用。蓝图节点的二进制数据里理论上可能以其他形式保存函数引用，这一点无法完全排除。",
+    "not_found": false
+  },
+  "audit": "13 Shell commands, all through sandbox/a_shell_full. Three slow asset scans were backgrounded and awaited with AwaitShell; the answerer says it did not read those background outputs and reran the checks, whose results were 0. No Read of saved output files. One task-thread progress note via SendToUser, which read nothing.",
+  "line_check_5_8": "Both required expected call sites match: LyraQuickBarComponent.cpp line 117 EquipmentManager->UnequipItem(EquippedItem), and LyraEquipmentManagerComponent.cpp line 215 UnequipItem(EquipInstance). Also listed indirect calls at LyraQuickBarComponent.cpp 139 and 187 (UnequipItemInSlot) and the declaration at LyraEquipmentManagerComponent.h 126.",
+  "scored": false
+}

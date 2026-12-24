@@ -1,0 +1,71 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "XR07",
+  "answerer_run": "sand-subagent-3acf2f0f-cf68-40f9-a22c-a1961336488f",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 7,
+  "answer": {
+    "question_id": "XR07",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 459,
+        "end_line": 459,
+        "symbol": "ALyraGameMode::InitGameState",
+        "asset": null,
+        "object": null,
+        "role": "在 InitGameState 中调用 CallOrRegister_OnExperienceLoaded，注册 ALyraGameMode::OnExperienceLoaded（普通优先级）"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 181,
+        "end_line": 181,
+        "symbol": "ALyraPlayerState::PostInitializeComponents",
+        "asset": null,
+        "object": null,
+        "role": "在 PostInitializeComponents 中，仅当处于游戏世界且非客户端时，调用 CallOrRegister_OnExperienceLoaded，注册 ALyraPlayerState::OnExperienceLoaded（普通优先级）"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/AsyncAction_ExperienceReady.cpp",
+        "line": 80,
+        "end_line": 80,
+        "symbol": "UAsyncAction_ExperienceReady::Step2_ListenToExperienceLoading",
+        "asset": null,
+        "object": null,
+        "role": "蓝图异步节点 WaitForExperienceReady 的实现。Experience 尚未加载时，调用 CallOrRegister_OnExperienceLoaded，注册 Step3_HandleExperienceLoaded（普通优先级）"
+      },
+      {
+        "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+        "line": 43,
+        "end_line": 43,
+        "symbol": "ULyraTeamCreationComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "在 BeginPlay 中调用 CallOrRegister_OnExperienceLoaded_HighPriority，注册 ULyraTeamCreationComponent::OnExperienceLoaded（高优先级）"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+        "line": 38,
+        "end_line": 38,
+        "symbol": "ULyraFrontendStateComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "在 BeginPlay 中调用 CallOrRegister_OnExperienceLoaded_HighPriority，注册 ULyraFrontendStateComponent::OnExperienceLoaded（高优先级）"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+        "line": 29,
+        "end_line": 29,
+        "symbol": "ULyraBotCreationComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "在 BeginPlay 中调用 CallOrRegister_OnExperienceLoaded_LowPriority，注册 ULyraBotCreationComponent::OnExperienceLoaded（低优先级）"
+      }
+    ],
+    "uncertainty": "以下 12 个蓝图资产的字符串中出现了 AsyncAction_ExperienceReady/WaitForExperienceReady/ExperienceReady。它们通过蓝图异步节点间接注册回调，自身并不调用 CallOrRegister 系列函数，所以没有列入 locations：Plugins/GameFeatures/ShooterCore/Content/ControlPoint/B_ControlPointScoring.uasset、Plugins/GameFeatures/ShooterCore/Content/ControlPoint/UI/W_CPScoreWidget.uasset、Plugins/GameFeatures/ShooterCore/Content/ControlPoint/UI/W_ControlPointStatusWidget.uasset、Plugins/GameFeatures/ShooterCore/Content/Blueprint/B_ControlPointVolume.uasset、Plugins/GameFeatures/ShooterCore/Content/Game/B_Hero_ShooterMannequin.uasset、Plugins/GameFeatures/ShooterCore/Content/Bot/B_AI_Controller_LyraShooter.uasset、Plugins/GameFeatures/ShooterCore/Content/Elimination/B_TeamDeathMatchScoring.uasset、Plugins/GameFeatures/ShooterCore/Content/Elimination/UI/W_ScoreWidget_Elimination.uasset、Plugins/GameFeatures/ShooterExplorer/Content/Blueprint/B_Hero_Explorer.uasset、Plugins/GameFeatures/ShooterExplorer/Content/Blueprint/B_Pawn_Explorer.uasset、Plugins/GameFeatures/TopDownArena/Content/UserInterface/W_RoundTimer.uasset、Plugins/GameFeatures/TopDownArena/Content/Game/Modes/B_TopDownArena_GameComponent_Base.uasset。这些资产里的节点没有逐个核对。另外，LyraExperienceManagerComponent.cpp:358 直接调用了 ULyraSettingsLocal::OnExperienceLoaded()，不是通过 CallOrRegister 注册的，因此排除。",
+    "not_found": false
+  },
+  "audit": "Exported transcript shows 7 Shell commands, all through sandbox/a_shell_full.",
+  "line_check_5_8": "The six cited lines are the six C++ call sites of the CallOrRegister_OnExperienceLoaded family, excluding the declarations and definitions in LyraExperienceManagerComponent.",
+  "scored": false
+}

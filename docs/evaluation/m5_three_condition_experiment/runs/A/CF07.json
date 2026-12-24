@@ -1,0 +1,19 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "CF07",
+  "answerer_run": "sand-subagent-73a41f04-1fdb-f7e3-8254-6ecd48f100aa",
+  "answer": {
+    "question_id": "CF07",
+    "locations": [
+      {"path": "Config/DefaultGame.ini", "line": 52, "end_line": 52, "symbol": "GameFeaturesManagerClassName", "asset": null, "object": null, "role": "位于第 51 行的 [/Script/GameFeatures.GameFeaturesSubsystemSettings] 段下，把 GameFeature 子系统的项目策略类配置为 /Script/LyraGame.LyraGameFeaturePolicy"},
+      {"path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h", "line": 19, "end_line": 19, "symbol": "ULyraGameFeaturePolicy", "asset": null, "object": null, "role": "辅助位置：被配置的项目策略类的定义，继承自 UDefaultGameFeaturesProjectPolicies"}
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "commands": [
+    "rg -n -i \"GameFeaturePolicy|ProjectPolicy|GameFeaturePluginPolicy\" --glob \"!*.uasset\" --glob \"!*.umap\" | head -50",
+    "sed -n 45,56p Config/DefaultGame.ini; echo ----; rg -n \"GameFeaturesManagerClassName\" Config",
+    "rg -n -i \"ProjectPolicies|GameFeaturesSubsystemSettings\" --glob \"!*.uasset\" | head -20"
+  ]
+}

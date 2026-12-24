@@ -1,0 +1,37 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "CF07",
+  "answerer_run": "sand-subagent-471af982-4a2f-dcbf-3f1a-c5c12aad8a30",
+  "mcp_calls": {
+    "list": 3,
+    "call": 11
+  },
+  "answer": {
+    "question_id": "CF07",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 52,
+        "end_line": 52,
+        "symbol": "GameFeaturesManagerClassName",
+        "asset": null,
+        "object": "[/Script/GameFeatures.GameFeaturesSubsystemSettings] GameFeaturesManagerClassName=/Script/LyraGame.LyraGameFeaturePolicy",
+        "role": "配置位置：在 GameFeaturesSubsystemSettings 节中，通过 GameFeaturesManagerClassName 把 GameFeature 子系统使用的项目策略类指定为 /Script/LyraGame.LyraGameFeaturePolicy"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraGameFeaturePolicy",
+        "asset": null,
+        "object": null,
+        "role": "被该配置选中的项目策略类 ULyraGameFeaturePolicy 的声明所在文件（知识图谱未给出类声明的行号）"
+      }
+    ],
+    "uncertainty": "在全部配置声明中检索 ManagerClass，只找到 DefaultGame.ini:52 这一处 GameFeaturesManagerClassName，没有发现平台配置覆盖。知识图谱里有一条 SELECTS_CLASS 关系，从 GameFeaturesManagerClassName 指向 LyraGameFeaturePolicy，位置同样是 Config/DefaultGame.ini:52。ue_references 没有返回 ULyraGameFeaturePolicy 的继承边，所以它继承自哪个策略基类没有通过工具核实。本次没有调用 Editor 工具。",
+    "not_found": false
+  },
+  "isolation_audit": "14 Shell commands, all through mcp_call.py: 3 list, 11 calls. D_CF07.jsonl has 11 calls, matching. Truncated output was piped to python3; no saved output files were opened. No project files read. ue_symbol was not used.",
+  "line_check_5_8": "Required Config/DefaultGame.ini line 52 GameFeaturesManagerClassName matches. Optional Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h ULyraGameFeaturePolicy is cited at file level without the line 19.",
+  "scored": false
+}

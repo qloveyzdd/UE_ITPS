@@ -1,0 +1,28 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "XR06",
+  "answerer_run": "sand-subagent-b92ab0e1-1187-dedf-ebad-cd6f11840e11",
+  "answer": {
+    "question_id": "XR06",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 297,
+        "end_line": 297,
+        "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+        "asset": null,
+        "object": null,
+        "role": "唯一的调用点：ALyraGameMode::OnMatchAssignmentGiven（定义于 LyraGameMode.cpp:289）在第 297 行通过 ExperienceComponent.SetCurrentExperience 调用 ULyraExperienceManagerComponent::SetCurrentExperience（被调用方定义于 Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp:56）"
+      }
+    ],
+    "uncertainty": "C++ 层面已确认只有这一个调用点：ue_references（按限定名和简单名查询 callers）与知识图谱的 search/neighbors 都只返回这一个调用，resolution_reasons 为 unique_project_definition。Editor 不可用：ue_editor_assets blueprint_references 返回 editor-unavailable（\"cannot resolve project/engine for Editor discovery\"），因此没有检查蓝图资产。不过 SetCurrentExperience 的声明（LyraExperienceManagerComponent.h:47）签名里没有 UFUNCTION，所以蓝图应该调用不到它。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 10
+  },
+  "isolation_audit": "mcp_call.py only, 12 Shell calls: 2 list + 10 calls. Call log B_XR06.jsonl has 10 calls. Truncated outputs were piped to python3. No project file reads and no saved output files opened.",
+  "line_check_5_8": "Matches the only expected location: LyraGameMode.cpp line 297 ExperienceComponent->SetCurrentExperience(ExperienceId), inside OnMatchAssignmentGiven at line 289. A source search finds SetCurrentExperience only at the declaration (LyraExperienceManagerComponent.h 47), the definition (cpp 56), and this call at line 297.",
+  "scored": false
+}

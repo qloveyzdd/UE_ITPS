@@ -1,0 +1,70 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "L04",
+  "answerer_run": "sand-subagent-1e486c1a-d262-1f15-bdea-aac30065decc",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "answer": {
+    "question_id": "L04",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAbilityTagRelationshipMapping",
+        "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+        "object": "AbilityTagRelationships",
+        "role": "工程中唯一的 LyraAbilityTagRelationshipMapping 数据资产，Ability Tag 关系（Block/Cancel/ActivationRequired/ActivationBlocked）在此配置"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "TagRelationshipMapping",
+        "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+        "object": "TagRelationshipMapping",
+        "role": "LyraPawnData 资产，将 TagRelationshipMapping 设为 /ShooterCore/Game/TagRelationships_ShooterHero"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Game/HeroData_Explorer.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "TagRelationshipMapping",
+        "asset": "/ShooterExplorer/Game/HeroData_Explorer",
+        "object": "TagRelationshipMapping",
+        "role": "LyraPawnData 资产，同样引用 /ShooterCore/Game/TagRelationships_ShooterHero"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 44,
+        "end_line": 45,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "PawnData 上可编辑的 TagRelationshipMapping 属性声明，决定该 Pawn 使用哪份映射"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": 48,
+        "end_line": 49,
+        "symbol": "ULyraAbilityTagRelationshipMapping::AbilityTagRelationships",
+        "asset": null,
+        "object": null,
+        "role": "映射数据资产类中保存关系列表的可编辑属性定义"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 146,
+        "end_line": 146,
+        "symbol": "SetTagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "运行时把 PawnData->TagRelationshipMapping 应用到 AbilitySystemComponent"
+      }
+    ],
+    "uncertainty": "资产内容仅通过 strings 查看，无法给出资产内行号；具体关系条目需在编辑器中打开 TagRelationships_ShooterHero 查看。",
+    "not_found": false
+  },
+  "command_count": 7,
+  "audit": "transcript commands went through sandbox/a_shell_full only. One long asset scan was backgrounded and waited on; the answerer says it did not open a saved output file.",
+  "scored": false
+}

@@ -1,0 +1,28 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "SY04",
+  "answerer_run": "sand-subagent-d1b03379-dd24-8b6d-e785-f4a5bcfd2ff7",
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "SY04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 115,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "ULyraEquipmentManagerComponent 类的定义位置（ue_symbol 返回唯一的 class 定义，基类为 UPawnComponent）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "3 Shell commands, all through mcp_call.py: 2 list and 1 call, matching B_SY04.jsonl (1 call). No project file reads and no saved output files opened. The answerer said it did not post to the task thread.",
+  "line_check_5_8": "Required definition Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h line 115 matches 5.8.",
+  "scored": false
+}

@@ -1,0 +1,46 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF03",
+  "answerer_run": "sand-subagent-57a593d2-e685-dc91-7b99-d257b4a8416a",
+  "mcp_calls": {
+    "list": 2,
+    "call": 5
+  },
+  "answer": {
+    "question_id": "CF03",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 73,
+        "end_line": 73,
+        "symbol": "GameDefaultMap",
+        "asset": null,
+        "object": "[/Script/EngineSettings.GameMapsSettings] GameDefaultMap",
+        "role": "游戏默认启动地图的配置项，值为 /Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd"
+      },
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": "L_LyraFrontEnd",
+        "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+        "object": null,
+        "role": "GameDefaultMap 指向的默认启动地图"
+      },
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 74,
+        "end_line": 74,
+        "symbol": "EditorStartupMap",
+        "asset": "/Game/System/DefaultEditorMap/L_DefaultEditorOverview",
+        "object": "[/Script/EngineSettings.GameMapsSettings] EditorStartupMap",
+        "role": "对比项：这是编辑器打开时的启动地图，不是游戏默认启动地图"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "5 Shell commands, all through mcp_call.py: 2 list and 5 call. Two commands each issued 2 mcp_call.py call invocations. B_CF03.jsonl has 5 calls, matching. No project file reads and no saved output files opened. The answerer said it did not post to the task thread.",
+  "line_check_5_8": "Required Config/DefaultEngine.ini line 73 matches 5.8 (moved from 68) and names GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd. Optional map Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap was named by package path /Game/System/FrontEnd/Maps/L_LyraFrontEnd, not by the .umap file path. EditorStartupMap on line 74 was listed as a contrast, not the default game map.",
+  "scored": false
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "OV01",
+    "question": "这个工程声明了哪些游戏模块？分别在哪个 .uproject 里声明，Build.cs 在哪里？"
+  },
+  {
+    "id": "OV02",
+    "question": "工程里有哪些本地插件？其中哪些是 GameFeature 插件（放在 Plugins/GameFeatures 下）？"
+  },
+  {
+    "id": "OV03",
+    "question": "工程定义了哪些 Target？它们的 Target.cs 文件分别在哪里？"
+  },
+  {
+    "id": "SY01",
+    "question": "ULyraEquipmentManagerComponent::EquipItem 的定义在哪个文件的哪一行？"
+  },
+  {
+    "id": "SY02",
+    "question": "ULyraPawnData 这个类型定义在哪里？它有哪些成员字段？"
+  },
+  {
+    "id": "SY03",
+    "question": "工程里有哪些名为 OnExperienceLoaded 的函数定义？分别在哪里？（同名定义不只一个）"
+  },
+  {
+    "id": "SY04",
+    "question": "ULyraEquipmentManagerComponent 类在哪个头文件里定义？"
+  },
+  {
+    "id": "XR01",
+    "question": "ULyraEquipmentManagerComponent::EquipItem 在项目代码里被哪些地方调用？"
+  },
+  {
+    "id": "XR02",
+    "question": "ULyraPawnExtensionComponent::InitializeAbilitySystem 是在哪里被调用的？"
+  },
+  {
+    "id": "XR03",
+    "question": "ULyraAbilitySet::GiveToAbilitySystem 在项目里有哪些调用位置？"
+  },
+  {
+    "id": "XR04",
+    "question": "哪些代码会调用 ULyraEquipmentManagerComponent::UnequipItem？"
+  },
+  {
+    "id": "XR05",
+    "question": "项目 C++ 中有哪些类直接继承自 ULyraGameplayAbility？"
+  },
+  {
+    "id": "XR06",
+    "question": "ULyraExperienceManagerComponent::SetCurrentExperience 在哪里被调用？"
+  },
+  {
+    "id": "XR07",
+    "question": "Experience 加载完成后，哪些地方注册了 OnExperienceLoaded 回调（调用 CallOrRegister_OnExperienceLoaded 系列函数）？"
+  },
+  {
+    "id": "MS01",
+    "question": "Gameplay Message 通道 Lyra.Elimination.Message 在 C++ 里由哪里发出？"
+  },
+  {
+    "id": "MS02",
+    "question": "哪些 C++ 代码监听了 Lyra.Elimination.Message？"
+  },
+  {
+    "id": "MS03",
+    "question": "Lyra.Damage.Message 在哪里发出，又在哪里被监听？"
+  },
+  {
+    "id": "MS04",
+    "question": "ShooterCore 的连续淘汰（ElimChain）处理器在哪里广播消息？它广播的通道在代码里能确定吗？"
+  },
+  {
+    "id": "MS05",
+    "question": "Lyra.Inventory.Message.StackChanged 这个消息在哪里定义、在哪里发出？"
+  },
+  {
+    "id": "MS06",
+    "question": "ShooterGame.GamePhase.* 这些阶段 Tag 在哪些配置文件里声明？"
+  },
+  {
+    "id": "CF01",
+    "question": "项目使用的 AssetManager 类在哪个配置项里指定？这个类的 C++ 定义在哪里？"
+  },
+  {
+    "id": "CF02",
+    "question": "默认 GameMode 在哪里配置？它指向哪个资产，这个资产文件在哪里？"
+  },
+  {
+    "id": "CF03",
+    "question": "游戏默认启动的地图在哪里配置，是哪张地图？"
+  },
+  {
+    "id": "CF04",
+    "question": "AbilitySystemGlobals 和 GameplayCueManager 分别被替换成了哪个项目类？在哪里配置，类定义在哪里？"
+  },
+  {
+    "id": "CF05",
+    "question": "LyraAssetManager 的兜底 DefaultPawnData 在哪里配置，指向哪个资产？"
+  },
+  {
+    "id": "CF06",
+    "question": "LyraExperienceDefinition 这类主资产在配置里登记为从哪些目录扫描？"
+  },
+  {
+    "id": "CF07",
+    "question": "GameFeature 子系统使用的项目策略类在哪里配置？"
+  },
+  {
+    "id": "EA01",
+    "question": "蓝图 B_LyraGameMode 的父类是哪个 C++ 类？"
+  },
+  {
+    "id": "EA02",
+    "question": "默认 Experience 资产 B_LyraDefaultExperience 指定了哪个 PawnData 和哪个 HUD 布局？"
+  },
+  {
+    "id": "EA03",
+    "question": "ShooterCore 的 HeroData_ShooterGame 使用了哪个 AbilityTagRelationshipMapping 资产和哪个 AbilitySet？"
+  },
+  {
+    "id": "EA04",
+    "question": "AbilitySet_ShooterHero 里给能力配置了哪些 InputTag？"
+  },
+  {
+    "id": "EA05",
+    "question": "关卡 L_InteractionTestMap 里放置了哪些可交互物体（Actor）？"
+  },
+  {
+    "id": "EA06",
+    "question": "蓝图 B_InteractableRock 在交互选项里授予哪个交互能力？"
+  },
+  {
+    "id": "EA07",
+    "question": "Ability Tag Relationship Mapping 资产 TagRelationships_ShooterHero 里出现了哪些能力 Tag 和状态 Tag？"
+  },
+  {
+    "id": "L01",
+    "question": "Lyra 中玩家的 Ability System Component 由哪个对象持有？"
+  },
+  {
+    "id": "L02",
+    "question": "Lyra 的 Game Phase 如何使用 Gameplay Tag 区分阶段？相关代码和资产在哪里？"
+  },
+  {
+    "id": "L03",
+    "question": "Lyra 如何通过 Input Tag 激活 Gameplay Ability？相关代码在哪里？"
+  },
+  {
+    "id": "L04",
+    "question": "Lyra 的 Ability Tag Relationship Mapping 在哪里配置？"
+  },
+  {
+    "id": "L05",
+    "question": "Lyra 的交互选项通过什么 Gameplay Tag 触发交互能力？相关代码和资产在哪里？"
+  },
+  {
+    "id": "L06",
+    "question": "Lyra 的 Inventory 和 Equipment 在所有权与网络复制上有什么区别？应该去哪些文件查看？"
+  },
+  {
+    "id": "L07",
+    "question": "Lyra 中装备实例在装备和卸下时如何创建与销毁？相关代码在哪里？"
+  },
+  {
+    "id": "L08",
+    "question": "Lyra 的 ExperienceDefinition 和 GameMode 有什么关系？相关代码在哪里？"
+  },
+  {
+    "id": "L09",
+    "question": "Lyra 的 CommonUser 插件提供哪些登录和会话能力？相关代码在哪里？"
+  },
+  {
+    "id": "L10",
+    "question": "Lyra 为什么不应该用 Gameplay Cue 承担必须可靠同步的游戏逻辑？项目里与 Gameplay Cue 相关的代码在哪里？"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "SY03",
+  "answerer_run": "sand-subagent-31c76143-70da-ff2e-9a68-efbe8659377a",
+  "mcp_calls": {
+    "list": 2,
+    "call": 44
+  },
+  "answer": {
+    "question_id": "SY03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+        "line": 32,
+        "end_line": null,
+        "symbol": "ULyraBotCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的 C++ 函数定义"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 305,
+        "end_line": null,
+        "symbol": "ALyraGameMode::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的 C++ 函数定义"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 109,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的 C++ 函数定义"
+      },
+      {
+        "path": "Source/LyraGame/Settings/LyraSettingsLocal.cpp",
+        "line": 537,
+        "end_line": null,
+        "symbol": "ULyraSettingsLocal::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的 C++ 函数定义"
+      },
+      {
+        "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+        "line": 46,
+        "end_line": null,
+        "symbol": "ULyraTeamCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的 C++ 函数定义"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+        "line": 67,
+        "end_line": null,
+        "symbol": "ULyraFrontendStateComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的 C++ 函数定义"
+      }
+    ],
+    "uncertainty": "知识图谱里搜到 9 个名字含 OnExperienceLoaded 的 cxx_function，其中 6 个名字完全相同，就是上面这 6 个。另外 3 个名字不同，没有算进来：CallOrRegister_OnExperienceLoaded、CallOrRegister_OnExperienceLoaded_HighPriority 和 CallOrRegister_OnExperienceLoaded_LowPriority，都在 Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp。调用图里还有一个 OnExperienceLoaded.Add，出现在 LyraExperienceManagerComponent.cpp:90，它是委托成员，不是函数定义。图谱给出的行号是定义起始行，结束行没有给出，所以 end_line 为 null。头文件里的声明没有作为独立节点出现，也没有定位到声明行。ue_editor_assets 报告 Editor 不可用（editor-unavailable：无法为 /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject 解析唯一的 Engine 安装），因此没能检查蓝图里是否还有同名函数或事件。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 17 Shell commands: 2 list + 44 calls after expanding for-loops (six 6-item loops and one 5-item loop, plus 9 single calls). D_SY03.jsonl has 44 calls (ue_graph_query 38, ue_references 5, ue_editor_assets 1), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3. No project file reads and no saved output files opened. The answerer said it did not post task-thread progress notes.",
+  "line_check_5_8": "All six required definitions match 5.8: BotCreation cpp 32, GameMode cpp 305, PlayerState cpp 109, SettingsLocal cpp 537 (moved from 532), TeamCreation cpp 46, FrontendState cpp 67.",
+  "scored": false
+}

@@ -1,0 +1,2 @@
+{"time": "2026-12-24T13:21:37", "condition": "B", "tool": "ue_project_overview", "arguments": {"include": ["targets"], "detail": "full", "format": "pretty", "max_bytes": 65536}, "is_error": false, "returned_bytes": 5853, "seconds": 0.85}
+{"time": "2026-12-24T13:21:42", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "LyraGameTarget", "kind": "type", "format": "pretty"}, "is_error": false, "returned_bytes": 281, "seconds": 1.06}

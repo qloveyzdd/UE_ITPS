@@ -1,0 +1,37 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF02",
+  "answerer_run": "sand-subagent-7727f492-e979-a660-5f18-cb13cf21d078",
+  "answer": {
+    "question_id": "CF02",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "GlobalDefaultGameMode",
+        "asset": null,
+        "object": "[/Script/EngineSettings.GameMapsSettings] GlobalDefaultGameMode",
+        "role": "默认 GameMode 的配置项，值为 /Game/B_LyraGameMode.B_LyraGameMode_C"
+      },
+      {
+        "path": "Content/B_LyraGameMode.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": "B_LyraGameMode_C",
+        "role": "GlobalDefaultGameMode 指向的蓝图资产；文件路径是按 /Game 对应 Content 目录推断的"
+      }
+    ],
+    "uncertainty": "工具只返回了资产包路径 /Game/B_LyraGameMode，没有返回磁盘上的文件路径。Content/B_LyraGameMode.uasset 是按 Unreal 的惯例（/Game 对应工程的 Content/ 目录）推出来的，没有直接核实。Editor 实时扫描失败，原因是无法解析引擎（editor-unavailable）。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 1,
+    "call": 13
+  },
+  "isolation_audit": "All project queries went through sandbox/mcp_call.py. The list output was truncated in the tool result, and the answerer then read the saved copy of that same list output with Read and python. That file is the tools/list output only, not project files, expected locations or scoring material. Recorded as a deviation from 'do not read any path directly', but not answer-key exposure.",
+  "editor_note": "ue_editor_assets returned editor-unavailable because the MCP server on this computer cannot reach the Editor on the user's computer.",
+  "scored": false
+}

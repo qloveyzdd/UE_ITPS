@@ -1,0 +1,136 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "L03",
+  "answerer_run": "sand-subagent-6e99c589-9883-89d8-d738-9b7e80b99f5b",
+  "mcp_calls": {
+    "list": 2,
+    "call": 68
+  },
+  "answer": {
+    "question_id": "L03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Input/LyraInputComponent.h",
+        "line": 53,
+        "end_line": null,
+        "symbol": "ULyraInputComponent::BindAbilityActions",
+        "asset": null,
+        "object": null,
+        "role": "模板函数，遍历 InputConfig 中的 AbilityInputActions。第 59 行检查 Action.InputTag.IsValid()。第 63 行把 Action.InputAction 的 Triggered 事件绑定到 PressedFunc，并把 Action.InputTag 作为参数传入；第 68 行把 Completed 事件以同样方式绑定到 ReleasedFunc。这是 Input Tag 随输入回调传递的绑定点。"
+      },
+      {
+        "path": "Source/LyraGame/Input/LyraInputConfig.h",
+        "line": 60,
+        "end_line": null,
+        "symbol": "ULyraInputConfig::AbilityInputActions",
+        "asset": null,
+        "object": null,
+        "role": "ULyraInputConfig 中类型为 FLyraInputAction 的字段（第 56 行是 NativeInputActions）。它保存 InputAction 与 InputTag 的映射，是 BindAbilityActions 的数据来源。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 283,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::InitializePlayerInput",
+        "asset": null,
+        "object": null,
+        "role": "初始化玩家输入时调用 LyraIC.BindAbilityActions（函数从第 225 行开始），绑定技能输入。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 328,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::AddAdditionalInputConfig",
+        "asset": null,
+        "object": null,
+        "role": "追加的 InputConfig（例如 GameFeature 添加的输入绑定）也在这里调用 BindAbilityActions（函数从第 304 行开始）。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 343,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::Input_AbilityInputTagPressed",
+        "asset": null,
+        "object": null,
+        "role": "按下技能输入时的回调。它通过 FindPawnExtensionComponent（第 347 行）和 GetLyraAbilitySystemComponent（第 349 行）取得 ASC，并在第 351 行把 InputTag 转交给 LyraASC.AbilityInputTagPressed。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 186,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::AbilityInputTagPressed",
+        "asset": null,
+        "object": null,
+        "role": "按 Input Tag 找出对应的技能 Spec。第 188 行检查 InputTag.IsValid()，第 192 行用 AbilitySpec.GetDynamicSpecSourceTags().HasTagExact(...) 匹配，第 194 行和第 195 行把匹配到的 Spec 句柄加入 InputPressedSpecHandles 和 InputHeldSpecHandles。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 216,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::ProcessAbilityInput",
+        "asset": null,
+        "object": null,
+        "role": "每帧处理已记录的输入。根据 ULyraGameplayAbility::GetActivationPolicy（第 239、267 行）决定激活方式，第 283 行调用 TryActivateAbility 激活技能。第 261 行和第 300 行分别调用 AbilitySpecInputPressed 和 AbilitySpecInputReleased（候选解析）。"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+        "line": 379,
+        "end_line": null,
+        "symbol": "ALyraPlayerController::PostProcessInput",
+        "asset": null,
+        "object": null,
+        "role": "PostProcessInput（从第 375 行开始）在第 379 行调用 LyraASC.ProcessAbilityInput，是每帧处理输入并激活技能的入口。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 201,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::AbilityInputTagReleased",
+        "asset": null,
+        "object": null,
+        "role": "松开输入时按 Input Tag 处理对应 Spec，与按下路径配套。由 LyraHeroComponent.cpp:369 的 Input_AbilityInputTagReleased 调用。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.cpp",
+        "line": 118,
+        "end_line": null,
+        "symbol": "ULyraAbilitySet::GiveToAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "授予技能时（函数从第 73 行开始），第 118 行调用 AbilitySpec.GetDynamicSpecSourceTags().AddTag(...)。AbilityInputTagPressed 匹配的就是这里写入的 DynamicSpecSourceTags。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.h",
+        "line": 140,
+        "end_line": null,
+        "symbol": "ULyraAbilitySet::GrantedGameplayAbilities",
+        "asset": null,
+        "object": null,
+        "role": "类型为 FLyraAbilitySet_GameplayAbility 的数组，是授予技能的配置项。结构体内的 Ability 字段在第 34 行。InputTag 字段没有出现在索引中，行号无法确认。"
+      },
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 78,
+        "end_line": 81,
+        "symbol": "InputTag.Ability.Dash / InputTag.Ability.Heal / InputTag.Ability.Melee / InputTag.Ability.Quickslot.Drop",
+        "asset": null,
+        "object": null,
+        "role": "项目配置中声明的 InputTag.Ability.* Gameplay Tag。"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 27,
+        "end_line": 35,
+        "symbol": "InputTag.Ability.Emote / Interact / Quickslot.* / ShowLeaderboard / ToggleInventory / ToggleMap / ToggleMarkerInWorld",
+        "asset": null,
+        "object": null,
+        "role": "ShooterCore GameFeature 声明的 InputTag.Ability.* Gameplay Tag。"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 返回 editor-unavailable，原因是无法为工程解析唯一的 Engine 安装。因此无法查看 InputConfig 和 AbilitySet 等资产内部的 InputTag 配置，asset 均为 null。工具只能给出调用边和符号位置，看不到源码文本：BindAbilityActions 传入 Input_AbilityInputTagPressed / Input_AbilityInputTagReleased 这一点没有被记录为调用边，是根据命名和调用链推断的；GiveToAbilitySystem 第 118 行 AddTag 的实参也没有被显示出来。各函数的结束行无法确认，所以 end_line 多数为 null。",
+    "not_found": false
+  },
+  "isolation_audit": "56 Shell commands, all through mcp_call.py: 2 list, and 68 calls after expanding four for loops (4, 5, 4, and 5 iterations). D_L03.jsonl has 68 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All four required locations match: LyraAbilitySet.cpp 118 GiveToAbilitySystem, LyraHeroComponent.cpp 343 Input_AbilityInputTagPressed, LyraAbilitySystemComponent.cpp 186 AbilityInputTagPressed, and cpp 216 ProcessAbilityInput. Optional LyraPlayerController.cpp 379 PostProcessInput matches the moved 5.8 line.",
+  "scored": false
+}

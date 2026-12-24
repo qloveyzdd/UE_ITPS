@@ -1,0 +1,49 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA07",
+  "answerer_run": "sand-subagent-b37e4f79-50c6-f791-3e31-a7574cd93c54",
+  "mcp_calls": {
+    "list": 2,
+    "call": 35
+  },
+  "answer": {
+    "question_id": "EA07",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": 49,
+        "end_line": null,
+        "symbol": "ULyraAbilityTagRelationshipMapping::AbilityTagRelationships",
+        "asset": null,
+        "object": null,
+        "role": "Ability Tag Relationship Mapping 类型 ULyraAbilityTagRelationshipMapping 中存放关系条目数组 AbilityTagRelationships 的字段（元素类型为 FLyraAbilityTagRelationship）。资产 TagRelationships_ShooterHero 的 Tag 数据按推断存在这个数组里，但无法读取资产来核实"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "FLyraAbilityTagRelationship",
+        "asset": null,
+        "object": null,
+        "role": "关系条目的结构体，定义每条映射里记录的 Tag 字段。工具没有给出声明行号"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAbilityTagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "Ability Tag Relationship Mapping 资产的 DataAsset 类型。工具只给出了文件，没有给出声明行号"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 的 data_asset、asset_graph、primary_assets 调用，以及 ue_message_flow 加 include_editor=true，都返回 editor-unavailable（“cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly”）。ue_project_overview 探测到的 Editor 会话数为 0。离线的 ue_graph_query 搜索 TagRelationships_ShooterHero、TagRelationships、ShooterHero 都没有命中资产，88 个 asset 节点里也没有它。ue_config_refs 查 TagRelationship 和 ShooterHero 也没有匹配。所以无法确定资产的文件路径和包路径，也无法得知资产里出现了哪些能力 Tag 和状态 Tag。按限制没有改用读文件的方式。",
+    "not_found": false
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets calls and ue_message_flow with include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed the mapping type and field definitions only and did not identify the asset path or the tags stored in TagRelationships_ShooterHero.",
+  "isolation_audit": "mcp_call.py only, 37 Shell commands: 2 list + 35 calls. D_EA07.jsonl has 35 calls (ue_graph_query 16, ue_config_refs 8, ue_editor_assets 4, ue_references 4, ue_message_flow 2, ue_project_overview 1), matching. Python for-loops in the pipes did not issue extra MCP calls. ue_symbol was not listed or called. Truncated outputs were not opened; the answerer repeated those calls and piped them to python3. No project file reads. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Cited LyraAbilityTagRelationshipMapping.h 49 is AbilityTagRelationships and matches 5.8. The required asset Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset and its tags were not cited. Status is editor_unavailable rather than a scored miss.",
+  "scored": false
+}

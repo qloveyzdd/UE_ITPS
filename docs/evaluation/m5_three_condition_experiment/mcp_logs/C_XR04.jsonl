@@ -1,0 +1,3 @@
+{"time": "2026-12-24T13:26:05", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "ULyraEquipmentManagerComponent::UnequipItem", "detail": "full"}, "is_error": false, "returned_bytes": 14841, "seconds": 1.1}
+{"time": "2026-12-24T13:26:38", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint_references", "target": "UnequipItem", "warnings": "none", "max_bytes": 16384}, "is_error": true, "returned_bytes": 351, "seconds": 0.67}
+{"time": "2026-12-24T13:26:37", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "UnequipItem", "direction": "callers", "warnings": "none", "max_bytes": 16384}, "is_error": false, "returned_bytes": 871, "seconds": 1.16}

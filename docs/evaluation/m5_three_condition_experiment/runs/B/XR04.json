@@ -1,0 +1,46 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "XR04",
+  "answerer_run": "sand-subagent-9ff31300-4835-8800-c046-9b73c811b16f",
+  "mcp_calls": {
+    "list": 2,
+    "call": 15
+  },
+  "answer": {
+    "question_id": "XR04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 215,
+        "end_line": 215,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "直接调用 ULyraEquipmentManagerComponent::UnequipItem（调用表达式为 UnequipItem）。调用方函数的定义在同一文件第 203 行"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 117,
+        "end_line": 117,
+        "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "直接调用 ULyraEquipmentManagerComponent::UnequipItem（调用表达式为 EquipmentManager.UnequipItem）。调用方函数的定义在同一文件第 111 行"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 167,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "被调用函数的定义位置（参考）。声明位于 Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h:126"
+      }
+    ],
+    "uncertainty": "ue_references 的 callers 只返回这 2 个直接调用方，知识图的 neighbors、impact、search 也都只给出这两处。但 ue_editor_assets（blueprint_references，target=UnequipItem）报错 editor-unavailable，原因是 \"cannot resolve project/engine for Editor discovery\"。所以蓝图里有没有调用这个函数没有核对。另外，间接调用方（例如 ULyraQuickBarComponent::RemoveItemFromSlot 和 SetActiveSlotIndex_Implementation 会调用 UnequipItemInSlot）不算直接调用方，没有列进 locations。",
+    "not_found": false
+  },
+  "isolation_audit": "16 Shell commands, all through mcp_call.py: 2 list and 15 call, matching B_XR04.jsonl (15 calls). One command issued two ue_symbol calls, and the answerer listed those as one item. Truncated outputs were piped to python3. No project file reads and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Both required call sites match 5.8: LyraEquipmentManagerComponent.cpp 215 and LyraQuickBarComponent.cpp 117. The definition at LyraEquipmentManagerComponent.cpp 167 was listed separately as a reference, not as a call. XR04 is not an Editor-set question, so the blueprint editor-unavailable note does not change scoring status.",
+  "scored": false
+}

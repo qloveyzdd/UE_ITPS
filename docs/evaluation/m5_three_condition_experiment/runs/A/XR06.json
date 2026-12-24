@@ -1,0 +1,25 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "XR06",
+  "answerer_run": "sand-subagent-2593557e-9a83-a064-5106-b8a0178905cc",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "answer": {
+    "question_id": "XR06",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 297,
+        "end_line": 297,
+        "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+        "asset": null,
+        "object": null,
+        "role": "唯一的调用点：在 ALyraGameMode::OnMatchAssignmentGiven（函数从第 289 行开始）中，当 ExperienceId 有效时，通过 GameState 上的 ULyraExperienceManagerComponent 调用 ExperienceComponent->SetCurrentExperience(ExperienceId)"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "command_count": 12,
+  "audit": "transcript commands went through sandbox/a_shell_full only",
+  "scored": false
+}

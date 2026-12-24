@@ -1,0 +1,11 @@
+#!/bin/bash
+# Condition A sandbox: only the 5.8 Lyra full snapshot including .uasset and .umap is visible, read-only, no network.
+# Usage: a_shell '<shell command>'
+exec bwrap \
+  --ro-bind /usr /usr --ro-bind /bin /bin --ro-bind /lib /lib --ro-bind-try /lib64 /lib64 --ro-bind /etc /etc \
+  --proc /proc --dev /dev --tmpfs /tmp \
+  --ro-bind /workspace/ue_itps_experiment/lyra58_full /workspace/lyra58 \
+  --chdir /workspace/lyra58 \
+  --unshare-all --die-with-parent --clearenv \
+  --setenv PATH /usr/bin:/bin --setenv HOME /tmp --setenv LANG C.UTF-8 \
+  /bin/bash -c "$1"

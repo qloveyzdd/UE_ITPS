@@ -1,0 +1,67 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA02",
+  "answerer_run": "sand-subagent-71dc8b61-b893-2c24-181a-1b4e08f23e5d",
+  "mcp_calls": {
+    "list": 2,
+    "call": 55
+  },
+  "answer": {
+    "question_id": "EA02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+        "line": 43,
+        "end_line": 43,
+        "symbol": "ULyraExperienceDefinition::DefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "Experience 定义类中指定 PawnData 的字段声明；B_LyraDefaultExperience 是 ULyraExperienceDefinition 资产，它指定的 PawnData 存在这个属性里"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddWidget.h",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "UGameFeatureAction_AddWidgets::Layout",
+        "asset": null,
+        "object": null,
+        "role": "HUD 布局的指定位置：Add Widgets 动作的 Layout（FLyraHUDLayoutRequest）字段；Experience 通过 Actions 或 ActionSets 里的这个动作加入 HUD 布局"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+        "line": 51,
+        "end_line": 51,
+        "symbol": "ULyraExperienceDefinition::ActionSets",
+        "asset": null,
+        "object": null,
+        "role": "Experience 引用的 ActionSets；HUD 布局动作也可能放在这些 ActionSet 里，而不在 Experience 自身的 Actions 中"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "PrimaryAssetTypesToScan (LyraExperienceDefinition)",
+        "asset": "/Game/System/Experiences",
+        "object": null,
+        "role": "把 LyraExperienceDefinition 资产的扫描目录登记为 /Game/System/Experiences，B_LyraDefaultExperience 很可能在这里；工具没有直接列出这个资产"
+      },
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraDefaultExperience",
+        "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+        "object": "DefaultPawnData / Actions[].Layout",
+        "role": "问题所指的默认 Experience 资产本身；它指定的 PawnData 和 HUD 布局的具体值保存在这个资产里"
+      }
+    ],
+    "uncertainty": "ue_editor_assets（data_asset、primary_assets、blueprint）和 ue_message_flow include_editor 都返回 editor-unavailable：无法解析工程的 Engine 安装（Cannot resolve one Engine installation ... pass --engine-root explicitly）。ue_project_overview 也显示 matching_sessions 为 0。因此无法读取 B_LyraDefaultExperience 的属性，它指定的 PawnData 和 HUD 布局具体是哪个资产无法确定。知识图谱和配置里都没有出现 B_LyraDefaultExperience，所以资产路径 /Game/System/Experiences/B_LyraDefaultExperience 只是根据扫描目录推断的，磁盘上的文件路径（例如 Content/System/Experiences/B_LyraDefaultExperience.uasset）也没有核实。HUD 布局是在 Experience 自身的 Actions 里指定，还是在某个 ActionSet 里指定，同样无法确定。Config/DefaultGame.ini:56 的 LyraAssetManager DefaultPawnData（/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn）是全局回退值，不是这个 Experience 指定的值。",
+    "not_found": false
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets calls and ue_message_flow include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer inferred the asset package path /Game/System/Experiences/B_LyraDefaultExperience from the scan directory, but did not give SimplePawnData or W_DefaultHUDLayout, and said the disk path was not verified.",
+  "isolation_audit": "mcp_call.py only, 26 Shell commands: 2 list + 55 calls after loop expansion. Literal call occurrences are 38; loops in shells 12 (5), 14 (4), 15 (3 plus one extra), 17 (5), and 23 (5 plus message_flow) add 17, giving 55. D_EA02.jsonl has 55 calls (ue_graph_query 32, ue_references 11, ue_config_refs 6, ue_editor_assets 3, ue_project_overview 2, ue_message_flow 1), matching. ue_symbol appears only in the launch instruction and was not called. Truncated outputs were piped to python3. No project file reads, no saved-output reads, and no message to the user.",
+  "line_check_5_8": "Cited LyraExperienceDefinition.h 43 is DefaultPawnData, h 51 is ActionSets, GameFeatureAction_AddWidget.h 71 is Layout, and DefaultGame.ini 65 is the LyraExperienceDefinition scan entry. These are type and config locations. Required DefaultPawnData = SimplePawnData and optional Layout = W_DefaultHUDLayout were not identified. Status is editor_unavailable rather than a scored miss.",
+  "scored": false
+}

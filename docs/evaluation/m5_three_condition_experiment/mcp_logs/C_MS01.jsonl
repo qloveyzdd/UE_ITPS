@@ -1,0 +1,2 @@
+{"time": "2026-12-24T13:50:15", "condition": "C", "tool": "ue_message_flow", "arguments": {"channel": "Lyra.Elimination.Message", "detail": "full", "max_bytes": 16384}, "is_error": false, "returned_bytes": 1099, "seconds": 1.11}
+{"time": "2026-12-24T13:50:20", "condition": "C", "tool": "ue_message_flow", "arguments": {"channel": "Lyra.Elimination.Message", "include_editor": true, "detail": "full", "max_bytes": 16384}, "is_error": true, "returned_bytes": 351, "seconds": 1.07}

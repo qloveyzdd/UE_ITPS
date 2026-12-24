@@ -1,0 +1,152 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "L06",
+  "answerer_run": "sand-subagent-aabb2490-04a7-dd73-2f01-47b596887069",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 45,
+  "answer": {
+    "question_id": "L06",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/ShooterCore.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GameFeatureAction_AddComponents",
+        "asset": "/ShooterCore/ShooterCore",
+        "object": "ComponentList: ActorClass=Controller -> ComponentClass=LyraInventoryManagerComponent (bClientComponent/bServerComponent)；ActorClass=LyraCharacter -> ComponentClass=LyraEquipmentManagerComponent (bClientComponent/bServerComponent)",
+        "role": "所有权：InventoryManager 挂在 Controller 上，EquipmentManager 挂在 LyraCharacter（Pawn）上"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/LAS_ShooterGame_StandardComponents.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GameFeatureAction_AddComponents",
+        "asset": "/ShooterCore/Experiences/LAS_ShooterGame_StandardComponents",
+        "object": "ComponentList: ActorClass=Controller -> ComponentClass=B_QuickBarComponent_C",
+        "role": "旁证：QuickBar（持有 InventoryItemInstance 槽位）也挂在 Controller 上"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+        "line": 131,
+        "end_line": 171,
+        "symbol": "ULyraInventoryManagerComponent : public UActorComponent",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 管理组件继承 UActorComponent；第 168–170 行声明复制的 InventoryList；第 164–165 行声明 ReplicateSubobjects/ReadyForReplication"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 111,
+        "end_line": 156,
+        "symbol": "ULyraEquipmentManagerComponent : public UPawnComponent",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 管理组件继承 UPawnComponent（注释 'Manages equipment applied to a pawn'）；第 153–155 行声明复制的 EquipmentList"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 145,
+        "end_line": 157,
+        "symbol": "ULyraInventoryManagerComponent::ULyraInventoryManagerComponent / GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 复制：SetIsReplicatedByDefault(true)，DOREPLIFETIME(InventoryList)，无 OwnerOnly 条件"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 267,
+        "end_line": 301,
+        "symbol": "ULyraInventoryManagerComponent::ReadyForReplication / ReplicateSubobjects",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 实例作为复制子对象复制；第 172–175、183–186、193–196 行在增删时注册/注销子对象"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 92,
+        "end_line": 92,
+        "symbol": "FLyraInventoryList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "InventoryItemInstance 以所属 Actor（Controller）为 Outer 创建"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 133,
+        "end_line": 146,
+        "symbol": "ULyraEquipmentManagerComponent::ULyraEquipmentManagerComponent / GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 复制：SetIsReplicatedByDefault(true)，DOREPLIFETIME(EquipmentList)，无 OwnerOnly 条件"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 181,
+        "end_line": 238,
+        "symbol": "ULyraEquipmentManagerComponent::ReplicateSubobjects / ReadyForReplication",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 实例作为复制子对象复制（含第 158–160、171–173 行）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 86,
+        "end_line": 86,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "EquipmentInstance 以所属 Actor（Pawn）为 Outer 创建"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.h",
+        "line": 28,
+        "end_line": 29,
+        "symbol": "ULyraInventoryItemInstance::IsSupportedForNetworking",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 实例支持网络复制；第 71–76 行是复制属性 StatTags、ItemDef"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.h",
+        "line": 27,
+        "end_line": 28,
+        "symbol": "ULyraEquipmentInstance::IsSupportedForNetworking",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 实例支持网络复制；第 67–71 行是复制属性 Instigator、SpawnedActors"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 51,
+        "end_line": 54,
+        "symbol": "ULyraEquipmentInstance::GetPawn",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 实例通过 Outer 取 Pawn，说明它归属于 Pawn"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.h",
+        "line": 16,
+        "end_line": 17,
+        "symbol": "ULyraQuickBarComponent : public UControllerComponent",
+        "asset": null,
+        "object": null,
+        "role": "旁证：QuickBar 是 Controller 组件"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 123,
+        "end_line": 133,
+        "symbol": "ULyraQuickBarComponent::FindEquipmentManager",
+        "asset": null,
+        "object": null,
+        "role": "旁证：QuickBar 的 Owner 是 Controller，EquipmentManager 在 Controller 的 Pawn 上"
+      }
+    ],
+    "uncertainty": "“Inventory 只复制给所属客户端、Equipment 复制给所有客户端”是根据挂载 Actor（Controller 与 Pawn）和 UE 默认复制规则推断的，工程中没有注释直接说明；两个组件本身都没有设置复制条件。ShooterCore/LAS 资产内的 ActorClass→ComponentClass 对应关系来自对二进制属性数据的解析。",
+    "not_found": false
+  },
+  "audit": "Exported transcript shows 45 Shell commands, all through sandbox/a_shell_full. Python asset parsing opened files read-only. No saved output files opened.",
+  "line_check_5_8": "LyraInventoryManagerComponent.h line 135 is the UActorComponent class, inside the cited range starting at 131. LyraEquipmentManagerComponent.h line 115 is the UPawnComponent class, inside the range starting at 111. Replication lines 149/156 and 137/145, outer lines 92 and 86, and QuickBar FindEquipmentManager at 123 match. IsSupportedForNetworking is on the next line after the cited comment lines 28 and 27. ShooterCore.uasset strings include Controller, LyraCharacter, LyraEquipmentManagerComponent and LyraInventoryManagerComponent. LAS strings include Controller and B_QuickBarComponent.",
+  "scored": false
+}

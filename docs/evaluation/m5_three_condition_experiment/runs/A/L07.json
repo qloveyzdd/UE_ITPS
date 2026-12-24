@@ -1,0 +1,160 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "L07",
+  "answerer_run": "sand-subagent-5441c586-f3c6-45c7-5dac-ee98528c3fc2",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "answer": {
+    "question_id": "L07",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 148,
+        "end_line": 165,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "装备入口：调用 EquipmentList.AddEntry 创建实例，然后调用 Result->OnEquipped()，并注册复制子对象"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 68,
+        "end_line": 107,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "仅服务器执行：按装备定义的 InstanceType 创建实例，发放能力集，并生成装备 Actor"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 86,
+        "end_line": 86,
+        "symbol": "NewObject<ULyraEquipmentInstance>",
+        "asset": null,
+        "object": null,
+        "role": "创建装备实例对象，Outer 是所属 Actor（Pawn）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 78,
+        "end_line": 82,
+        "symbol": "ULyraEquipmentDefinition::InstanceType",
+        "asset": null,
+        "object": null,
+        "role": "确定实例类型，未指定时用 ULyraEquipmentInstance::StaticClass()"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentDefinition.h",
+        "line": 47,
+        "end_line": 47,
+        "symbol": "ULyraEquipmentDefinition::InstanceType",
+        "asset": null,
+        "object": null,
+        "role": "装备定义里配置实例类的字段"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 69,
+        "end_line": 89,
+        "symbol": "ULyraEquipmentInstance::SpawnEquipmentActors",
+        "asset": null,
+        "object": null,
+        "role": "装备时生成并挂接装备 Actor"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 167,
+        "end_line": 179,
+        "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "卸下入口：移除复制子对象，调用 OnUnequipped()，再调用 EquipmentList.RemoveEntry"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 109,
+        "end_line": 128,
+        "symbol": "FLyraEquipmentList::RemoveEntry",
+        "asset": null,
+        "object": null,
+        "role": "收回发放的能力，销毁装备 Actor，并把条目从 Entries 移除；实例 UObject 本身没有显式销毁"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 91,
+        "end_line": 100,
+        "symbol": "ULyraEquipmentInstance::DestroyEquipmentActors",
+        "asset": null,
+        "object": null,
+        "role": "卸下时销毁实例生成的装备 Actor"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 40,
+        "end_line": 50,
+        "symbol": "FLyraEquipmentList::PostReplicatedAdd",
+        "asset": null,
+        "object": null,
+        "role": "客户端收到新增条目时调用 Instance->OnEquipped()"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 28,
+        "end_line": 38,
+        "symbol": "FLyraEquipmentList::PreReplicatedRemove",
+        "asset": null,
+        "object": null,
+        "role": "客户端收到移除条目时调用 Instance->OnUnequipped()"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 102,
+        "end_line": 110,
+        "symbol": "ULyraEquipmentInstance::OnEquipped / OnUnequipped",
+        "asset": null,
+        "object": null,
+        "role": "转发给蓝图事件 K2_OnEquipped / K2_OnUnequipped"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 203,
+        "end_line": 219,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "组件反初始化时卸下全部装备实例"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 100,
+        "end_line": 100,
+        "symbol": "ULyraQuickBarComponent::EquipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "调用方：快捷栏装备时调用 EquipmentManager->EquipItem"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 117,
+        "end_line": 117,
+        "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "调用方：快捷栏卸下时调用 EquipmentManager->UnequipItem"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 122,
+        "end_line": 126,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem / UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "BlueprintCallable、BlueprintAuthorityOnly 的声明"
+      }
+    ],
+    "uncertainty": "代码里没有对装备实例 UObject 调用 Destroy 或 MarkAsGarbage。卸下时只是把它从列表和复制子对象中移除，之后应该由 GC 回收；这一点是根据代码推断的。文本内容和资产内容里都没找到蓝图调用 EquipItem 或 UnequipItem 的地方。",
+    "not_found": false
+  },
+  "command_count": 10,
+  "audit": "transcript commands went through sandbox/a_shell_full only",
+  "scored": false
+}

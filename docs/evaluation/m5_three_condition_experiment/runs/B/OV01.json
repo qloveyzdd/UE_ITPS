@@ -1,0 +1,54 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "OV01",
+  "answerer_run": "sand-subagent-063daf0c-e162-95b8-48b8-ea4d47fdfc85",
+  "answer": {
+    "question_id": "OV01",
+    "locations": [
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "工程 .uproject，在 Modules 中声明 Runtime 模块 LyraGame"
+      },
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "工程 .uproject，在 Modules 中声明 Editor 模块 LyraEditor"
+      },
+      {
+        "path": "Source/LyraGame/LyraGame.Build.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "LyraGame 模块的 Build.cs（构建规则）"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.Build.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "LyraEditor 模块的 Build.cs（构建规则）"
+      }
+    ],
+    "uncertainty": "ue_project_overview 返回了模块名、所属 .uproject（LyraStarterGame.uproject）和 Build.cs 路径，但没有返回 .uproject 中声明的行号，也没有返回 Build.cs 内部的行号；ue_symbol 没有找到 LyraGame/LyraEditor 的工程内类型定义，所以所有行号都是 null。插件模块（在 Plugins/*/*.uplugin 中声明）不算 .uproject 声明的工程模块，未列入。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 4
+  },
+  "isolation_audit": "mcp_call.py only; truncated list piped to python3; no file reads.",
+  "scored": false
+}

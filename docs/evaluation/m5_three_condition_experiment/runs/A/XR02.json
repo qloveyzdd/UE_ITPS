@@ -1,0 +1,44 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "XR02",
+  "answerer_run": "sand-subagent-99627e0f-48c6-8ed3-c9e9-4bbff9ba324d",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 9,
+  "answer": {
+    "question_id": "XR02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 164,
+        "end_line": 164,
+        "symbol": "ULyraHeroComponent::HandleChangeInitState",
+        "asset": null,
+        "object": null,
+        "role": "唯一的调用点：在 HandleChangeInitState（第 145 行开始）里，当初始化状态从 InitState_DataAvailable 转到 InitState_DataInitialized 时，通过 PawnExtComp->InitializeAbilitySystem(LyraPS->GetLyraAbilitySystemComponent(), LyraPS) 调用"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 105,
+        "end_line": 105,
+        "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "函数定义（不是调用点，仅供参考）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.h",
+        "line": 62,
+        "end_line": 62,
+        "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "函数声明；不是 UFUNCTION，所以蓝图不能调用它（不是调用点，仅供参考）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "All 9 Shell calls went through sandbox/a_shell_full. One asset scan was backgrounded; AwaitShell reported completion and pointed at the saved terminal output without printing it, and the transcript shows no later read of it. The answerer said it did not see that output and rescanned the assets. No reads outside the sandbox.",
+  "line_check_5_8": "The only expected location, required, LyraHeroComponent.cpp line 164, matches. Source search finds InitializeAbilitySystem only at that call, the definition at LyraPawnExtensionComponent.cpp line 105, and the declaration at LyraPawnExtensionComponent.h line 62, which the answer also listed as reference.",
+  "scored": false
+}

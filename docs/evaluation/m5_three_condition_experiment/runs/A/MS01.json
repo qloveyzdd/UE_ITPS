@@ -1,0 +1,37 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "MS01",
+  "answerer_run": "sand-subagent-0e3c345c-86eb-97ee-990d-c7bb7cdd287a",
+  "answer": {
+    "question_id": "MS01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+        "line": 181,
+        "end_line": 181,
+        "symbol": "ULyraHealthComponent::HandleOutOfHealth"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+        "line": 172,
+        "end_line": 172,
+        "symbol": "ULyraHealthComponent::HandleOutOfHealth"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+        "line": 22,
+        "end_line": 22,
+        "symbol": "TAG_Lyra_Elimination_Message"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+        "line": 148,
+        "end_line": 187,
+        "symbol": "ULyraHealthComponent::HandleOutOfHealth"
+      }
+    ],
+    "uncertainty": "ShooterCore 的 AssistProcessor、ElimStreakProcessor、ElimChainProcessor 也定义了这个 Tag，但它们只是用 RegisterListener 监听该通道，发出的是各自的 assist、streak、chain 消息。ALyraGameState::MulticastMessageToClients_Implementation、ALyraPlayerState::ClientBroadcastMessage_Implementation 和 FLyraVerbMessageReplication::RebroadcastMessage 会按 Message.Verb 转发任意消息，属于通用的中继，不是这个通道的源头。",
+    "not_found": false
+  },
+  "command_count": 5
+}

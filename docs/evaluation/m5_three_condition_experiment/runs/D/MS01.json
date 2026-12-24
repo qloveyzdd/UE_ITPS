@@ -1,0 +1,28 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "MS01",
+  "answerer_run": "sand-subagent-e33ac06c-ad0e-e351-49db-e0dcd153a7c2",
+  "mcp_calls": {
+    "list": 2,
+    "call": 3
+  },
+  "answer": {
+    "question_id": "MS01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+        "line": 181,
+        "end_line": 181,
+        "symbol": "ULyraHealthComponent::HandleOutOfHealth",
+        "asset": null,
+        "object": null,
+        "role": "在该函数中调用 UGameplayMessageSubsystem::BroadcastMessage，将 FLyraVerbMessage 发布到通道 Lyra.Elimination.Message；这是该通道唯一的 C++ 发布点"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "6 Shell commands: 5 through mcp_call.py (2 list, 3 calls) and one unrelated echo done, which read nothing. D_MS01.jsonl has 3 calls, matching. Output was piped to python3; no saved output files were opened. No project files read. ue_symbol was not used.",
+  "line_check_5_8": "Required Source/LyraGame/Character/LyraHealthComponent.cpp line 181 HandleOutOfHealth matches. Optional line 22 TAG_Lyra_Elimination_Message not cited.",
+  "scored": false
+}

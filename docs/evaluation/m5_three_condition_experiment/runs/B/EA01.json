@@ -1,0 +1,48 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "EA01",
+  "answerer_run": "sand-subagent-2e6df30a-b828-577d-5494-b26ae45041bb",
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets failed with editor-unavailable on all four scans. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer itself did not confirm the parent class.",
+  "answer": {
+    "question_id": "EA01",
+    "locations": [
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": "ParentClass",
+        "role": "蓝图 B_LyraGameMode 资产本身；其父类记录在该资产内。工具没有给出磁盘文件路径，也没有返回父类信息"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": 37,
+        "end_line": null,
+        "symbol": "ALyraGameMode",
+        "asset": null,
+        "object": null,
+        "role": "候选父类 ALyraGameMode 的 C++ 类定义（其基类为 AModularGameModeBase）。没有任何工具证实它是 B_LyraGameMode 的父类"
+      },
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "GlobalDefaultGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": null,
+        "role": "配置项 GlobalDefaultGameMode 引用了 /Game/B_LyraGameMode.B_LyraGameMode_C；只说明该蓝图存在，与父类无关"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 的 blueprint、blueprint_structure、asset_graph 和 blueprint_references 四种扫描都失败，报错 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject\"。ue_project_overview 显示 editor matching_sessions=0。离线知识图谱中，B_LyraGameMode 资产节点只有一条入边：Config/DefaultEngine.ini:71 的 GlobalDefaultGameMode 引用它，没有 INHERITS 或父类关系；搜索 ParentClass 和 B_LyraGameMode_C 都没有结果。因此 B_LyraGameMode 的父类 C++ 类无法通过允许的工具确认。ALyraGameMode（Source/LyraGame/GameModes/LyraGameMode.h:37）只是按名称对应的候选。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 22
+  },
+  "isolation_audit": "mcp_call.py only; truncated list piped to python3; no file reads.",
+  "scored": false
+}

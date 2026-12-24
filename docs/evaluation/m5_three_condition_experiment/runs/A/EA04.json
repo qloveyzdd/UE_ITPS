@@ -1,0 +1,26 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "EA04",
+  "answerer_run": "sand-subagent-35a8df3b-2d3b-938b-1a91-dc22879e93ab",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 22,
+  "answer": {
+    "question_id": "EA04",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GrantedGameplayAbilities[].InputTag",
+        "asset": "/ShooterCore/Game/AbilitySet_ShooterHero",
+        "object": "GrantedGameplayAbilities[].InputTag",
+        "role": "能力集资产，在 GrantedGameplayAbilities 各项中配置了能力的 InputTag：InputTag.Jump（GA_Hero_Jump）、InputTag.Ability.Dash（GA_Hero_Dash）、InputTag.Ability.Emote（GA_Emote）、InputTag.Ability.Quickslot（GA_QuickbarSlots）、InputTag.Weapon.ADS（GA_ADS）、InputTag.Weapon.Grenade（GA_Grenade）、InputTag.Ability.Quickslot.Drop（GA_DropWeapon）、InputTag.Ability.Melee（GA_Melee）；GA_Hero_Death、GA_SpawnEffect 和 LyraGameplayAbility_Reset 的 InputTag 为 None"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "audit": "22 Shell commands, all through sandbox/a_shell_full. Python parsing opened the asset read-only inside the sandbox. Truncated dumps were piped to awk. No saved output files opened.",
+  "line_check_5_8": "The 8 non-None InputTag mappings match the 5.8 asset-content recheck, including the three entries whose InputTag is None. Asset strings contain those 8 InputTag names.",
+  "scored": false
+}

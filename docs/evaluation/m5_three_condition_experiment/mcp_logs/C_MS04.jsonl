@@ -1,0 +1,3 @@
+{"time": "2026-12-24T13:28:36", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "asset": "/ShooterCore/Accolades/B_ElimChainProcessor", "detail": "full", "max_bytes": 32768}, "is_error": true, "returned_bytes": 351, "seconds": 0.68}
+{"time": "2026-12-24T13:28:36", "condition": "C", "tool": "ue_message_flow", "arguments": {"detail": "full", "max_bytes": 32768, "limit": 200}, "is_error": false, "returned_bytes": 5688, "seconds": 1.0}
+{"time": "2026-12-24T13:29:43", "condition": "C", "tool": "ue_message_flow", "arguments": {"channel": "EliminationChain", "include_editor": true, "detail": "full", "max_bytes": 16384}, "is_error": true, "returned_bytes": 351, "seconds": 1.05}

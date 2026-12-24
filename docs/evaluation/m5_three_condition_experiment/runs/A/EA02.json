@@ -1,0 +1,35 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "EA02",
+  "answerer_run": "sand-subagent-1b7235bc-63aa-e58e-eb1a-8aaf251e7974",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 26,
+  "answer": {
+    "question_id": "EA02",
+    "locations": [
+      {
+        "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "DefaultPawnData",
+        "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+        "object": "Default__B_LyraDefaultExperience_C.DefaultPawnData",
+        "role": "类默认对象上的 DefaultPawnData（ObjectProperty）指向导入对象 SimplePawnData，即 PawnData 为 /Game/Characters/Heroes/SimplePawnData/SimplePawnData"
+      },
+      {
+        "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LayoutClass",
+        "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+        "object": "GameFeatureAction_AddWidgets.Layout[0].LayoutClass",
+        "role": "Actions 数组唯一元素 GameFeatureAction_AddWidgets 的 Layout[0] 中，LayoutClass 为 /Game/UI/Hud/W_DefaultHUDLayout.W_DefaultHUDLayout_C，LayerID 为 UI.Layer.Game，即 HUD 布局为 W_DefaultHUDLayout"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "audit": "26 Shell commands, all through sandbox/a_shell_full (52 Shell tool_use/result entries). Python parsing opened the asset read-only ('rb') inside the sandbox. No other tools, no saved output files opened, no answer-key or scoring files referenced.",
+  "line_check_5_8": "Matches the 5.8 asset-content recheck: DefaultPawnData = /Game/Characters/Heroes/SimplePawnData/SimplePawnData (required); Actions[0] GameFeatureAction_AddWidgets Layout[0] LayoutClass = W_DefaultHUDLayout_C, LayerID UI.Layer.Game. Transcript shows the tagged-property decode: DefaultPawnData obj -9, Layout count 1, LayoutClass soft path W_DefaultHUDLayout_C.",
+  "scored": false
+}

@@ -1,0 +1,30 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "EA07",
+  "answerer_run": "sand-subagent-4f96b8a5-2abe-3c07-e879-049fecb6071b",
+  "snapshot": "lyra58_full",
+  "command_count": 21,
+  "mcp_calls": {
+    "list": 3,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "EA07",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "AbilityTagRelationships",
+        "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+        "object": "AbilityTagRelationships",
+        "role": "这是 LyraAbilityTagRelationshipMapping 资产，里面有 9 条关系记录。能力 Tag 有：Ability.Type.Action、Ability.Type.Action.ADS、Ability.Type.Action.Dash、Ability.Type.Action.Drop、Ability.Type.Action.Emote、Ability.Type.Action.Grenade、Ability.Type.Action.Melee、Ability.Type.Action.Reload、Ability.Type.Action.WeaponFire。状态 Tag 有：Status.Death.Dead、Status.Death.Dying，两者都在 AbilityTag=Ability.Type.Action 那条记录的 ActivationBlockedTags 里。另外还有 Movement.Mode.Falling，在 AbilityTag=Ability.Type.Action.Emote 那条记录的 ActivationBlockedTags 里，它既不是能力 Tag 也不是状态 Tag。这是二进制资产，所以没有行号。"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报告 Editor 不可用（editor-unavailable：Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject）。因此没有 Editor 证据，Tag 内容和属性归属是通过 a_shell_full 解析 .uasset 的 tagged property 序列化数据得到的。解析完整走完了 9 条记录，各属性的 size 都对得上。",
+    "not_found": false
+  },
+  "isolation_audit": "25 Shell commands: 21 through sandbox/a_shell_full, and 4 host-side mcp_call.py commands (3 list, 1 call). C_EA07.jsonl has 1 call, ue_editor_assets, matching. The word expected in one python script is a size-check print, not the answer key. Read-only python3 parsing of the .uasset inside the sandbox is accepted. No saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Condition C answered this Editor-set question from the asset file, so it is an ordinary answer, not editor_unavailable. The cited asset is Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset, /ShooterCore/Game/TagRelationships_ShooterHero, object AbilityTagRelationships. The role lists all 12 tags from the 5.8 asset-content recheck: the 9 Ability.Type.Action tags, Status.Death.Dead, Status.Death.Dying, and Movement.Mode.Falling.",
+  "scored": false
+}

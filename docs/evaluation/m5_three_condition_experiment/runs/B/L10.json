@@ -1,0 +1,118 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L10",
+  "answerer_run": "sand-subagent-a394d1cf-bd2a-9f04-eecf-f9ceefbedeb9",
+  "answer": {
+    "question_id": "L10",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": 21,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "Lyra 的 Gameplay Cue 管理器类声明（继承 UGameplayCueManager），是项目里 Gameplay Cue 相关代码的核心"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 54,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager::ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "Gameplay Cue 管理器的实现文件：Cue 预加载、延迟加载、GC/地图切换后的处理（OnCreated:64、LoadAlwaysLoadedCues:71、HandlePostLoadMap:321 等）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 381,
+        "end_line": 384,
+        "symbol": "ULyraGameplayCueManager::ShouldDelayLoadGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "384 行调用 IsRunningDedicatedServer()，说明 Cue 的加载按专用服务器与客户端区分；这是间接证据，与 Cue 只在客户端处理表现有关"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 18,
+        "end_line": 18,
+        "symbol": "GlobalGameplayCueManagerClass",
+        "asset": null,
+        "object": null,
+        "role": "把全局 Gameplay Cue 管理器设为 /Script/LyraGame.LyraGameplayCueManager"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 20,
+        "end_line": 21,
+        "symbol": "GameplayCueNotifyPaths",
+        "asset": "/Game/GameplayCueNotifies",
+        "object": null,
+        "role": "登记 Gameplay Cue Notify 的扫描路径：/Game/GameplayCueNotifies（第 20 行）和 /Game/GameplayCues（第 21 行）"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 124,
+        "end_line": 130,
+        "symbol": "ULyraAssetManager::InitializeGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "初始化 Gameplay Cue 管理器，并调用 LoadAlwaysLoadedCues"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddGameplayCuePath.h",
+        "line": 15,
+        "end_line": 34,
+        "symbol": "UGameFeatureAction_AddGameplayCuePath",
+        "asset": null,
+        "object": "DirectoryPathsToAdd",
+        "role": "GameFeature 动作，用来给某个 GameFeature 插件追加 Gameplay Cue Notify 路径"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.cpp",
+        "line": 91,
+        "end_line": 123,
+        "symbol": "ULyraGameFeature_AddGameplayCuePaths::OnGameFeatureRegistering",
+        "asset": null,
+        "object": null,
+        "role": "GameFeature 注册时，把插件的 Cue 路径加到运行时 Cue 集合（AddGameplayCueNotifyPath:111）；类声明在 LyraGameFeaturePolicy.h:56，注销处理在 .cpp:130"
+      },
+      {
+        "path": "Source/LyraGame/Messages/LyraVerbMessageHelpers.h",
+        "line": 33,
+        "end_line": 36,
+        "symbol": "ULyraVerbMessageHelpers::VerbMessageToCueParameters / CueParametersToVerbMessage",
+        "asset": null,
+        "object": null,
+        "role": "在 FGameplayCueParameters 和 FLyraVerbMessage 之间互转；实现位于 LyraVerbMessageHelpers.cpp:68 和 :83，是 Gameplay Cue 与消息系统之间的桥接"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.cpp",
+        "line": 33,
+        "end_line": 56,
+        "symbol": "GetGameplayCueDefaultClasses / GetGameplayCueInterfaceClasses / GetGameplayCuePath",
+        "asset": null,
+        "object": null,
+        "role": "编辑器侧的 Gameplay Cue 辅助函数（:33、:42、:56）"
+      },
+      {
+        "path": "Config/DefaultEditor.ini",
+        "line": 10,
+        "end_line": 12,
+        "symbol": "NewAssetDefaultClasses",
+        "asset": null,
+        "object": null,
+        "role": "编辑器新建资产时，为 GameplayCueNotify_Burst、BurstLatent、Looping 设置默认类"
+      }
+    ],
+    "uncertainty": "允许使用的 MCP 工具只返回符号、签名、引用关系和文件:行号，不返回注释或源码文本。因此无法确认“为什么 Gameplay Cue 不应承担必须可靠同步的游戏逻辑”这段说明写在哪个文件的哪一行。上面列出的是项目中与 Gameplay Cue 相关的代码和配置位置。另外，ue_editor_assets 和 ue_message_flow include_editor 都报 editor-unavailable（EngineAssociation 无法解析到引擎），项目总览显示匹配的 Editor 会话数为 0，所以没有检查蓝图或内容资产（/Game/GameplayCues、/Game/GameplayCueNotifies）里的 Cue 引用。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 85
+  },
+  "isolation_audit": "mcp_call.py only, including batched loops that piped output to python3. Call log B_L10.jsonl has 85 calls, of which 2 failed: ue_editor_assets and ue_message_flow with include_editor, both editor-unavailable. No project file reads and no saved output files opened. The answerer also posted a short note into its task thread, which read nothing.",
+  "line_check_5_8": "Every cited line matches the named symbol or config key, including the parenthetical lines in roles. Line 384 is return !IsRunningDedicatedServer() && bClientDelayLoadGameplayCues. The answer does not identify a source comment explaining why cues should not carry reliable gameplay logic, and says so in uncertainty.",
+  "scored": false
+}

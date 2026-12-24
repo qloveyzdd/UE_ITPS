@@ -1,0 +1,3581 @@
+{
+  "schema": "ue-itps.expected-location-recheck.v1",
+  "created": "2026-12-24",
+  "status": "评分前核对；未答题，未产生任何答题结果",
+  "question_set": {
+    "path": "/workspace/ue_itps_m0/UE_ITPS/docs/evaluation/location_questions.json",
+    "sha256": "85b1e2f916ffea046cf0425b2fa5c4eecc654fb56d6ed68a26196f88adcee9cf",
+    "modified": false
+  },
+  "reference_project": {
+    "name": "LyraStarterGame (UE 5.7 mirror)",
+    "path": "/workspace/ue_itps_eval/lyra/Rimor4",
+    "commit": "87981b5a66157092f02e1cc75d77f1bef289469a"
+  },
+  "target_project": {
+    "name": "LyraStarterGame (UE 5.8)",
+    "snapshot": "/workspace/ue_itps_experiment/lyra58",
+    "source_on_user_machine": "E:\\UEProject5.8\\LyraStarterGame",
+    "engine_association": "{D4FEB1A2-4705-4BA5-16D9-3FA462E7DACB}",
+    "snapshot_contents": "Config、Source、Platforms、Plugins 中的非资产文件、LyraStarterGame.uproject、README.md；Content 与 Plugins 下的 .uasset/.umap 未复制，只有 asset_file_list.tsv（路径和字节数）"
+  },
+  "method": [
+    "文本位置：检查文件在 5.8 快照中存在；有行号的，比较 5.7 镜像该行（去首尾空白）与 5.8 同一行号的内容；不同时，在 5.8 文件中查找该行内容的全部出现位置，唯一出现时记为新行号。",
+    "资产位置：检查路径是否在 asset_file_list.tsv 中（不区分大小写）。资产内容不在快照中，内容层面的期望标为需要 Editor 核对。",
+    "acceptable_coarser_answers：提取其中的路径、目录和文件名，检查在 5.8 中存在。",
+    "另比较两份工程的插件清单、Target 清单和资产清单，找出集合变化。"
+  ],
+  "summary": {
+    "questions": 44,
+    "questions_all_locations_unchanged": 39,
+    "questions_with_line_moved": 5,
+    "questions_with_file_missing": 0,
+    "questions_needing_editor_for_asset_content": 10,
+    "questions_with_answer_set_change": [
+      "OV02"
+    ],
+    "expected_locations_total": 160,
+    "location_status_counts": {
+      "unchanged_same_line": 108,
+      "unchanged_file_exists": 29,
+      "line_moved": 5,
+      "asset_exists": 3,
+      "asset_exists_content_needs_editor": 15
+    },
+    "ids_line_moved": [
+      "SY03",
+      "CF01",
+      "CF02",
+      "CF03",
+      "L03"
+    ],
+    "ids_needing_editor_for_asset_content": [
+      "EA01",
+      "EA02",
+      "EA03",
+      "EA04",
+      "EA05",
+      "EA06",
+      "EA07",
+      "L02",
+      "L04",
+      "L05"
+    ]
+  },
+  "line_moves": [
+    {
+      "id": "SY03",
+      "index": 5,
+      "required": true,
+      "path": "Source/LyraGame/Settings/LyraSettingsLocal.cpp",
+      "line_5_7": 532,
+      "line_5_8": 537,
+      "line_text": "void ULyraSettingsLocal::OnExperienceLoaded()"
+    },
+    {
+      "id": "CF01",
+      "index": 0,
+      "required": true,
+      "path": "Config/DefaultEngine.ini",
+      "line_5_7": 26,
+      "line_5_8": 31,
+      "line_text": "AssetManagerClassName=/Script/LyraGame.LyraAssetManager"
+    },
+    {
+      "id": "CF02",
+      "index": 0,
+      "required": true,
+      "path": "Config/DefaultEngine.ini",
+      "line_5_7": 66,
+      "line_5_8": 71,
+      "line_text": "GlobalDefaultGameMode=/Game/B_LyraGameMode.B_LyraGameMode_C"
+    },
+    {
+      "id": "CF03",
+      "index": 0,
+      "required": true,
+      "path": "Config/DefaultEngine.ini",
+      "line_5_7": 68,
+      "line_5_8": 73,
+      "line_text": "GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd"
+    },
+    {
+      "id": "L03",
+      "index": 4,
+      "required": false,
+      "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+      "line_5_7": 380,
+      "line_5_8": 379,
+      "line_text": "LyraASC->ProcessAbilityInput(DeltaTime, bGamePaused);"
+    }
+  ],
+  "project_level_differences": {
+    "plugins_added_in_5_8": [
+      "Plugins/CommonStartupLoadingScreen/CommonStartupLoadingScreen.uplugin",
+      "Plugins/GreenRoom/GreenRoom.uplugin",
+      "Plugins/RedRoom/RedRoom.uplugin"
+    ],
+    "assets_added_in_5_8": [
+      "Content/UI/Settings/Screens/HDRCalibration/M_HDRCalibrationCheckerboard.uasset",
+      "Content/UI/Settings/Screens/HDRCalibration/W_HDRCalibrationEditor.uasset",
+      "Plugins/GreenRoom/Content/Green.uasset",
+      "Plugins/GreenRoom/Content/GreenRoom.umap",
+      "Plugins/RedRoom/Content/Red.uasset",
+      "Plugins/RedRoom/Content/RedRoom.umap"
+    ],
+    "assets_removed_in_5_8": [],
+    "asset_count": {
+      "mirror_5_7_git_tracked": 8683,
+      "snapshot_5_8_list": 8689
+    },
+    "config_defaultengine_editor_startup_map": {
+      "5_7": "/ShooterCore/Maps/L_ShooterGym",
+      "5_8": "/Game/System/DefaultEditorMap/L_DefaultEditorOverview",
+      "note": "不是任何题目的期望位置，只影响 Editor 当时打开的关卡记录。"
+    },
+    "uproject_engine_association": {
+      "5_7": "5.7",
+      "5_8": "{D4FEB1A2-4705-4BA5-16D9-3FA462E7DACB}"
+    }
+  },
+  "questions": [
+    {
+      "id": "OV01",
+      "category": "overview",
+      "flags": [],
+      "expected": [
+        {
+          "path": "LyraStarterGame.uproject",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 8,
+          "line_text_5_7": "\"Name\": \"LyraGame\",",
+          "line_5_8": 8,
+          "status": "unchanged_same_line",
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "模块声明"
+        },
+        {
+          "path": "Source/LyraGame/LyraGame.Build.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "status": "unchanged_file_exists",
+          "index": 1,
+          "required": true,
+          "granularity": "file",
+          "role": "模块 Build.cs"
+        },
+        {
+          "path": "LyraStarterGame.uproject",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 17,
+          "line_text_5_7": "\"Name\": \"LyraEditor\",",
+          "line_5_8": 17,
+          "status": "unchanged_same_line",
+          "index": 2,
+          "required": true,
+          "granularity": "file_line",
+          "role": "模块声明"
+        },
+        {
+          "path": "Source/LyraEditor/LyraEditor.Build.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 3,
+          "required": true,
+          "granularity": "file",
+          "role": "模块 Build.cs"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "LyraStarterGame.uproject（只给出工程描述符）",
+          "paths": [
+            {
+              "token": "LyraStarterGame.uproject",
+              "kind": "file_by_name",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "Source/LyraGame/ 或 Source/LyraEditor/ 目录",
+          "paths": [
+            {
+              "token": "Source/LyraGame/",
+              "kind": "directory",
+              "exists_5_8": true
+            },
+            {
+              "token": "Source/LyraEditor/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "OV02",
+      "category": "overview",
+      "flags": [
+        "answer_set_changed"
+      ],
+      "expected": [
+        {
+          "path": "Plugins/AsyncMixin/AsyncMixin.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 0,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/CommonGame/CommonGame.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 1,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/CommonLoadingScreen/CommonLoadingScreen.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "status": "unchanged_file_exists",
+          "index": 2,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/CommonUser/CommonUser.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 3,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/GameSettings/GameSettings.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 4,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/GameSubtitles/GameSubtitles.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 5,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/GameplayMessageRouter/GameplayMessageRouter.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 6,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/LyraExampleContent/LyraExampleContent.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 7,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/LyraExtTool/LyraExtTool.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 8,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/ModularGameplayActors/ModularGameplayActors.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 9,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/PocketWorlds/PocketWorlds.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 10,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/UIExtension/UIExtension.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 11,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/ShooterCore.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 12,
+          "required": true,
+          "granularity": "file",
+          "role": "GameFeature 插件"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/ShooterExplorer.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 13,
+          "required": true,
+          "granularity": "file",
+          "role": "GameFeature 插件"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterMaps/ShooterMaps.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 14,
+          "required": true,
+          "granularity": "file",
+          "role": "GameFeature 插件"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterTests/ShooterTests.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 15,
+          "required": true,
+          "granularity": "file",
+          "role": "GameFeature 插件"
+        },
+        {
+          "path": "Plugins/GameFeatures/TopDownArena/TopDownArena.uplugin",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 16,
+          "required": true,
+          "granularity": "file",
+          "role": "GameFeature 插件"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/ 目录和 Plugins/GameFeatures/ 目录",
+          "paths": [
+            {
+              "token": "Plugins/",
+              "kind": "directory",
+              "exists_5_8": true
+            },
+            {
+              "token": "Plugins/GameFeatures/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ],
+      "set_difference": {
+        "plugins_5_7": 17,
+        "plugins_5_8": 20,
+        "added_in_5_8": [
+          "Plugins/CommonStartupLoadingScreen/CommonStartupLoadingScreen.uplugin",
+          "Plugins/GreenRoom/GreenRoom.uplugin",
+          "Plugins/RedRoom/RedRoom.uplugin"
+        ],
+        "removed_in_5_8": [],
+        "gamefeature_plugins_5_8": [
+          "Plugins/GameFeatures/ShooterCore/ShooterCore.uplugin",
+          "Plugins/GameFeatures/ShooterExplorer/ShooterExplorer.uplugin",
+          "Plugins/GameFeatures/ShooterMaps/ShooterMaps.uplugin",
+          "Plugins/GameFeatures/ShooterTests/ShooterTests.uplugin",
+          "Plugins/GameFeatures/TopDownArena/TopDownArena.uplugin"
+        ],
+        "note": "期望的 17 个 .uplugin 在 5.8 中都存在，5 个 GameFeature 插件不变；但 5.8 多了 3 个本地插件。问题问“有哪些本地插件”，原评分规则按 17 个计，并写明“列出不存在的插件按误报记录”。评分前需要决定：答题者列出这 3 个新增插件时不算误报，以及是否要求列出它们。本次不改问题集，只记录。"
+      }
+    },
+    {
+      "id": "OV03",
+      "category": "overview",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraClient.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 0,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraEditor.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "status": "unchanged_file_exists",
+          "index": 1,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraGame.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "status": "unchanged_file_exists",
+          "index": 2,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraGameEOS.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 3,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraGameSteam.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 4,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraGameSteamEOS.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 5,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraServer.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 6,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraServerEOS.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 7,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraServerSteam.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 8,
+          "required": true,
+          "granularity": "file"
+        },
+        {
+          "path": "Source/LyraServerSteamEOS.Target.cs",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "status": "unchanged_file_exists",
+          "index": 9,
+          "required": true,
+          "granularity": "file"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/ 目录",
+          "paths": [
+            {
+              "token": "Source/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ],
+      "set_difference": {
+        "targets_5_7": 10,
+        "targets_5_8": 10,
+        "same_set": true
+      }
+    },
+    {
+      "id": "SY01",
+      "category": "symbol",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 148,
+          "line_text_5_7": "ULyraEquipmentInstance* ULyraEquipmentManagerComponent::EquipItem(TSubclassOf<ULyraEquipmentDefinition> EquipmentClass)",
+          "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+          "line_5_8": 148,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 123,
+          "line_text_5_7": "UE_API ULyraEquipmentInstance* EquipItem(TSubclassOf<ULyraEquipmentDefinition> EquipmentDefinition);",
+          "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+          "line_5_8": 123,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "声明"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp + 函数名 EquipItem",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "SY02",
+      "category": "symbol",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 25,
+          "line_text_5_7": "class ULyraPawnData : public UPrimaryDataAsset",
+          "symbol": "ULyraPawnData",
+          "line_5_8": 25,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "类型定义"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 37,
+          "line_text_5_7": "TSubclassOf<APawn> PawnClass;",
+          "symbol": "ULyraPawnData::PawnClass",
+          "line_5_8": 37,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 41,
+          "line_text_5_7": "TArray<TObjectPtr<ULyraAbilitySet>> AbilitySets;",
+          "symbol": "ULyraPawnData::AbilitySets",
+          "line_5_8": 41,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 45,
+          "line_text_5_7": "TObjectPtr<ULyraAbilityTagRelationshipMapping> TagRelationshipMapping;",
+          "symbol": "ULyraPawnData::TagRelationshipMapping",
+          "line_5_8": 45,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 3,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 49,
+          "line_text_5_7": "TObjectPtr<ULyraInputConfig> InputConfig;",
+          "symbol": "ULyraPawnData::InputConfig",
+          "line_5_8": 49,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 53,
+          "line_text_5_7": "TSubclassOf<ULyraCameraMode> DefaultCameraMode;",
+          "symbol": "ULyraPawnData::DefaultCameraMode",
+          "line_5_8": 53,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 5,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Character/LyraPawnData.h + 类型名 ULyraPawnData",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Character/LyraPawnData.h",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "SY03",
+      "category": "symbol",
+      "flags": [
+        "line_moved"
+      ],
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 305,
+          "line_text_5_7": "void ALyraGameMode::OnExperienceLoaded(const ULyraExperienceDefinition* CurrentExperience)",
+          "symbol": "ALyraGameMode::OnExperienceLoaded",
+          "line_5_8": 305,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 109,
+          "line_text_5_7": "void ALyraPlayerState::OnExperienceLoaded(const ULyraExperienceDefinition* /*CurrentExperience*/)",
+          "symbol": "ALyraPlayerState::OnExperienceLoaded",
+          "line_5_8": 109,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 46,
+          "line_text_5_7": "void ULyraTeamCreationComponent::OnExperienceLoaded(const ULyraExperienceDefinition* Experience)",
+          "symbol": "ULyraTeamCreationComponent::OnExperienceLoaded",
+          "line_5_8": 46,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 32,
+          "line_text_5_7": "void ULyraBotCreationComponent::OnExperienceLoaded(const ULyraExperienceDefinition* Experience)",
+          "symbol": "ULyraBotCreationComponent::OnExperienceLoaded",
+          "line_5_8": 32,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 3,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 67,
+          "line_text_5_7": "void ULyraFrontendStateComponent::OnExperienceLoaded(const ULyraExperienceDefinition* Experience)",
+          "symbol": "ULyraFrontendStateComponent::OnExperienceLoaded",
+          "line_5_8": 67,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 4,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Settings/LyraSettingsLocal.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 532,
+          "line_text_5_7": "void ULyraSettingsLocal::OnExperienceLoaded()",
+          "symbol": "ULyraSettingsLocal::OnExperienceLoaded",
+          "occurrences_of_5_7_line_in_5_8": [
+            537
+          ],
+          "line_5_8": 537,
+          "status": "line_moved",
+          "line_text_5_8": "void ULyraSettingsLocal::OnExperienceLoaded()",
+          "basis": "5.7 第 532 行内容 “void ULyraSettingsLocal::OnExperienceLoaded()” 在 5.8 同一文件中只出现一次，位于第 537 行，内容逐字相同。",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 5,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上各文件 + 函数名 OnExperienceLoaded",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "SY04",
+      "category": "symbol",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 115,
+          "line_text_5_7": "class ULyraEquipmentManagerComponent : public UPawnComponent",
+          "symbol": "ULyraEquipmentManagerComponent",
+          "line_5_8": 115,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 5,
+          "symbol_occurrences_5_8": 5,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h + 类型名",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR01",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 100,
+          "line_text_5_7": "EquippedItem = EquipmentManager->EquipItem(EquipDef);",
+          "symbol": "ULyraQuickBarComponent::EquipItemInSlot",
+          "line_5_8": 100,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp + 函数名 EquipItemInSlot",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR02",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 164,
+          "line_text_5_7": "PawnExtComp->InitializeAbilitySystem(LyraPS->GetLyraAbilitySystemComponent(), LyraPS);",
+          "symbol": "ULyraHeroComponent::HandleChangeInitState",
+          "line_5_8": 164,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Character/LyraHeroComponent.cpp + 函数名 HandleChangeInitState",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR03",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 207,
+          "line_text_5_7": "AbilitySet->GiveToAbilitySystem(AbilitySystemComponent, nullptr);",
+          "symbol": "ALyraPlayerState::SetPawnData",
+          "line_5_8": 207,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddAbilities.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 219,
+          "line_text_5_7": "Set->GiveToAbilitySystem(LyraASC, &AddedExtensions.AbilitySetHandles.AddDefaulted_GetRef());",
+          "symbol": "UGameFeatureAction_AddAbilities::AddActorAbilities",
+          "line_5_8": 219,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 93,
+          "line_text_5_7": "AbilitySet->GiveToAbilitySystem(ASC, /*inout*/ &NewEntry.GrantedHandles, Result);",
+          "symbol": "FLyraEquipmentList::AddEntry",
+          "line_5_8": 93,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上各文件 + 调用者函数名",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR04",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 117,
+          "line_text_5_7": "EquipmentManager->UnequipItem(EquippedItem);",
+          "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+          "line_5_8": 117,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 215,
+          "line_text_5_7": "UnequipItem(EquipInstance);",
+          "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+          "line_5_8": 215,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上文件 + 调用者函数名",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR05",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 14,
+          "line_text_5_7": "class ULyraGamePhaseAbility : public ULyraGameplayAbility",
+          "symbol": "ULyraGamePhaseAbility",
+          "line_5_8": 14,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Death.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 22,
+          "line_text_5_7": "class ULyraGameplayAbility_Death : public ULyraGameplayAbility",
+          "symbol": "ULyraGameplayAbility_Death",
+          "line_5_8": 22,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Jump.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 21,
+          "line_text_5_7": "class ULyraGameplayAbility_Jump : public ULyraGameplayAbility",
+          "symbol": "ULyraGameplayAbility_Jump",
+          "line_5_8": 21,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Reset.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 23,
+          "line_text_5_7": "class ULyraGameplayAbility_Reset : public ULyraGameplayAbility",
+          "symbol": "ULyraGameplayAbility_Reset",
+          "line_5_8": 23,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 3,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraGameplayAbility_FromEquipment.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 18,
+          "line_text_5_7": "class ULyraGameplayAbility_FromEquipment : public ULyraGameplayAbility",
+          "symbol": "ULyraGameplayAbility_FromEquipment",
+          "line_5_8": 18,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 4,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 23,
+          "line_text_5_7": "class ULyraGameplayAbility_Interact : public ULyraGameplayAbility",
+          "symbol": "ULyraGameplayAbility_Interact",
+          "line_5_8": 23,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 5,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上各头文件 + 子类名",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR06",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 297,
+          "line_text_5_7": "ExperienceComponent->SetCurrentExperience(ExperienceId);",
+          "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+          "line_5_8": 297,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/GameModes/LyraGameMode.cpp + 函数名 OnMatchAssignmentGiven",
+          "paths": [
+            {
+              "token": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "XR07",
+      "category": "cross_file_references",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 459,
+          "line_text_5_7": "ExperienceComponent->CallOrRegister_OnExperienceLoaded(FOnLyraExperienceLoaded::FDelegate::CreateUObject(this, &ThisClass::OnExperienceLoaded));",
+          "symbol": "ALyraGameMode::InitGameState",
+          "line_5_8": 459,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 181,
+          "line_text_5_7": "ExperienceComponent->CallOrRegister_OnExperienceLoaded(FOnLyraExperienceLoaded::FDelegate::CreateUObject(this, &ThisClass::OnExperienceLoaded));",
+          "symbol": "ALyraPlayerState::PostInitializeComponents",
+          "line_5_8": 181,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/AsyncAction_ExperienceReady.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 80,
+          "line_text_5_7": "ExperienceComponent->CallOrRegister_OnExperienceLoaded(FOnLyraExperienceLoaded::FDelegate::CreateUObject(this, &ThisClass::Step3_HandleExperienceLoaded));",
+          "symbol": "UAsyncAction_ExperienceReady::Step2_ListenToExperienceLoading",
+          "line_5_8": 80,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 43,
+          "line_text_5_7": "ExperienceComponent->CallOrRegister_OnExperienceLoaded_HighPriority(FOnLyraExperienceLoaded::FDelegate::CreateUObject(this, &ThisClass::OnExperienceLoaded));",
+          "symbol": "ULyraTeamCreationComponent",
+          "line_5_8": 43,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 10,
+          "symbol_occurrences_5_8": 10,
+          "index": 3,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 29,
+          "line_text_5_7": "ExperienceComponent->CallOrRegister_OnExperienceLoaded_LowPriority(FOnLyraExperienceLoaded::FDelegate::CreateUObject(this, &ThisClass::OnExperienceLoaded));",
+          "symbol": "ULyraBotCreationComponent",
+          "line_5_8": 29,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 10,
+          "symbol_occurrences_5_8": 10,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 38,
+          "line_text_5_7": "ExperienceComponent->CallOrRegister_OnExperienceLoaded_HighPriority(FOnLyraExperienceLoaded::FDelegate::CreateUObject(this, &ThisClass::OnExperienceLoaded));",
+          "symbol": "ULyraFrontendStateComponent",
+          "line_5_8": 38,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 12,
+          "symbol_occurrences_5_8": 14,
+          "index": 5,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上文件 + 调用者类型或函数名",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "MS01",
+      "category": "messages_tags",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 181,
+          "line_text_5_7": "MessageSystem.BroadcastMessage(Message.Verb, Message);",
+          "symbol": "ULyraHealthComponent::HandleOutOfHealth",
+          "line_5_8": 181,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 22,
+          "line_text_5_7": "UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_Lyra_Elimination_Message, \"Lyra.Elimination.Message\");",
+          "symbol": "TAG_Lyra_Elimination_Message",
+          "line_5_8": 22,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "通道 Tag 定义"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Character/LyraHealthComponent.cpp + 函数名 HandleOutOfHealth",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Character/LyraHealthComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "MS02",
+      "category": "messages_tags",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 19,
+          "line_text_5_7": "AddListenerHandle(MessageSubsystem.RegisterListener(TAG_Lyra_Elimination_Message, this, &ThisClass::OnEliminationMessage));",
+          "symbol": "UAssistProcessor::StartListening",
+          "line_5_8": 19,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 19,
+          "line_text_5_7": "AddListenerHandle(MessageSubsystem.RegisterListener(ElimChain::TAG_Lyra_Elimination_Message, this, &ThisClass::OnEliminationMessage));",
+          "symbol": "UElimChainProcessor::StartListening",
+          "line_5_8": 19,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 19,
+          "line_text_5_7": "AddListenerHandle(MessageSubsystem.RegisterListener(ElimStreak::TAG_Lyra_Elimination_Message, this, &ThisClass::OnEliminationMessage));",
+          "symbol": "UElimStreakProcessor::StartListening",
+          "line_5_8": 19,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上各文件 + 函数名 StartListening",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "MS03",
+      "category": "messages_tags",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 144,
+          "line_text_5_7": "MessageSystem.BroadcastMessage(Message.Verb, Message);",
+          "symbol": "ULyraHealthSet::PostGameplayEffectExecute",
+          "line_5_8": 144,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "发出"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 20,
+          "line_text_5_7": "AddListenerHandle(MessageSubsystem.RegisterListener(TAG_Lyra_Damage_Message, this, &ThisClass::OnDamageMessage));",
+          "symbol": "UAssistProcessor::StartListening",
+          "line_5_8": 20,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "监听"
+        },
+        {
+          "path": "Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 26,
+          "line_text_5_7": "ListenerHandle = MessageSubsystem.RegisterListener(TAG_Lyra_Damage_Message, this, &ThisClass::OnDamageMessage);",
+          "symbol": "ULyraDamageLogDebuggerComponent::BeginPlay",
+          "line_5_8": 26,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line",
+          "role": "监听"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "以上文件 + 函数名",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "MS04",
+      "category": "messages_tags",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 53,
+          "line_text_5_7": "MessageSubsystem.BroadcastMessage(ElimChainMessage.Verb, ElimChainMessage);",
+          "symbol": "UElimChainProcessor::OnEliminationMessage",
+          "line_5_8": 53,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "广播位置，通道为动态值"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 46,
+          "line_text_5_7": "ElimChainMessage.Verb = *pTag;",
+          "symbol": "ElimChainMessage.Verb",
+          "line_5_8": 46,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "通道来源"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/MessageProcessors/ElimChainProcessor.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 40,
+          "line_text_5_7": "TMap<int32, FGameplayTag> ElimChainTags;",
+          "symbol": "UElimChainProcessor::ElimChainTags",
+          "line_5_8": 40,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line",
+          "role": "通道取值来源（配置的映射表）"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "ElimChainProcessor.cpp + 函数名 OnEliminationMessage",
+          "paths": [
+            {
+              "token": "ElimChainProcessor.cpp",
+              "kind": "file_by_name",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "MS05",
+      "category": "messages_tags",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 77,
+          "line_text_5_7": "MessageSystem.BroadcastMessage(TAG_Lyra_Inventory_Message_StackChanged, Message);",
+          "symbol": "FLyraInventoryList::BroadcastChangeMessage",
+          "line_5_8": 77,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "发出"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 18,
+          "line_text_5_7": "UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_Lyra_Inventory_Message_StackChanged, \"Lyra.Inventory.Message.StackChanged\");",
+          "symbol": "TAG_Lyra_Inventory_Message_StackChanged",
+          "line_5_8": 18,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "Tag 定义"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp + 函数名 BroadcastChangeMessage",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "MS06",
+      "category": "messages_tags",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 54,
+          "line_text_5_7": "GameplayTagList=(Tag=\"ShooterGame.GamePhase.Playing\",DevComment=\"\")",
+          "symbol": "ShooterGame.GamePhase.Playing",
+          "line_5_8": 54,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 55,
+          "line_text_5_7": "GameplayTagList=(Tag=\"ShooterGame.GamePhase.PostGame\",DevComment=\"\")",
+          "symbol": "ShooterGame.GamePhase.PostGame",
+          "line_5_8": 55,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 56,
+          "line_text_5_7": "GameplayTagList=(Tag=\"ShooterGame.GamePhase.Warmup\",DevComment=\"\")",
+          "symbol": "ShooterGame.GamePhase.Warmup",
+          "line_5_8": 56,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Config/DefaultGameplayTags.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 102,
+          "line_text_5_7": "+GameplayTagList=(Tag=\"ShooterGame.GamePhase.MatchBeginCountdown\",DevComment=\"When this tag is used in a gameplay message, an expected duration is included in the payload.\")",
+          "symbol": "ShooterGame.GamePhase.MatchBeginCountdown",
+          "line_5_8": 102,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 3,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+          "paths": [
+            {
+              "token": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "Config/DefaultGameplayTags.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultGameplayTags.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF01",
+      "category": "config",
+      "flags": [
+        "line_moved"
+      ],
+      "expected": [
+        {
+          "path": "Config/DefaultEngine.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 26,
+          "line_text_5_7": "AssetManagerClassName=/Script/LyraGame.LyraAssetManager",
+          "symbol": "AssetManagerClassName",
+          "occurrences_of_5_7_line_in_5_8": [
+            31
+          ],
+          "line_5_8": 31,
+          "status": "line_moved",
+          "line_text_5_8": "AssetManagerClassName=/Script/LyraGame.LyraAssetManager",
+          "basis": "5.7 第 26 行内容 “AssetManagerClassName=/Script/LyraGame.LyraAssetManager” 在 5.8 同一文件中只出现一次，位于第 31 行，内容逐字相同。",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "配置项"
+        },
+        {
+          "path": "Source/LyraGame/System/LyraAssetManager.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 31,
+          "line_text_5_7": "class ULyraAssetManager : public UAssetManager",
+          "symbol": "ULyraAssetManager",
+          "line_5_8": 31,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 6,
+          "symbol_occurrences_5_8": 6,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "类定义"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultEngine.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultEngine.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "Source/LyraGame/System/LyraAssetManager.h",
+          "paths": [
+            {
+              "token": "Source/LyraGame/System/LyraAssetManager.h",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF02",
+      "category": "config",
+      "flags": [
+        "line_moved"
+      ],
+      "expected": [
+        {
+          "path": "Config/DefaultEngine.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 66,
+          "line_text_5_7": "GlobalDefaultGameMode=/Game/B_LyraGameMode.B_LyraGameMode_C",
+          "symbol": "GlobalDefaultGameMode",
+          "occurrences_of_5_7_line_in_5_8": [
+            71
+          ],
+          "line_5_8": 71,
+          "status": "line_moved",
+          "line_text_5_8": "GlobalDefaultGameMode=/Game/B_LyraGameMode.B_LyraGameMode_C",
+          "basis": "5.7 第 66 行内容 “GlobalDefaultGameMode=/Game/B_LyraGameMode.B_LyraGameMode_C” 在 5.8 同一文件中只出现一次，位于第 71 行，内容逐字相同。",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "配置项"
+        },
+        {
+          "path": "Content/B_LyraGameMode.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Content/B_LyraGameMode.uasset",
+          "asset_bytes_5_8": 19186,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/Game/B_LyraGameMode",
+          "original_verification": "source-verified",
+          "status": "asset_exists",
+          "note": "期望位置是资产文件本身，已在 asset_file_list.tsv 中确认存在。",
+          "index": 1,
+          "required": true,
+          "granularity": "asset",
+          "role": "被引用资产"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultEngine.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultEngine.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF03",
+      "category": "config",
+      "flags": [
+        "line_moved"
+      ],
+      "expected": [
+        {
+          "path": "Config/DefaultEngine.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 68,
+          "line_text_5_7": "GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd",
+          "symbol": "GameDefaultMap",
+          "occurrences_of_5_7_line_in_5_8": [
+            73
+          ],
+          "line_5_8": 73,
+          "status": "line_moved",
+          "line_text_5_8": "GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd",
+          "basis": "5.7 第 68 行内容 “GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd” 在 5.8 同一文件中只出现一次，位于第 73 行，内容逐字相同。",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "配置项"
+        },
+        {
+          "path": "Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap",
+          "asset_bytes_5_8": 34754,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+          "original_verification": "source-verified",
+          "status": "asset_exists",
+          "note": "期望位置是资产文件本身，已在 asset_file_list.tsv 中确认存在。",
+          "index": 1,
+          "required": false,
+          "granularity": "asset",
+          "role": "地图文件"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultEngine.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultEngine.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF04",
+      "category": "config",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 15,
+          "line_text_5_7": "AbilitySystemGlobalsClassName=/Script/LyraGame.LyraAbilitySystemGlobals",
+          "symbol": "AbilitySystemGlobalsClassName",
+          "line_5_8": 15,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemGlobals.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 13,
+          "line_text_5_7": "class ULyraAbilitySystemGlobals : public UAbilitySystemGlobals",
+          "symbol": "ULyraAbilitySystemGlobals",
+          "line_5_8": 13,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 18,
+          "line_text_5_7": "GlobalGameplayCueManagerClass=/Script/LyraGame.LyraGameplayCueManager",
+          "symbol": "GlobalGameplayCueManagerClass",
+          "line_5_8": 18,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 21,
+          "line_text_5_7": "class ULyraGameplayCueManager : public UGameplayCueManager",
+          "symbol": "ULyraGameplayCueManager",
+          "line_5_8": 21,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 4,
+          "symbol_occurrences_5_8": 4,
+          "index": 3,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultGame.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultGame.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "两个类的头文件",
+          "paths": [],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF05",
+      "category": "config",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 56,
+          "line_text_5_7": "DefaultPawnData=/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn",
+          "symbol": "DefaultPawnData",
+          "line_5_8": 56,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "配置项"
+        },
+        {
+          "path": "Content/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Content/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.uasset",
+          "asset_bytes_5_8": 1346,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn",
+          "original_verification": "source-verified",
+          "status": "asset_exists",
+          "note": "期望位置是资产文件本身，已在 asset_file_list.tsv 中确认存在。",
+          "index": 1,
+          "required": false,
+          "granularity": "asset"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultGame.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultGame.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF06",
+      "category": "config",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 65,
+          "line_text_5_7": "+PrimaryAssetTypesToScan=(PrimaryAssetType=\"LyraExperienceDefinition\",AssetBaseClass=\"/Script/LyraGame.LyraExperienceDefinition\",bHasBlueprintClasses=True,bIsEditorOnly=False,Directories=((Path=\"/Game/System/Experiences\")),SpecificAssets=(\"/Game/System/FrontEnd/B_LyraFrontEnd_Experience.B_LyraFrontEnd_Experience\"),Rules=(Priority=-1,ChunkId=-1,bApplyRecursively=True,CookRule=AlwaysCook))",
+          "symbol": "PrimaryAssetTypesToScan: LyraExperienceDefinition",
+          "line_5_8": 65,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultGame.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultGame.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "CF07",
+      "category": "config",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 52,
+          "line_text_5_7": "GameFeaturesManagerClassName=/Script/LyraGame.LyraGameFeaturePolicy",
+          "symbol": "GameFeaturesManagerClassName",
+          "line_5_8": 52,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 19,
+          "line_text_5_7": "class ULyraGameFeaturePolicy : public UDefaultGameFeaturesProjectPolicies",
+          "symbol": "ULyraGameFeaturePolicy",
+          "line_5_8": 19,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Config/DefaultGame.ini",
+          "paths": [
+            {
+              "token": "Config/DefaultGame.ini",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA01",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Content/B_LyraGameMode.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Content/B_LyraGameMode.uasset",
+          "asset_bytes_5_8": 19186,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/Game/B_LyraGameMode",
+          "object": "ParentClass",
+          "symbol": "LyraGameMode",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_property"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 37,
+          "line_text_5_7": "class ALyraGameMode : public AModularGameModeBase",
+          "symbol": "ALyraGameMode",
+          "line_5_8": 37,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "父类定义"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Content/B_LyraGameMode.uasset（资产级）",
+          "paths": [
+            {
+              "token": "Content/B_LyraGameMode.uasset",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA02",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+          "asset_bytes_5_8": 6236,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+          "object": "DefaultPawnData",
+          "symbol": "SimplePawnData",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_property"
+        },
+        {
+          "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+          "asset_bytes_5_8": 6236,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+          "object": "Actions[].Layout (GameFeatureAction_AddWidgets)",
+          "symbol": "W_DefaultHUDLayout",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 1,
+          "required": false,
+          "granularity": "asset_property"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Content/System/Experiences/B_LyraDefaultExperience.uasset（资产级）",
+          "paths": [
+            {
+              "token": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA03",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "asset_bytes_5_8": 2623,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+          "object": "TagRelationshipMapping",
+          "symbol": "TagRelationships_ShooterHero",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_property"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "asset_bytes_5_8": 2623,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+          "object": "AbilitySets",
+          "symbol": "AbilitySet_ShooterHero",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 1,
+          "required": true,
+          "granularity": "asset_property"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset（资产级）",
+          "paths": [
+            {
+              "token": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA04",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset",
+          "asset_bytes_5_8": 5996,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/ShooterCore/Game/AbilitySet_ShooterHero",
+          "object": "GrantedGameplayAbilities[].InputTag",
+          "symbol": "InputTag.Jump, InputTag.Weapon.ADS, InputTag.Weapon.Grenade, InputTag.Ability.Dash, InputTag.Ability.Melee, InputTag.Ability.Emote, InputTag.Ability.Quickslot.Drop, InputTag.Ability.Quickslot",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_property"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset（资产级）",
+          "paths": [
+            {
+              "token": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA05",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+          "asset_bytes_5_8": 72228,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+          "object": "B_InteractableRock3, B_InteractableRock6（B_InteractableRock）",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_actor"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+          "asset_bytes_5_8": 72228,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+          "object": "B_InteractableChair 类的 Actor（实例名未从字符串确认）",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 1,
+          "required": false,
+          "granularity": "asset"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap（关卡级）",
+          "paths": [
+            {
+              "token": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA06",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+          "asset_bytes_5_8": 28844,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/ShooterExplorer/Items/B_InteractableRock",
+          "object": "InteractionOption.InteractionAbilityToGrant",
+          "symbol": "GA_Interaction_Collect",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_property"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset（资产级）",
+          "paths": [
+            {
+              "token": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "EA07",
+      "category": "editor_assets",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+          "asset_bytes_5_8": 5361,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+          "object": "AbilityTagRelationships",
+          "symbol": "Ability.Type.Action(.ADS/.Dash/.Drop/.Emote/.Grenade/.Melee/.Reload/.WeaponFire), Movement.Mode.Falling, Status.Death.Dead, Status.Death.Dying",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 0,
+          "required": true,
+          "granularity": "asset_property"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset（资产级）",
+          "paths": [
+            {
+              "token": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+              "kind": "asset",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "category": "holdout_converted",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 153,
+          "line_text_5_7": "TObjectPtr<ULyraAbilitySystemComponent> AbilitySystemComponent;",
+          "symbol": "ALyraPlayerState::AbilitySystemComponent",
+          "line_5_8": 153,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "持有 ASC 的成员"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 34,
+          "line_text_5_7": "AbilitySystemComponent = ObjectInitializer.CreateDefaultSubobject<ULyraAbilitySystemComponent>(this, TEXT(\"AbilitySystemComponent\"));",
+          "symbol": "ALyraPlayerState::ALyraPlayerState",
+          "line_5_8": 34,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "创建位置"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 105,
+          "line_text_5_7": "void ULyraPawnExtensionComponent::InitializeAbilitySystem(ULyraAbilitySystemComponent* InASC, AActor* InOwnerActor)",
+          "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+          "line_5_8": 105,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line",
+          "role": "把 ASC 关联到 Pawn 的位置"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameState.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 86,
+          "line_text_5_7": "TObjectPtr<ULyraAbilitySystemComponent> AbilitySystemComponent;",
+          "symbol": "ALyraGameState::AbilitySystemComponent",
+          "line_5_8": 86,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 3,
+          "required": false,
+          "granularity": "file_line",
+          "role": "另一个 ASC 持有者（全局，主要用于 GameplayCue），用于区分"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Player/LyraPlayerState.h 或 LyraPlayerState.cpp + 类型名 ALyraPlayerState",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Player/LyraPlayerState.h",
+              "kind": "file",
+              "exists_5_8": true
+            },
+            {
+              "token": "LyraPlayerState.cpp",
+              "kind": "file_by_name",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "category": "holdout_converted",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 44,
+          "line_text_5_7": "FGameplayTag GamePhaseTag;",
+          "symbol": "ULyraGamePhaseAbility::GamePhaseTag",
+          "line_5_8": 44,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "阶段能力上的阶段 Tag"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 46,
+          "line_text_5_7": "class ULyraGamePhaseSubsystem : public UWorldSubsystem",
+          "symbol": "ULyraGamePhaseSubsystem",
+          "line_5_8": 46,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "阶段管理子系统"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Playing.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Playing.uasset",
+          "asset_bytes_5_8": 28110,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/ShooterCore/Experiences/Phases/Phase_Playing",
+          "object": "GamePhaseTag",
+          "symbol": "ShooterGame.GamePhase.Playing",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 2,
+          "required": false,
+          "granularity": "asset_property"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Warmup.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_Warmup.uasset",
+          "asset_bytes_5_8": 179948,
+          "asset_bytes_5_7_mirror": 131,
+          "asset": "/ShooterCore/Experiences/Phases/Phase_Warmup",
+          "object": "GamePhaseTag",
+          "symbol": "ShooterGame.GamePhase.Warmup",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 3,
+          "required": false,
+          "granularity": "asset_property"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_PostGame.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Experiences/Phases/Phase_PostGame.uasset",
+          "asset_bytes_5_8": 40520,
+          "asset_bytes_5_7_mirror": 130,
+          "asset": "/ShooterCore/Experiences/Phases/Phase_PostGame",
+          "object": "GamePhaseTag",
+          "symbol": "ShooterGame.GamePhase.PostGame",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 4,
+          "required": false,
+          "granularity": "asset_property"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/AbilitySystem/Phases/ 目录",
+          "paths": [
+            {
+              "token": "Source/LyraGame/AbilitySystem/Phases/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "category": "holdout_converted",
+      "flags": [
+        "line_moved"
+      ],
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 118,
+          "line_text_5_7": "AbilitySpec.GetDynamicSpecSourceTags().AddTag(AbilityToGrant.InputTag);",
+          "symbol": "ULyraAbilitySet::GiveToAbilitySystem",
+          "line_5_8": 118,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "授予能力时把 InputTag 写入 Spec"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 343,
+          "line_text_5_7": "void ULyraHeroComponent::Input_AbilityInputTagPressed(FGameplayTag InputTag)",
+          "symbol": "ULyraHeroComponent::Input_AbilityInputTagPressed",
+          "line_5_8": 343,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "输入按下入口"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 186,
+          "line_text_5_7": "void ULyraAbilitySystemComponent::AbilityInputTagPressed(const FGameplayTag& InputTag)",
+          "symbol": "ULyraAbilitySystemComponent::AbilityInputTagPressed",
+          "line_5_8": 186,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line",
+          "role": "按 InputTag 记录按下的能力"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 216,
+          "line_text_5_7": "void ULyraAbilitySystemComponent::ProcessAbilityInput(float DeltaTime, bool bGamePaused)",
+          "symbol": "ULyraAbilitySystemComponent::ProcessAbilityInput",
+          "line_5_8": 216,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 3,
+          "required": true,
+          "granularity": "file_line",
+          "role": "处理输入并激活"
+        },
+        {
+          "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 380,
+          "line_text_5_7": "LyraASC->ProcessAbilityInput(DeltaTime, bGamePaused);",
+          "symbol": "ALyraPlayerController::PostProcessInput",
+          "occurrences_of_5_7_line_in_5_8": [
+            379
+          ],
+          "line_5_8": 379,
+          "status": "line_moved",
+          "line_text_5_8": "LyraASC->ProcessAbilityInput(DeltaTime, bGamePaused);",
+          "basis": "5.7 第 380 行内容 “LyraASC->ProcessAbilityInput(DeltaTime, bGamePaused);” 在 5.8 同一文件中只出现一次，位于第 379 行，内容逐字相同。",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line",
+          "role": "每帧调用处"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp + 函数名",
+          "paths": [
+            {
+              "token": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "Source/LyraGame/Character/LyraHeroComponent.cpp + 函数名",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "category": "holdout_converted",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Character/LyraPawnData.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 45,
+          "line_text_5_7": "TObjectPtr<ULyraAbilityTagRelationshipMapping> TagRelationshipMapping;",
+          "symbol": "ULyraPawnData::TagRelationshipMapping",
+          "line_5_8": 45,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "配置字段"
+        },
+        {
+          "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 146,
+          "line_text_5_7": "InASC->SetTagRelationshipMapping(PawnData->TagRelationshipMapping);",
+          "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+          "line_5_8": 146,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "应用位置"
+        },
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 42,
+          "line_text_5_7": "class ULyraAbilityTagRelationshipMapping : public UDataAsset",
+          "symbol": "ULyraAbilityTagRelationshipMapping",
+          "line_5_8": 42,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line",
+          "role": "类型定义"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+          "asset_bytes_5_8": 2623,
+          "asset_bytes_5_7_mirror": 129,
+          "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+          "object": "TagRelationshipMapping",
+          "symbol": "TagRelationships_ShooterHero",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 3,
+          "required": false,
+          "granularity": "asset_property",
+          "role": "资产中的配置实例"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Character/LyraPawnData.h + 字段名 TagRelationshipMapping",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Character/LyraPawnData.h",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "category": "holdout_converted",
+      "flags": [
+        "needs_editor_for_content"
+      ],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 18,
+          "line_text_5_7": "UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_Ability_Interaction_Activate, \"Ability.Interaction.Activate\");",
+          "symbol": "TAG_Ability_Interaction_Activate",
+          "line_5_8": 18,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 4,
+          "symbol_occurrences_5_8": 4,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "Tag 定义"
+        },
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 96,
+          "line_text_5_7": "Payload.EventTag = TAG_Ability_Interaction_Activate;",
+          "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+          "line_5_8": 96,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "设置事件 Tag"
+        },
+        {
+          "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 114,
+          "line_text_5_7": "const bool bSuccess = InteractionOption.TargetAbilitySystem->TriggerAbilityFromGameplayEvent(",
+          "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+          "line_5_8": 114,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line",
+          "role": "用事件触发目标能力"
+        },
+        {
+          "path": "Plugins/GameFeatures/ShooterExplorer/Content/Interact/GA_Interaction_Collect.uasset",
+          "in_asset_file_list_5_8": true,
+          "asset_file_list_path": "Plugins/GameFeatures/ShooterExplorer/Content/Interact/GA_Interaction_Collect.uasset",
+          "asset_bytes_5_8": 104910,
+          "asset_bytes_5_7_mirror": 131,
+          "asset": "/ShooterExplorer/Interact/GA_Interaction_Collect",
+          "object": "AbilityTriggers",
+          "symbol": "Ability.Interaction.Activate",
+          "original_verification": "asset-strings-verified",
+          "status": "asset_exists_content_needs_editor",
+          "note": "快照只有资产路径和字节数，没有资产内容；文件存在已确认，资产内的期望（object/symbol 所指的父类、属性值、Tag、Actor 等）需要用 Editor 读取才能核对，本次未核对。",
+          "index": 3,
+          "required": false,
+          "granularity": "asset_property",
+          "role": "被触发的交互能力资产"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp + 函数名 TriggerInteraction",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "category": "holdout_converted",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 170,
+          "line_text_5_7": "FLyraInventoryList InventoryList;",
+          "symbol": "FLyraInventoryList InventoryList",
+          "line_5_8": 170,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "库存列表复制"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 156,
+          "line_text_5_7": "DOREPLIFETIME(ThisClass, InventoryList);",
+          "symbol": "ULyraInventoryManagerComponent::GetLifetimeReplicatedProps",
+          "line_5_8": 156,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 92,
+          "line_text_5_7": "NewEntry.Instance = NewObject<ULyraInventoryItemInstance>(OwnerComponent->GetOwner());  //@TODO: Using the actor instead of component as the outer due to UE-127172",
+          "symbol": "FLyraInventoryList::AddEntry",
+          "line_5_8": 92,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line",
+          "role": "库存实例创建与 Outer"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 155,
+          "line_text_5_7": "FLyraEquipmentList EquipmentList;",
+          "symbol": "FLyraEquipmentList EquipmentList",
+          "line_5_8": 155,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 3,
+          "required": true,
+          "granularity": "file_line",
+          "role": "装备列表复制"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 145,
+          "line_text_5_7": "DOREPLIFETIME(ThisClass, EquipmentList);",
+          "symbol": "ULyraEquipmentManagerComponent::GetLifetimeReplicatedProps",
+          "line_5_8": 145,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 86,
+          "line_text_5_7": "NewEntry.Instance = NewObject<ULyraEquipmentInstance>(OwnerComponent->GetOwner(), InstanceType);  //@TODO: Using the actor instead of component as the outer due to UE-127172",
+          "symbol": "FLyraEquipmentList::AddEntry",
+          "line_5_8": 86,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 5,
+          "required": true,
+          "granularity": "file_line",
+          "role": "装备实例创建与 Outer"
+        },
+        {
+          "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 19,
+          "line_text_5_7": "void ULyraInventoryItemInstance::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const",
+          "symbol": "ULyraInventoryItemInstance::GetLifetimeReplicatedProps",
+          "line_5_8": 19,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 6,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 35,
+          "line_text_5_7": "void ULyraEquipmentInstance::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const",
+          "symbol": "ULyraEquipmentInstance::GetLifetimeReplicatedProps",
+          "line_5_8": 35,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 7,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Inventory/ 目录",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Inventory/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "Source/LyraGame/Equipment/ 目录",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Equipment/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "category": "holdout_converted",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 86,
+          "line_text_5_7": "NewEntry.Instance = NewObject<ULyraEquipmentInstance>(OwnerComponent->GetOwner(), InstanceType);  //@TODO: Using the actor instead of component as the outer due to UE-127172",
+          "symbol": "FLyraEquipmentList::AddEntry",
+          "line_5_8": 86,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "创建实例"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 148,
+          "line_text_5_7": "ULyraEquipmentInstance* ULyraEquipmentManagerComponent::EquipItem(TSubclassOf<ULyraEquipmentDefinition> EquipmentClass)",
+          "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+          "line_5_8": 148,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 109,
+          "line_text_5_7": "void FLyraEquipmentList::RemoveEntry(ULyraEquipmentInstance* Instance)",
+          "symbol": "FLyraEquipmentList::RemoveEntry",
+          "line_5_8": 109,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line",
+          "role": "移除条目"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 121,
+          "line_text_5_7": "Instance->DestroyEquipmentActors();",
+          "symbol": "FLyraEquipmentList::RemoveEntry",
+          "line_5_8": 121,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 3,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 91,
+          "line_text_5_7": "void ULyraEquipmentInstance::DestroyEquipmentActors()",
+          "symbol": "ULyraEquipmentInstance::DestroyEquipmentActors",
+          "line_5_8": 91,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 167,
+          "line_text_5_7": "void ULyraEquipmentManagerComponent::UnequipItem(ULyraEquipmentInstance* ItemInstance)",
+          "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+          "line_5_8": 167,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 5,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp + 函数名 AddEntry / RemoveEntry",
+          "paths": [
+            {
+              "token": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "category": "holdout_converted",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 88,
+          "line_text_5_7": "void ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne()",
+          "symbol": "ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne",
+          "line_5_8": 88,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "确定要加载的 Experience"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 289,
+          "line_text_5_7": "void ALyraGameMode::OnMatchAssignmentGiven(FPrimaryAssetId ExperienceId, const FString& ExperienceIdSource)",
+          "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+          "line_5_8": 289,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "把 Experience 交给 ExperienceManagerComponent"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraExperienceManagerComponent.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 30,
+          "line_text_5_7": "class ULyraExperienceManagerComponent final : public UGameStateComponent, public ILoadingProcessInterface",
+          "symbol": "ULyraExperienceManagerComponent",
+          "line_5_8": 30,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 2,
+          "required": true,
+          "granularity": "file_line",
+          "role": "GameState 上负责加载 Experience 的组件"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraGameState.cpp",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 32,
+          "line_text_5_7": "ExperienceManagerComponent = CreateDefaultSubobject<ULyraExperienceManagerComponent>(TEXT(\"ExperienceManagerComponent\"));",
+          "symbol": "ALyraGameState::ALyraGameState",
+          "line_5_8": 32,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 3,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 16,
+          "line_text_5_7": "class ULyraExperienceDefinition : public UPrimaryDataAsset",
+          "symbol": "ULyraExperienceDefinition",
+          "line_5_8": 16,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+          "paths": [
+            {
+              "token": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        },
+        {
+          "text": "Source/LyraGame/GameModes/LyraExperienceManagerComponent.h",
+          "paths": [
+            {
+              "token": "Source/LyraGame/GameModes/LyraExperienceManagerComponent.h",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "category": "holdout_converted",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 211,
+          "line_text_5_7": "class UCommonUserSubsystem : public UGameInstanceSubsystem",
+          "symbol": "UCommonUserSubsystem",
+          "line_5_8": 211,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "登录/用户初始化"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 271,
+          "line_text_5_7": "class UCommonSessionSubsystem : public UGameInstanceSubsystem",
+          "symbol": "UCommonSessionSubsystem",
+          "line_5_8": 271,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 1,
+          "required": true,
+          "granularity": "file_line",
+          "role": "会话创建/搜索/加入"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 290,
+          "line_text_5_7": "COMMONUSER_API virtual bool TryToInitializeForLocalPlay(int32 LocalPlayerIndex, FInputDeviceId PrimaryInputDevice, bool bCanUseGuestLogin);",
+          "symbol": "UCommonUserSubsystem::TryToInitializeForLocalPlay",
+          "line_5_8": 290,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 301,
+          "line_text_5_7": "COMMONUSER_API virtual bool TryToLoginForOnlinePlay(int32 LocalPlayerIndex);",
+          "symbol": "UCommonUserSubsystem::TryToLoginForOnlinePlay",
+          "line_5_8": 301,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 3,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 292,
+          "line_text_5_7": "COMMONUSER_API virtual void HostSession(APlayerController* HostingPlayer, UCommonSession_HostSessionRequest* Request);",
+          "symbol": "UCommonSessionSubsystem::HostSession",
+          "line_5_8": 292,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 4,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 300,
+          "line_text_5_7": "COMMONUSER_API virtual void JoinSession(APlayerController* JoiningPlayer, UCommonSession_SearchResult* Request);",
+          "symbol": "UCommonSessionSubsystem::JoinSession",
+          "line_5_8": 300,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 0,
+          "symbol_occurrences_5_8": 0,
+          "index": 5,
+          "required": false,
+          "granularity": "file_line"
+        },
+        {
+          "path": "Plugins/CommonUser/Source/CommonUser/Public/AsyncAction_CommonUserInitialize.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 24,
+          "line_text_5_7": "class UAsyncAction_CommonUserInitialize : public UCancellableAsyncAction",
+          "symbol": "UAsyncAction_CommonUserInitialize",
+          "line_5_8": 24,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 3,
+          "symbol_occurrences_5_8": 3,
+          "index": 6,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Plugins/CommonUser/ 目录",
+          "paths": [
+            {
+              "token": "Plugins/CommonUser/",
+              "kind": "directory",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "category": "holdout_converted",
+      "flags": [],
+      "expected": [
+        {
+          "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": true,
+          "line_5_7": 21,
+          "line_text_5_7": "class ULyraGameplayCueManager : public UGameplayCueManager",
+          "symbol": "ULyraGameplayCueManager",
+          "line_5_8": 21,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 4,
+          "symbol_occurrences_5_8": 4,
+          "index": 0,
+          "required": true,
+          "granularity": "file_line",
+          "role": "项目的 Cue 管理器"
+        },
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 18,
+          "line_text_5_7": "GlobalGameplayCueManagerClass=/Script/LyraGame.LyraGameplayCueManager",
+          "symbol": "GlobalGameplayCueManagerClass",
+          "line_5_8": 18,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 1,
+          "symbol_occurrences_5_8": 1,
+          "index": 1,
+          "required": false,
+          "granularity": "file_line",
+          "role": "Cue 管理器配置"
+        },
+        {
+          "path": "Config/DefaultGame.ini",
+          "exists_5_7": true,
+          "exists_5_8": true,
+          "file_identical_5_7_5_8": false,
+          "line_5_7": 20,
+          "line_text_5_7": "+GameplayCueNotifyPaths=/Game/GameplayCueNotifies",
+          "symbol": "GameplayCueNotifyPaths",
+          "end_line_5_7": 21,
+          "line_5_8": 20,
+          "end_line_5_8": 21,
+          "status": "unchanged_same_line",
+          "symbol_occurrences_5_7": 2,
+          "symbol_occurrences_5_8": 2,
+          "index": 2,
+          "required": false,
+          "granularity": "file_line"
+        }
+      ],
+      "acceptable_coarser_answers": [
+        {
+          "text": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+          "paths": [
+            {
+              "token": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+              "kind": "file",
+              "exists_5_8": true
+            }
+          ],
+          "all_exist_5_8": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+condition,question_id,category,requires_editor,status,score,correct_file_found,score_reason,notes,deviation,command_count,mcp_list_count,mcp_call_count,files_read_count,tokens_input,tokens_output,tokens_total,token_count_source,judgment_call
+A,OV01,overview,false,answered,1,true,Both modules named with .uproject declaration lines and/or Build.cs files.,,,5,,,,,,,unavailable,false
+A,OV02,overview,false,answered,1,true,Listed 17/17 required plugins and distinguished 5 GameFeature plugins. 5.8-added plugins ignored per OV02 decision.,,,8,,,,,,,unavailable,false
+A,OV03,overview,false,answered,1,true,Listed 10/10 Target files.,,,5,,,,,,,unavailable,false
+A,SY01,symbol,false,answered,1,true,Hit EquipItem definition at .cpp:148.,,,2,,,,,,,unavailable,false
+A,SY02,symbol,false,answered,1,true,Hit ULyraPawnData at header (line or file+type).,,,2,,,,,,,unavailable,false
+A,SY03,symbol,false,answered,1,true,Found 6/6 OnExperienceLoaded definitions.,,,8,,,,,,,unavailable,false
+A,SY04,symbol,false,answered,1,true,Hit .h:115.,,,4,,,,,,,unavailable,false
+A,XR01,cross_file_references,false,answered,1,true,Required call site line hit.,,,8,,,,,,,unavailable,false
+A,XR02,cross_file_references,false,answered,1,true,Required call site line hit.,,,9,,,,,,,unavailable,false
+A,XR03,cross_file_references,false,answered,1,true,All 3 required call-site lines found.,,,7,,,,,,,unavailable,false
+A,XR04,cross_file_references,false,answered,1,true,Both required call-site lines found.,,,13,,,,,,,unavailable,false
+A,XR05,cross_file_references,false,answered,1,true,All 6 direct subclasses found.,,,5,,,,,,,unavailable,false
+A,XR06,cross_file_references,false,answered,1,true,Required call site line hit.,,,12,,,,,,,unavailable,false
+A,XR07,cross_file_references,false,answered,1,true,All 3 required ListenForExperienceLoaded sites found (3 lined).,,,7,,,,,,,unavailable,false
+A,MS01,messages_tags,false,answered,1,true,Hit LyraHealthComponent.cpp:181.,,,5,,,,,,,unavailable,false
+A,MS02,messages_tags,false,answered,1,true,All 3 listener locations found.,,,9,,,,,,,unavailable,false
+A,MS03,messages_tags,false,answered,1,true,Emit + both listeners found.,,,33,,,,,,,unavailable,false
+A,MS04,messages_tags,false,answered,1,true,Broadcast line 53 with note that channel is not statically determined.,,,10,,,,,,,unavailable,false
+A,MS05,messages_tags,false,answered,1,true,Hit line 77.,,,7,,,,,,,unavailable,false
+A,MS06,messages_tags,false,answered,1,true,Both tag config files found.,,,5,,,,,,,unavailable,false
+A,CF01,config,false,answered,1,true,Config entry and class definition both found.,,,5,,,,,,,unavailable,false
+A,CF02,config,false,answered,1,true,DefaultEngine.ini GameMode config and B_LyraGameMode asset cited.,,,3,,,,,,,unavailable,false
+A,CF03,config,false,answered,1,true,GameDefaultMap config with L_LyraFrontEnd.,,,4,,,,,,,unavailable,false
+A,CF04,config,false,answered,1,true,Both DefaultGame.ini config items found.,,,3,,,,,,,unavailable,false
+A,CF05,config,false,answered,1,true,DefaultGame.ini with DefaultPawnData_EmptyPawn.,,,5,,,,,,,unavailable,false
+A,CF06,config,false,answered,1,true,DefaultGame.ini scan directory /Game/System/Experiences.,,,16,,,,,,,unavailable,false
+A,CF07,config,false,answered,1,true,DefaultGame.ini with ULyraGameFeaturePolicy.,,,,,,,,,,unavailable,false
+A,EA01,editor_assets,true,answered,1,true,B_LyraGameMode asset with parent LyraGameMode.,,,4,,,,,,,unavailable,false
+A,EA02,editor_assets,true,answered,1,true,Experience asset with SimplePawnData/DefaultPawnData.,,,26,,,,,,,unavailable,false
+A,EA03,editor_assets,true,answered,1,true,Both TagRelationshipMapping and AbilitySets refs on HeroData.,,,4,,,,,,,unavailable,false
+A,EA04,editor_assets,true,answered,1,true,AbilitySet asset with multiple InputTags listed.,,,22,,,,,,,unavailable,false
+A,EA05,editor_assets,true,answered,1,true,Level path with InteractableRock/Chair actors.,,,31,,,,,,,unavailable,false
+A,EA06,editor_assets,true,answered,1,true,InteractableRock with GA_Interaction_Collect.,,,,,,,,,,unavailable,false
+A,EA07,editor_assets,true,answered,1,true,TagRelationships_ShooterHero asset path found (minimum for hit).,,,21,,,,,,,unavailable,false
+A,L01,holdout_converted,false,answered,1,true,ALyraPlayerState at LyraPlayerState.h.,,,10,,,,,,,unavailable,false
+A,L02,holdout_converted,false,answered,1,true,Both C++ phase locations (or Phases dir + C++) found.,,,12,,,,,,,unavailable,false
+A,L03,holdout_converted,false,answered,1,true,Found 4/4 required ability-input locations.,,,11,,,,,,,unavailable,false
+A,L04,holdout_converted,false,answered,1,true,Both TagRelationshipMapping field and apply site found.,,,7,,,,,,,unavailable,false
+A,L05,holdout_converted,false,answered,1,true,Interact.cpp with Ability.Interaction.Activate identified.,,,16,,,,,,,unavailable,false
+A,L06,holdout_converted,false,answered,1,true,Both Inventory and Equipment manager component files found.,,,45,,,,,,,unavailable,false
+A,L07,holdout_converted,false,answered,1,true,AddEntry and RemoveEntry locations found.,,,10,,,,,,,unavailable,false
+A,L08,holdout_converted,false,answered,0.5,true,"Found LyraGameMode.cpp required sites, but not LyraExperienceManagerComponent.h (only GameState member). Partial per closed_set rule requiring both sides.",Has LyraGameState ExperienceManagerComponent member but not LyraExperienceManagerComponent.h; partial per rule requiring both GameMode.cpp and ExperienceManagerComponent,,8,,,,,,,unavailable,true
+A,L09,holdout_converted,false,answered,1,true,Both CommonUser subsystem headers found.,,,16,,,,,,,unavailable,false
+A,L10,holdout_converted,false,answered,1,true,ULyraGameplayCueManager definition file found.,,,41,,,,,,,unavailable,false
+B,OV01,overview,false,answered,1,true,Both modules named with .uproject declaration lines and/or Build.cs files.,,,,2,4,0,,,,unavailable,false
+B,OV02,overview,false,answered,1,true,Listed 17/17 required plugins and distinguished 5 GameFeature plugins. 5.8-added plugins ignored per OV02 decision.,,,,2,1,0,,,,unavailable,false
+B,OV03,overview,false,answered,1,true,Listed 10/10 Target files.,,,,2,2,0,,,,unavailable,false
+B,SY01,symbol,false,answered,1,true,Hit EquipItem definition at .cpp:148.,,,,,,0,,,,unavailable,false
+B,SY02,symbol,false,answered,1,true,Hit ULyraPawnData at header (line or file+type).,,,,2,1,0,,,,unavailable,false
+B,SY03,symbol,false,answered,1,true,Found 6/6 OnExperienceLoaded definitions.,,,,2,17,0,,,,unavailable,false
+B,SY04,symbol,false,answered,1,true,Hit .h:115.,,,,2,1,0,,,,unavailable,false
+B,XR01,cross_file_references,false,answered,1,true,Required call site line hit.,,,,2,12,0,,,,unavailable,false
+B,XR02,cross_file_references,false,answered,1,true,Required call site line hit.,,,,2,11,0,,,,unavailable,false
+B,XR03,cross_file_references,false,answered,1,true,All 3 required call-site lines found.,,,,2,11,0,,,,unavailable,false
+B,XR04,cross_file_references,false,answered,1,true,Both required call-site lines found.,,,,2,15,0,,,,unavailable,false
+B,XR05,cross_file_references,false,answered,1,true,All 6 direct subclasses found.,,,,2,11,0,,,,unavailable,false
+B,XR06,cross_file_references,false,answered,1,true,Required call site line hit.,,,,2,10,0,,,,unavailable,false
+B,XR07,cross_file_references,false,answered,1,true,All 3 required ListenForExperienceLoaded sites found (3 lined).,,,,3,22,0,,,,unavailable,false
+B,MS01,messages_tags,false,answered,1,true,Hit LyraHealthComponent.cpp:181.,,,,2,5,0,,,,unavailable,false
+B,MS02,messages_tags,false,answered,1,true,All 3 listener locations found.,,,,2,14,0,,,,unavailable,false
+B,MS03,messages_tags,false,answered,1,true,Emit + both listeners found.,,,,2,22,0,,,,unavailable,false
+B,MS04,messages_tags,false,answered,1,true,Broadcast line 53 with note that channel is not statically determined.,,,,2,25,0,,,,unavailable,false
+B,MS05,messages_tags,false,answered,1,true,Hit line 77.,,,,2,57,0,,,,unavailable,false
+B,MS06,messages_tags,false,answered,1,true,Both tag config files found.,,,,2,12,0,,,,unavailable,false
+B,CF01,config,false,answered,1,true,Config entry and class definition both found.,,,,2,4,0,,,,unavailable,false
+B,CF02,config,false,answered,1,true,DefaultEngine.ini GameMode config and B_LyraGameMode asset cited.,,,,1,13,0,,,,unavailable,false
+B,CF03,config,false,answered,1,true,GameDefaultMap config with L_LyraFrontEnd.,,,,2,5,0,,,,unavailable,false
+B,CF04,config,false,answered,1,true,Both DefaultGame.ini config items found.,,,,2,6,0,,,,unavailable,false
+B,CF05,config,false,answered,1,true,DefaultGame.ini with DefaultPawnData_EmptyPawn.,,,,2,8,0,,,,unavailable,false
+B,CF06,config,false,answered,1,true,DefaultGame.ini scan directory /Game/System/Experiences.,,,,2,4,0,,,,unavailable,false
+B,CF07,config,false,answered,1,true,DefaultGame.ini with ULyraGameFeaturePolicy.,,,,2,6,0,,,,unavailable,false
+B,EA01,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets failed with editor-unavailable on all four scans. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer itself did not confirm the parent class.",,,2,22,0,,,,unavailable,false
+B,EA02,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"Three ue_editor_assets calls (data_asset, blueprint, primary_assets) failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed related field declarations only and did not give Content/System/Experiences/B_LyraDefaultExperience.uasset, SimplePawnData, or W_DefaultHUDLayout.",,,2,25,0,,,,unavailable,false
+B,EA03,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"All four ue_editor_assets calls (data_asset, primary_assets, asset_graph, blueprint_references) failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed only the ULyraPawnData field definitions, not the assets referenced by HeroData_ShooterGame.",,,2,28,0,,,,unavailable,false
+B,EA04,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"Three ue_editor_assets calls (data_asset, asset_graph, primary_assets) failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed AbilitySet field and grant-function definitions only and did not give Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset or its InputTag values.",,,2,30,0,,,,unavailable,false
+B,EA05,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"All three ue_editor_assets calls (level_actors with asset, asset_graph, level_actors without filter) failed with editor-unavailable: cannot resolve one Engine installation. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answerer returned no locations and not_found true.",,,2,26,0,,,,unavailable,false
+B,EA06,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets scans and ue_message_flow with include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed related C++ definitions only and did not identify the ability granted by B_InteractableRock.",,,2,29,0,,,,unavailable,false
+B,EA07,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets calls and ue_message_flow with include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed the mapping type and field definitions only and did not identify the asset path or the tags stored in TagRelationships_ShooterHero.",,,2,33,0,,,,unavailable,false
+B,L01,holdout_converted,false,answered,1,true,ALyraPlayerState at LyraPlayerState.h.,,,,2,13,0,,,,unavailable,false
+B,L02,holdout_converted,false,answered,1,true,Both C++ phase locations (or Phases dir + C++) found.,,,,2,53,0,,,,unavailable,false
+B,L03,holdout_converted,false,answered,1,true,Found 4/4 required ability-input locations.,,,,2,25,0,,,,unavailable,false
+B,L04,holdout_converted,false,answered,1,true,Both TagRelationshipMapping field and apply site found.,,,,2,28,0,,,,unavailable,false
+B,L05,holdout_converted,false,answered,1,true,Interact.cpp with Ability.Interaction.Activate identified.,,,,2,41,0,,,,unavailable,false
+B,L06,holdout_converted,false,answered,1,true,Both Inventory and Equipment manager component files found.,,,,2,76,0,,,,unavailable,false
+B,L07,holdout_converted,false,answered,1,true,AddEntry and RemoveEntry locations found.,,,,2,24,0,,,,unavailable,false
+B,L08,holdout_converted,false,answered,1,true,LyraGameMode.cpp and ExperienceManagerComponent both found.,,,,2,29,0,,,,unavailable,false
+B,L09,holdout_converted,false,answered,1,true,Both CommonUser subsystem headers found.,,,,2,34,0,,,,unavailable,false
+B,L10,holdout_converted,false,answered,1,true,ULyraGameplayCueManager definition file found.,,,,2,85,0,,,,unavailable,false
+C,OV01,overview,false,answered,1,true,Both modules named with .uproject declaration lines and/or Build.cs files.,,,4,2,1,,,,,unavailable,false
+C,OV02,overview,false,answered,1,true,Listed 17/17 required plugins and distinguished 5 GameFeature plugins. 5.8-added plugins ignored per OV02 decision.,,,11,2,1,,,,,unavailable,false
+C,OV03,overview,false,answered,1,true,Listed 10/10 Target files.,,,4,1,1,,,,,unavailable,false
+C,SY01,symbol,false,answered,1,true,Hit EquipItem definition at .cpp:148.,,,3,1,1,,,,,unavailable,false
+C,SY02,symbol,false,answered,1,true,Hit ULyraPawnData at header (line or file+type).,,,4,2,1,,,,,unavailable,false
+C,SY03,symbol,false,answered,1,true,Found 6/6 OnExperienceLoaded definitions.,,,6,3,4,,,,,unavailable,false
+C,SY04,symbol,false,answered,1,true,Hit .h:115.,,,3,1,1,,,,,unavailable,false
+C,XR01,cross_file_references,false,answered,1,true,Required call site line hit.,deviation:opened_saved_output_file — saved terminal file held only own EquipItem search and MCP tools/list output; not answer_key_exposure; remains scored.,opened_saved_output_file,7,3,4,,,,,unavailable,false
+C,XR02,cross_file_references,false,answered,1,true,Required call site line hit.,,,5,2,1,,,,,unavailable,false
+C,XR03,cross_file_references,false,answered,1,true,All 3 required call-site lines found.,,,7,3,1,,,,,unavailable,false
+C,XR04,cross_file_references,false,answered,1,true,Both required call-site lines found.,,,10,3,3,,,,,unavailable,false
+C,XR05,cross_file_references,false,answered,1,true,All 6 direct subclasses found.,,,4,3,3,,,,,unavailable,false
+C,XR06,cross_file_references,false,answered,1,true,Required call site line hit.,,,5,3,2,,,,,unavailable,false
+C,XR07,cross_file_references,false,answered,1,true,All 3 required ListenForExperienceLoaded sites found (3 lined).,,,7,3,3,,,,,unavailable,false
+C,MS01,messages_tags,false,answered,1,true,Hit LyraHealthComponent.cpp:181.,,,5,3,2,,,,,unavailable,false
+C,MS02,messages_tags,false,answered,1,true,All 3 listener locations found.,,,6,3,1,,,,,unavailable,false
+C,MS03,messages_tags,false,answered,1,true,Emit + both listeners found.,,,13,5,2,,,,,unavailable,false
+C,MS04,messages_tags,false,answered,1,true,Broadcast line 53 with note that channel is not statically determined.,,,26,3,3,,,,,unavailable,false
+C,MS05,messages_tags,false,answered,1,true,Hit line 77.,,,8,2,2,,,,,unavailable,false
+C,MS06,messages_tags,false,answered,1,true,Both tag config files found.,,,6,0,0,,,,,unavailable,false
+C,CF01,config,false,answered,1,true,Config entry and class definition both found.,,,5,2,2,,,,,unavailable,false
+C,CF02,config,false,answered,1,true,DefaultEngine.ini GameMode config and B_LyraGameMode asset cited.,,,4,3,2,,,,,unavailable,false
+C,CF03,config,false,answered,1,true,GameDefaultMap config with L_LyraFrontEnd.,,,5,2,1,,,,,unavailable,false
+C,CF04,config,false,answered,1,true,Both DefaultGame.ini config items found.,,,5,2,3,,,,,unavailable,false
+C,CF05,config,false,answered,1,true,DefaultGame.ini with DefaultPawnData_EmptyPawn.,,,4,2,1,,,,,unavailable,false
+C,CF06,config,false,answered,1,true,DefaultGame.ini scan directory /Game/System/Experiences.,,,35,3,3,,,,,unavailable,false
+C,CF07,config,false,answered,1,true,DefaultGame.ini with ULyraGameFeaturePolicy.,,,2,1,1,,,,,unavailable,false
+C,EA01,editor_assets,true,answered,1,true,B_LyraGameMode asset with parent LyraGameMode.,,,5,2,4,,,,,unavailable,false
+C,EA02,editor_assets,true,answered,1,true,Experience asset with SimplePawnData/DefaultPawnData.,,,45,2,1,,,,,unavailable,false
+C,EA03,editor_assets,true,answered,1,true,Both TagRelationshipMapping and AbilitySets refs on HeroData.,,,14,3,1,,,,,unavailable,false
+C,EA04,editor_assets,true,answered,1,true,AbilitySet asset with multiple InputTags listed.,,,23,3,1,,,,,unavailable,false
+C,EA05,editor_assets,true,answered,1,true,Level path with InteractableRock/Chair actors.,,,23,3,1,,,,,unavailable,false
+C,EA06,editor_assets,true,answered,1,true,InteractableRock with GA_Interaction_Collect.,,,22,3,1,,,,,unavailable,false
+C,EA07,editor_assets,true,answered,1,true,TagRelationships_ShooterHero asset path found (minimum for hit).,,,21,3,1,,,,,unavailable,false
+C,L01,holdout_converted,false,answered,1,true,ALyraPlayerState at LyraPlayerState.h.,,,4,2,1,,,,,unavailable,false
+C,L02,holdout_converted,false,answered,1,true,Both C++ phase locations (or Phases dir + C++) found.,,,11,3,6,,,,,unavailable,false
+C,L03,holdout_converted,false,answered,1,true,Found 4/4 required ability-input locations.,,,9,2,2,,,,,unavailable,false
+C,L04,holdout_converted,false,answered,1,true,Both TagRelationshipMapping field and apply site found.,,,8,3,2,,,,,unavailable,false
+C,L05,holdout_converted,false,answered,1,true,Interact.cpp with Ability.Interaction.Activate identified.,,,8,2,4,,,,,unavailable,false
+C,L06,holdout_converted,false,answered,1,true,Both Inventory and Equipment manager component files found.,,,66,3,4,,,,,unavailable,false
+C,L07,holdout_converted,false,answered,1,true,AddEntry and RemoveEntry locations found.,,,10,4,5,,,,,unavailable,false
+C,L08,holdout_converted,false,answered,1,true,LyraGameMode.cpp and ExperienceManagerComponent both found.,,,16,3,3,,,,,unavailable,false
+C,L09,holdout_converted,false,answered,1,true,Both CommonUser subsystem headers found.,,,16,2,3,,,,,unavailable,false
+C,L10,holdout_converted,false,answered,1,true,ULyraGameplayCueManager definition file found.,,,33,3,5,,,,,unavailable,false
+D,OV01,overview,false,answered,1,true,Both modules named with .uproject declaration lines and/or Build.cs files.,,,,3,8,0,,,,unavailable,false
+D,OV02,overview,false,answered,1,true,Listed 17/17 required plugins and distinguished 5 GameFeature plugins. 5.8-added plugins ignored per OV02 decision.,,,,2,1,0,,,,unavailable,false
+D,OV03,overview,false,answered,1,true,Listed 10/10 Target files.,,,,2,1,0,,,,unavailable,false
+D,SY01,symbol,false,answered,1,true,Hit EquipItem definition at .cpp:148.,,,,2,8,0,,,,unavailable,false
+D,SY02,symbol,false,answered,1,true,Hit ULyraPawnData at header (line or file+type).,,,,2,21,0,,,,unavailable,false
+D,SY03,symbol,false,answered,1,true,Found 6/6 OnExperienceLoaded definitions.,,,,2,44,0,,,,unavailable,false
+D,SY04,symbol,false,answered,0.5,true,Cited LyraEquipmentManagerComponent.h + type name without line 115; partial per rule (header+type = partial).,Rule explicitly: header + type name = partial,,,2,8,0,,,,unavailable,true
+D,XR01,cross_file_references,false,answered,1,true,Required call site line hit.,,,,2,9,0,,,,unavailable,false
+D,XR02,cross_file_references,false,answered,1,true,Required call site line hit.,,,,2,12,0,,,,unavailable,false
+D,XR03,cross_file_references,false,answered,1,true,All 3 required call-site lines found.,,,,2,14,0,,,,unavailable,false
+D,XR04,cross_file_references,false,answered,1,true,Both required call-site lines found.,,,,2,17,0,,,,unavailable,false
+D,XR05,cross_file_references,false,answered,1,true,All 6 direct subclasses found.,,,,2,9,0,,,,unavailable,false
+D,XR06,cross_file_references,false,answered,1,true,Required call site line hit.,,,,2,7,0,,,,unavailable,false
+D,XR07,cross_file_references,false,answered,1,true,All 3 required ListenForExperienceLoaded sites found (3 lined).,,,,2,14,0,,,,unavailable,false
+D,MS01,messages_tags,false,answered,1,true,Hit LyraHealthComponent.cpp:181.,,,,2,3,0,,,,unavailable,false
+D,MS02,messages_tags,false,answered,1,true,All 3 listener locations found.,,,,2,15,0,,,,unavailable,false
+D,MS03,messages_tags,false,answered,1,true,Emit + both listeners found.,,,,2,15,0,,,,unavailable,false
+D,MS04,messages_tags,false,answered,1,true,Broadcast line 53 with note that channel is not statically determined.,,,,2,28,0,,,,unavailable,false
+D,MS05,messages_tags,false,answered,1,true,Hit line 77.,,,,2,37,0,,,,unavailable,false
+D,MS06,messages_tags,false,answered,1,true,Both tag config files found.,,,,2,13,0,,,,unavailable,false
+D,CF01,config,false,answered,1,true,Config entry and class definition both found.,,,,2,14,0,,,,unavailable,false
+D,CF02,config,false,answered,1,true,DefaultEngine.ini GameMode config and B_LyraGameMode asset cited.,,,,2,14,0,,,,unavailable,false
+D,CF03,config,false,answered,1,true,GameDefaultMap config with L_LyraFrontEnd.,,,,2,5,0,,,,unavailable,false
+D,CF04,config,false,answered,1,true,Both DefaultGame.ini config items found.,,,,2,23,0,,,,unavailable,false
+D,CF05,config,false,answered,1,true,DefaultGame.ini with DefaultPawnData_EmptyPawn.,,,,2,6,0,,,,unavailable,false
+D,CF06,config,false,answered,1,true,DefaultGame.ini scan directory /Game/System/Experiences.,,,,2,4,0,,,,unavailable,false
+D,CF07,config,false,answered,1,true,DefaultGame.ini with ULyraGameFeaturePolicy.,,,,3,11,0,,,,unavailable,false
+D,EA01,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets calls failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer named the blueprint package /Game/B_LyraGameMode but did not confirm the parent class; ALyraGameMode was only a named candidate, and the optional LyraGameMode.h line 37 was mentioned in uncertainty.",,,2,15,0,,,,unavailable,false
+D,EA02,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets calls and ue_message_flow include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer inferred the asset package path /Game/System/Experiences/B_LyraDefaultExperience from the scan directory, but did not give SimplePawnData or W_DefaultHUDLayout, and said the disk path was not verified.",,,2,55,0,,,,unavailable,false
+D,EA03,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets data_asset, asset_graph, and primary_assets, and ue_message_flow with include_editor, failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer cited the C++ field declarations in LyraPawnData.h lines 41 and 45, and said it could not determine which assets HeroData_ShooterGame references.",,,2,28,0,,,,unavailable,false
+D,EA04,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets calls failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed AbilitySet field definitions only and did not give Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset or its InputTag values.",,,2,36,0,,,,unavailable,false
+D,EA05,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets level_actors and asset_graph, and ue_message_flow with include_editor, failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer has empty locations and not_found true.",,,2,20,0,,,,unavailable,false
+D,EA06,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets blueprint, asset_graph, blueprint_structure, and blueprint_references, and ue_message_flow with include_editor, failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed C++ interaction-option candidates and set not_found true, saying it could not determine which ability B_InteractableRock grants.",,,2,39,0,,,,unavailable,false
+D,EA07,editor_assets,true,editor_unavailable,,,Editor unavailable; excluded from Editor-set denominator per plan 3.4.,"ue_editor_assets calls and ue_message_flow with include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed the mapping type and field definitions only and did not identify the asset path or the tags stored in TagRelationships_ShooterHero.",,,2,35,0,,,,unavailable,false
+D,L01,holdout_converted,false,answered,1,true,ALyraPlayerState at LyraPlayerState.h.,,,,2,16,0,,,,unavailable,false
+D,L02,holdout_converted,false,answered,1,true,Both C++ phase locations (or Phases dir + C++) found.,,,,2,58,0,,,,unavailable,false
+D,L03,holdout_converted,false,answered,1,true,Found 4/4 required ability-input locations.,,,,2,68,0,,,,unavailable,false
+D,L04,holdout_converted,false,answered,1,true,Both TagRelationshipMapping field and apply site found.,,,,2,35,0,,,,unavailable,false
+D,L05,holdout_converted,false,answered,0.5,true,"Interact.cpp + TriggerInteraction cited and Ability.Interaction.Activate named (from DefaultGameplayTags.ini), but the in-file tag definition/use lines (18 / 96) were not found; treated as coarser/partial per rule and acceptable_coarser_answers.",judgment: could argue hit if TriggerInteraction counts as tag-use locus,,,2,89,0,,,,unavailable,true
+D,L06,holdout_converted,false,answered,1,true,Both Inventory and Equipment manager component files found.,,,,2,153,0,,,,unavailable,false
+D,L07,holdout_converted,false,answered,1,true,AddEntry and RemoveEntry locations found.,,,,2,39,0,,,,unavailable,false
+D,L08,holdout_converted,false,answered,1,true,LyraGameMode.cpp and ExperienceManagerComponent both found.,,,,2,46,0,,,,unavailable,false
+D,L09,holdout_converted,false,answered,1,true,Both CommonUser subsystem headers found.,,,,2,42,0,,,,unavailable,false
+D,L10,holdout_converted,false,answered,1,true,ULyraGameplayCueManager definition file found.,,,,2,48,0,,,,unavailable,false

@@ -1,0 +1,73 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "MS04",
+  "answerer_run": "sand-subagent-b23173cc-050b-cc66-c50f-4a66f334a64f",
+  "mcp_calls": {
+    "list": 2,
+    "call": 28
+  },
+  "answer": {
+    "question_id": "MS04",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 53,
+        "end_line": 53,
+        "symbol": "UElimChainProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "广播位置：这里调用 UGameplayMessageSubsystem::BroadcastMessage；第 52 行先调用 UGameplayMessageSubsystem::Get"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 46,
+        "end_line": 46,
+        "symbol": "ElimChainMessage.Verb",
+        "asset": null,
+        "object": null,
+        "role": "广播通道在运行时被赋值（ElimChainMessage.Verb = *pTag;）。第 53 行的通道表达式就是 ElimChainMessage.Verb，状态为 dynamic，原因是 runtime_assignment，所以代码里不能确定一个固定的通道 Tag"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 43,
+        "end_line": 43,
+        "symbol": "ElimChainTags",
+        "asset": null,
+        "object": null,
+        "role": "这里调用 ElimChainTags.Find。pTag 很可能来自这次查找，但工具没有直接证明这一点"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 22,
+        "end_line": null,
+        "symbol": "UElimChainProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "包含广播调用的处理函数，从第 22 行开始；它订阅的是 Lyra.Elimination.Message（第 19 行的 StartListening）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/MessageProcessors/ElimChainProcessor.h",
+        "line": 27,
+        "end_line": 27,
+        "symbol": "UElimChainProcessor",
+        "asset": null,
+        "object": null,
+        "role": "处理器类的声明；它继承自 UGameplayMessageProcessor"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 37,
+        "end_line": 41,
+        "symbol": "Lyra.ShooterGame.Accolade.EliminationChain[.2x-.5x]",
+        "asset": null,
+        "object": null,
+        "role": "可能相关的候选 Tag 声明。没有证据表明 ElimChainTags 实际使用了这些 Tag"
+      }
+    ],
+    "uncertainty": "结论：广播在 ElimChainProcessor.cpp 第 53 行，通道在 C++ 代码里不能确定。通道是运行时变量 ElimChainMessage.Verb，由第 46 行的 *pTag 赋值，工具没有证明它是某个常量 Tag。ElimChainTags 很可能由资产或蓝图配置，但 Editor 不可用（ue_editor_assets 和带 include_editor 的 ue_message_flow 都返回 editor-unavailable：无法解析引擎安装），所以没能检查资产里配置的具体通道值。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, plus one echo done that accessed nothing. 2 list + 28 calls after loop expansion. Literal call occurrences are 18; loops in shells 4, 5, 6, 8, 9, 11, 12, 13, and 14 add 10, giving 28. D_MS04.jsonl has 28 calls (ue_references 10, ue_graph_query 10, ue_message_flow 3, ue_config_refs 3, ue_editor_assets 2), matching. ue_symbol was not called. Deviation: one ue_message_flow result was redirected to /tmp/ms04_mf.txt and then opened with cat in the same command. The answerer's own list said that file was not read again, but the command text shows cat. The file contains only that message_flow result; it has no expected locations, scoring rules, or coverage results, so this is a deviation, not answer_key_exposure. No project file reads and no message to the user.",
+  "line_check_5_8": "Required ElimChainProcessor.cpp 53 BroadcastMessage matches. Optional cpp 46 ElimChainMessage.Verb matches. Optional ElimChainProcessor.h 40 ElimChainTags was not cited as that line; the answer cited cpp 43 ElimChainTags.Find and the class declaration at h 27.",
+  "scored": false
+}

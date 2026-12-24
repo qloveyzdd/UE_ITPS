@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:33:36", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraEquipmentManagerComponent::EquipItem", "kind": "function"}, "is_error": false, "returned_bytes": 1550, "seconds": 1.16}

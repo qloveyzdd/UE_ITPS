@@ -1,0 +1,46 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "MS03",
+  "answerer_run": "sand-subagent-519c8386-64e7-bcd1-ae1d-2c0e1daa2f75",
+  "mcp_calls": {
+    "list": 2,
+    "call": 15
+  },
+  "answer": {
+    "question_id": "MS03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.cpp",
+        "line": 144,
+        "end_line": null,
+        "symbol": "ULyraHealthSet::PostGameplayEffectExecute",
+        "asset": null,
+        "object": null,
+        "role": "发出 Lyra.Damage.Message（payload 为 FLyraVerbMessage）；第 134 行 Message.Verb = TAG_Lyra_Damage_Message"
+      },
+      {
+        "path": "Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp",
+        "line": 26,
+        "end_line": null,
+        "symbol": "ULyraDamageLogDebuggerComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "监听 Lyra.Damage.Message（订阅，payload 为 FLyraVerbMessage）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 20,
+        "end_line": null,
+        "symbol": "UAssistProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "监听 Lyra.Damage.Message（订阅，payload 为 FLyraVerbMessage）"
+      }
+    ],
+    "uncertainty": "这些位置来自离线 C++ 消息扫描和知识图谱，两者结果一致。带 include_editor=true 的 ue_message_flow 和 ue_editor_assets blueprint_references 都报 editor-unavailable，原因是 EngineAssociation 无法解析 Engine 安装；ue_project_overview 显示运行中的 Editor 会话为 0。所以蓝图中可能存在的发送或监听位置没有检查。另外，ALyraGameState::MulticastMessageToClients_Implementation（Source/LyraGame/GameModes/LyraGameState.cpp:107）、FLyraVerbMessageReplication::RebroadcastMessage（Source/LyraGame/Messages/LyraVerbMessageReplication.cpp:58）和 ALyraPlayerState::ClientBroadcastMessage_Implementation（Source/LyraGame/Player/LyraPlayerState.cpp:297）会按动态频道 ?Message.Verb 转发消息，运行时可能再次转发 Lyra.Damage.Message，但没有确认。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 17 Shell commands: 2 list + 15 calls, one call each. D_MS03.jsonl has 15 calls, matching. ue_symbol was not listed or called. One truncated list output was piped to python3. No project file reads and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All three required locations match 5.8: LyraHealthSet.cpp 144 BroadcastMessage (broadcast), LyraDamageLogDebuggerComponent.cpp 26 RegisterListener (listener), and AssistProcessor.cpp 20 RegisterListener for TAG_Lyra_Damage_Message (listener).",
+  "scored": false
+}

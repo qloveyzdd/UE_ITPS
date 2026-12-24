@@ -1,0 +1,174 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L10",
+  "answerer_run": "sand-subagent-97f17704-d7fa-3702-5c2c-7bcfd87db427",
+  "snapshot": "lyra58_full",
+  "command_count": 33,
+  "mcp_calls": {
+    "list": 3,
+    "call": 5
+  },
+  "answer": {
+    "question_id": "L10",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 116,
+        "end_line": 119,
+        "symbol": "ULyraGameplayCueManager::ShouldSyncLoadMissingGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "返回 false：触发 Cue 时如果 Notify 还没加载，不会同步加载。这是 Cue 可能不播放的依据之一，说明 Cue 不适合承担必须可靠执行的逻辑。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 121,
+        "end_line": 124,
+        "symbol": "ULyraGameplayCueManager::ShouldAsyncLoadMissingGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "返回 true：缺失的 Cue 只做异步加载，所以 Cue 效果可能延迟出现，或者在加载完成前被错过。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 381,
+        "end_line": 385,
+        "symbol": "ULyraGameplayCueManager::ShouldDelayLoadGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "客户端延迟加载 Cue（bClientDelayLoadGameplayCues = true，专用服务器除外）。Cue 资源在客户端不保证已经就绪。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 16,
+        "end_line": 28,
+        "symbol": "ELyraEditorLoadMode",
+        "asset": null,
+        "object": null,
+        "role": "第 18 行和第 23 行的注释提到 Cue 特效可能播放不出来（effects never fail to play / why didn't I see the effect）。说明 Cue 的表现是尽力而为的。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": 21,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "Lyra 自己的 Gameplay Cue 管理器，继承自 UGameplayCueManager，负责 Cue 的加载和预加载策略。"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 18,
+        "end_line": 21,
+        "symbol": "GlobalGameplayCueManagerClass / GameplayCueNotifyPaths",
+        "asset": null,
+        "object": null,
+        "role": "把 Cue 管理器指定为 LyraGameplayCueManager，并注册 Cue Notify 的扫描路径 /Game/GameplayCueNotifies 和 /Game/GameplayCues。"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 124,
+        "end_line": 131,
+        "symbol": "ULyraAssetManager::InitializeGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "启动时初始化 Cue 管理器，并调用 LoadAlwaysLoadedCues。启动调用在第 113 行。"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.cpp",
+        "line": 91,
+        "end_line": 150,
+        "symbol": "ULyraGameFeature_AddGameplayCuePaths",
+        "asset": null,
+        "object": null,
+        "role": "GameFeature 注册或注销时，向 Cue 管理器添加或移除该插件的 Cue 路径。"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddGameplayCuePath.h",
+        "line": 15,
+        "end_line": null,
+        "symbol": "UGameFeatureAction_AddGameplayCuePath",
+        "asset": null,
+        "object": null,
+        "role": "GameFeatureAction：声明一个插件要加入的 Cue 路径。"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameState.h",
+        "line": 84,
+        "end_line": 86,
+        "symbol": "ALyraGameState::AbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "注释写明 GameState 上的 ASC 用于全局事务，primarily gameplay cues。全局 Cue（如 MatchDecided）从这里发出。"
+      },
+      {
+        "path": "Source/LyraGame/Messages/LyraVerbMessageHelpers.h",
+        "line": 33,
+        "end_line": 36,
+        "symbol": "VerbMessageToCueParameters / CueParametersToVerbMessage",
+        "asset": null,
+        "object": null,
+        "role": "在 GameplayMessage 的 FLyraVerbMessage 和 FGameplayCueParameters 之间互相转换。实现在 LyraVerbMessageHelpers.cpp 第 68-96 行。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 167,
+        "end_line": 167,
+        "symbol": "ULyraPawnExtensionComponent::UninitializeAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "ASC 反初始化时调用 RemoveAllGameplayCues。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraCharacter.h",
+        "line": 98,
+        "end_line": 98,
+        "symbol": "ALyraCharacter (IGameplayCueInterface)",
+        "asset": null,
+        "object": null,
+        "role": "角色实现了 IGameplayCueInterface，可以接收 Cue 事件。"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.cpp",
+        "line": 32,
+        "end_line": 86,
+        "symbol": "GetGameplayCueDefaultClasses / GetGameplayCueInterfaceClasses / GetGameplayCuePath",
+        "asset": null,
+        "object": null,
+        "role": "编辑器里创建 Cue Notify 时使用的默认类和路径。委托绑定在第 279-281 行。"
+      },
+      {
+        "path": "Content/GameplayCueNotifies",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/GameplayCueNotifies",
+        "object": null,
+        "role": "基础游戏的 Cue Notify 资产目录，例如 GCN_Character_Heal、GCNL_Character_DamageTaken、GCN_Weapon_Impact。"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/GameplayCues",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/ShooterCore/GameplayCues",
+        "object": null,
+        "role": "ShooterCore 的 Cue Notify 资产目录，例如 GCNL_Dash、GCNL_Death、GCNL_MatchDecided、GCN_Weapon_Melee。"
+      },
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 40,
+        "end_line": 56,
+        "symbol": "GameplayCue.*",
+        "asset": null,
+        "object": null,
+        "role": "基础游戏声明的 GameplayCue Tag，例如 GameplayCue.Character.Death、GameplayCue.Weapon.Rifle.Fire。"
+      }
+    ],
+    "uncertainty": "项目的源码、配置和资产里，没有哪一句明确写着“Gameplay Cue 不应该承担必须可靠同步的游戏逻辑”。上面关于原因的位置是最接近的依据，来自 Cue 管理器的加载策略：缺失的 Cue 不会同步加载，客户端会延迟加载，注释也提到特效可能播放不出来。这属于推断。“可靠同步”也可能指网络复制的可靠性，而项目自带的引擎源码不在工程目录里，无法核对引擎层 Cue RPC 的可靠性设置。Editor 不可用：ue_editor_assets 返回 editor-unavailable（无法解析引擎安装），ue_project_overview 显示 matching_sessions 为 0，所以蓝图资产只通过 strings 查看过，没有图表或节点级证据，资产位置也不给行号。",
+    "not_found": false
+  },
+  "isolation_audit": "40 Shell commands: 33 a_shell_full invocations, 3 list, 4 MCP call commands of which one contains 2 calls, so 5 calls. C_L10.jsonl has 5 calls (ue_symbol 2, ue_project_overview 1, ue_config_refs 1, ue_editor_assets 1), matching. Only the allowed sandbox and MCP wrapper were used. One asset scan was backgrounded; AwaitShell named the saved terminal file but did not print it, and the transcript shows no later read of that file. Noted, not treated as a deviation. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required LyraGameplayCueManager.h 21 matches. Optional DefaultGame.ini 18 and 20-21 match, cited as 18-21. Supporting load-policy lines cpp 116-119, 121-124, and 381-385 match the 5.8 source.",
+  "scored": false
+}

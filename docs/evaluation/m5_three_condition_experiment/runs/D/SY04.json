@@ -1,0 +1,28 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "SY04",
+  "answerer_run": "sand-subagent-9179992c-04fc-7f7e-d91f-da4f9af1688a",
+  "mcp_calls": {
+    "list": 2,
+    "call": 8
+  },
+  "answer": {
+    "question_id": "SY04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "ULyraEquipmentManagerComponent 类定义所在的头文件"
+      }
+    ],
+    "uncertainty": "知识图谱把 cxx_class 节点 ULyraEquipmentManagerComponent 定位到 Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h，但没有给出类定义的行号。同一文件里的成员位置（字段 EquipmentList 在第 155 行，GetFirstInstanceOfType 在第 148 行）不是类定义本身的行，所以 line 和 end_line 填 null。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 10 Shell commands: 2 list + 8 calls. D_SY04.jsonl has 8 calls (ue_graph_query 5, ue_references 3), matching. ue_symbol was not called. Truncated outputs were piped to python3. No project file reads and no message to the user.",
+  "line_check_5_8": "Required definition is LyraEquipmentManagerComponent.h line 115. The answer named that header and the type, which is the acceptable coarser file-level answer, but left the line null. Line 17 is only a forward declaration.",
+  "scored": false
+}

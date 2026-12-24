@@ -1,0 +1,107 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "OV03",
+  "answerer_run": "sand-subagent-06c474a5-a5c4-05f7-fc31-58aecd69d3cd",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 5,
+  "answer": {
+    "question_id": "OV03",
+    "locations": [
+      {
+        "path": "Source/LyraGame.Target.cs",
+        "line": 11,
+        "end_line": null,
+        "symbol": "LyraGameTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraGame Target（TargetType.Game）的定义，类声明在第 11 行"
+      },
+      {
+        "path": "Source/LyraEditor.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraEditorTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraEditor Target（TargetType.Editor）的定义，类声明在第 6 行"
+      },
+      {
+        "path": "Source/LyraClient.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraClientTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraClient Target（TargetType.Client）的定义，类声明在第 6 行"
+      },
+      {
+        "path": "Source/LyraServer.Target.cs",
+        "line": 7,
+        "end_line": null,
+        "symbol": "LyraServerTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraServer Target（TargetType.Server）的定义，类声明在第 7 行"
+      },
+      {
+        "path": "Source/LyraGameEOS.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraGameEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraGameEOS Target（继承自 LyraGameTarget，CustomConfig=EOS）的定义，类声明在第 6 行"
+      },
+      {
+        "path": "Source/LyraGameSteam.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraGameSteamTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraGameSteam Target（继承自 LyraGameTarget，CustomConfig=Steam）的定义，类声明在第 6 行"
+      },
+      {
+        "path": "Source/LyraGameSteamEOS.Target.cs",
+        "line": 8,
+        "end_line": null,
+        "symbol": "LyraGameSteamEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraGameSteamEOS Target（继承自 LyraGameTarget，CustomConfig=SteamEOS）的定义，类声明在第 8 行"
+      },
+      {
+        "path": "Source/LyraServerEOS.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraServerEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraServerEOS Target（继承自 LyraServerTarget，CustomConfig=EOS）的定义，类声明在第 6 行"
+      },
+      {
+        "path": "Source/LyraServerSteam.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraServerSteamTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraServerSteam Target（继承自 LyraServerTarget，CustomConfig=Steam）的定义，类声明在第 6 行"
+      },
+      {
+        "path": "Source/LyraServerSteamEOS.Target.cs",
+        "line": 6,
+        "end_line": null,
+        "symbol": "LyraServerSteamEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "LyraServerSteamEOS Target（继承自 LyraServerTarget，CustomConfig=SteamEOS）的定义，类声明在第 6 行"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "audit": "5 Shell commands, all through sandbox/a_shell_full. One output was truncated; the answerer reran the listing instead of opening the saved output file. No thread note. No answer-key or scoring files referenced.",
+  "line_check_5_8": "All 10 expected Target.cs files are listed, and no others exist in the 5.8 snapshot. Every cited class declaration line matches: LyraGame 11, LyraEditor 6, LyraClient 6, LyraServer 7, LyraGameEOS 6, LyraGameSteam 6, LyraGameSteamEOS 8, LyraServerEOS 6, LyraServerSteam 6, LyraServerSteamEOS 6.",
+  "scored": false
+}

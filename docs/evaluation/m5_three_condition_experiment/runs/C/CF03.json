@@ -1,0 +1,39 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "CF03",
+  "answerer_run": "sand-subagent-5298aaa7-cc9f-8566-bcba-292a5a7ed714",
+  "snapshot": "lyra58_full",
+  "command_count": 5,
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "CF03",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 73,
+        "end_line": 73,
+        "symbol": "[/Script/EngineSettings.GameMapsSettings] GameDefaultMap",
+        "asset": null,
+        "object": "GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd",
+        "role": "游戏默认启动地图的配置项；默认地图为 L_LyraFrontEnd（前端主菜单地图）"
+      },
+      {
+        "path": "Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+        "object": null,
+        "role": "GameDefaultMap 引用的默认启动地图资产"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "8 Shell commands: 5 through a_shell_full and 3 through mcp_call.py (2 list, 1 call). C_CF03.jsonl has 1 call, matching. No direct file reads outside the two allowed paths and no saved output files opened. The answerer said it did not write files or send messages.",
+  "line_check_5_8": "Required Config/DefaultEngine.ini line 73 matches 5.8 (moved from 68). Optional map Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap is given and exists.",
+  "scored": false
+}

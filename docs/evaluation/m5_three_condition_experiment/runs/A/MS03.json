@@ -1,0 +1,80 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "MS03",
+  "answerer_run": "sand-subagent-6e811c62-2902-7383-a436-500faf57a687",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 33,
+  "answer": {
+    "question_id": "MS03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.cpp",
+        "line": 131,
+        "end_line": 144,
+        "symbol": "ULyraHealthSet::PostGameplayEffectExecute",
+        "asset": null,
+        "object": null,
+        "role": "发出处：Damage 属性被修改且数值 > 0 时，把 Message.Verb 设为 TAG_Lyra_Damage_Message（第 134 行），再调用 UGameplayMessageSubsystem::BroadcastMessage（第 144 行）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.cpp",
+        "line": 19,
+        "end_line": 19,
+        "symbol": "TAG_Lyra_Damage_Message = \"Lyra.Damage.Message\"",
+        "asset": null,
+        "object": null,
+        "role": "Tag 定义（声明在 Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.h 第 20 行）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 20,
+        "end_line": 20,
+        "symbol": "UAssistProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "监听处：RegisterListener(TAG_Lyra_Damage_Message, ..., &ThisClass::OnDamageMessage)；回调在第 23-38 行，用来累计助攻伤害"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 13,
+        "end_line": 13,
+        "symbol": "TAG_Lyra_Damage_Message (static) = \"Lyra.Damage.Message\"",
+        "asset": null,
+        "object": null,
+        "role": "监听方在本地定义的同名 Tag"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Accolades/EAS_BasicShooterAcolades.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "UAssistProcessor",
+        "asset": "/ShooterCore/Accolades/EAS_BasicShooterAcolades",
+        "object": "AddComponents / Server bundle: /Script/ShooterCoreRuntime.AssistProcessor",
+        "role": "资产侧：这个 Experience Action Set 在服务器上加入 UAssistProcessor，监听因此生效"
+      },
+      {
+        "path": "Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp",
+        "line": 26,
+        "end_line": 26,
+        "symbol": "ULyraDamageLogDebuggerComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "监听处：RegisterListener(TAG_Lyra_Damage_Message, ..., &ThisClass::OnDamageMessage)；回调在第 84 行，记录打在自身上的伤害（调试用）"
+      },
+      {
+        "path": "Content/Weapons/Tests/B_ShootingTarget.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraDamageLogDebuggerComponent",
+        "asset": "/Game/Weapons/Tests/B_ShootingTarget",
+        "object": "LyraDamageLogDebugger (LyraDamageLogDebugger_GEN_VARIABLE)",
+        "role": "资产侧：射击靶蓝图挂了 LyraDamageLogDebuggerComponent，由它监听该消息"
+      }
+    ],
+    "uncertainty": "B_ShootingTarget 里还有一个蓝图节点 'Listen For Gameplay Messages'（K2Node_AsyncAction_ListenForGameplayMessages）。这个资产的名称表里没有任何 Lyra.Damage.Message 字符串，所以它监听的应该不是这个频道，未计入监听位置。另外，Lyra.Damage.Taken.Message 是另一个 Tag，与本题无关。",
+    "not_found": false
+  },
+  "audit": "Exported transcript shows 33 Shell commands, all through sandbox/a_shell_full. Two long commands were backgrounded and their output was collected with AwaitShell. No Read of saved output files.",
+  "line_check_5_8": "LyraHealthSet.cpp line 19 defines TAG_Lyra_Damage_Message; lines 131-144 contain the damage broadcast, with Verb set at 134 and BroadcastMessage at 144. AssistProcessor.cpp line 13 defines the local tag and line 20 registers the damage listener. LyraDamageLogDebuggerComponent.cpp line 26 registers the damage listener. EAS_BasicShooterAcolades.uasset strings include /Script/ShooterCoreRuntime.AssistProcessor. B_ShootingTarget.uasset strings include LyraDamageLogDebuggerComponent.",
+  "scored": false
+}

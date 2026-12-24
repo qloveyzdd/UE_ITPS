@@ -1,0 +1,37 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF07",
+  "answerer_run": "sand-subagent-3c7c5fe2-3f8e-d53d-c987-3389169a9a91",
+  "answer": {
+    "question_id": "CF07",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 52,
+        "end_line": 52,
+        "symbol": "GameFeaturesManagerClassName",
+        "asset": null,
+        "object": "[/Script/GameFeatures.GameFeaturesSubsystemSettings] GameFeaturesManagerClassName=/Script/LyraGame.LyraGameFeaturePolicy",
+        "role": "在 GameFeatures 子系统设置中把项目策略类配置为 ULyraGameFeaturePolicy"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h",
+        "line": 19,
+        "end_line": null,
+        "symbol": "ULyraGameFeaturePolicy",
+        "asset": null,
+        "object": null,
+        "role": "被配置的项目策略类的定义，继承自 UDefaultGameFeaturesProjectPolicies"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 6
+  },
+  "isolation_audit": "Exported transcript shows mcp_call.py only; outputs piped to python3. Call log B_CF07.jsonl has 6 calls. No project file reads and no saved output files opened.",
+  "line_check_5_8": "DefaultGame.ini line 52 is GameFeaturesManagerClassName=/Script/LyraGame.LyraGameFeaturePolicy; LyraGameFeaturePolicy.h line 19 is class ULyraGameFeaturePolicy.",
+  "scored": false
+}

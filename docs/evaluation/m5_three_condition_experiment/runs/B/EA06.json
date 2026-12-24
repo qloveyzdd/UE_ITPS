@@ -1,0 +1,49 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "EA06",
+  "answerer_run": "sand-subagent-0dbe0fa0-4523-30b0-df4c-4d839e6da2bc",
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets scans and ue_message_flow with include_editor failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed related C++ definitions only and did not identify the ability granted by B_InteractableRock.",
+  "answer": {
+    "question_id": "EA06",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Interaction/InteractionOption.h",
+        "line": 38,
+        "end_line": 38,
+        "symbol": "FInteractionOption::InteractionAbilityToGrant",
+        "asset": null,
+        "object": null,
+        "role": "交互选项结构 FInteractionOption 中存放所授予交互能力的字段（TSubclassOf<UGameplayAbility>）；蓝图里具体填了哪个能力无法确认"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/LyraWorldCollectable.h",
+        "line": 32,
+        "end_line": 32,
+        "symbol": "ALyraWorldCollectable::Option",
+        "asset": null,
+        "object": null,
+        "role": "可交互拾取物基类 ALyraWorldCollectable 的交互选项属性（FInteractionOption）；B_InteractableRock 是否继承它未经工具确认"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/LyraWorldCollectable.cpp",
+        "line": 15,
+        "end_line": 17,
+        "symbol": "ALyraWorldCollectable::GatherInteractionOptions",
+        "asset": null,
+        "object": null,
+        "role": "把 Option 通过 AddInteractionOption 加入交互选项列表（第 17 行调用）"
+      }
+    ],
+    "uncertainty": "ue_editor_assets（blueprint、blueprint_structure、blueprint_references、asset_graph、data_asset）和 ue_message_flow include_editor=true 都返回 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly\"。ue_project_overview 显示 engine resolution=unresolved，matching Editor sessions=0。离线知识图谱搜索 B_InteractableRock 和 Rock 都是 0 条，配置引用也没有匹配。因此无法确认 B_InteractableRock 的资产路径、磁盘路径、父类，以及它交互选项里授予的具体能力。上面三处只是相关的 C++ 定义。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 29
+  },
+  "isolation_audit": "15 Shell commands, all through mcp_call.py; some looped over several MCP calls. Truncated list piped to python3. No project file reads and no saved output files opened. The answerer also posted notes into its task thread, which read nothing.",
+  "line_check_5_8": "InteractionOption.h line 38 is InteractionAbilityToGrant; LyraWorldCollectable.h line 32 is Option; LyraWorldCollectable.cpp lines 15-17 are GatherInteractionOptions, with AddInteractionOption at line 17.",
+  "scored": false
+}

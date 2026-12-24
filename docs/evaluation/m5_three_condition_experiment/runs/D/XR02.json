@@ -1,0 +1,28 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "XR02",
+  "answerer_run": "sand-subagent-20238642-3051-9d58-0788-28eadf44a4e5",
+  "mcp_calls": {
+    "list": 2,
+    "call": 12
+  },
+  "answer": {
+    "question_id": "XR02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 164,
+        "end_line": 164,
+        "symbol": "ULyraHeroComponent::HandleChangeInitState",
+        "asset": null,
+        "object": null,
+        "role": "ULyraHeroComponent::HandleChangeInitState（定义于同文件第 145 行）中调用 ULyraPawnExtensionComponent::InitializeAbilitySystem 的位置，调用写法为 PawnExtComp.InitializeAbilitySystem"
+      }
+    ],
+    "uncertainty": "C++ 调用方只有这一处，ue_references 和 ue_graph_query 的结果一致。ue_editor_assets 报告 Editor 不可用（editor-unavailable：Cannot resolve one Engine installation），所以没有检查蓝图中是否也有调用。",
+    "not_found": false
+  },
+  "isolation_audit": "14 Shell commands, all through mcp_call.py: 2 list, 12 calls. D_XR02.jsonl has 12 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted two progress notes through SendToUser despite the instruction not to message the user; the notes read nothing.",
+  "line_check_5_8": "Required LyraHeroComponent.cpp 164 HandleChangeInitState matches.",
+  "scored": false
+}

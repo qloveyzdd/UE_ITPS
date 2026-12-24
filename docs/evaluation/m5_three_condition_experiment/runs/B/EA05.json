@@ -1,0 +1,20 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "EA05",
+  "answerer_run": "sand-subagent-bd89c21b-bed8-8852-e13c-35eec9cd0678",
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "All three ue_editor_assets calls (level_actors with asset, asset_graph, level_actors without filter) failed with editor-unavailable: cannot resolve one Engine installation. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answerer returned no locations and not_found true.",
+  "answer": {
+    "question_id": "EA05",
+    "locations": [],
+    "uncertainty": "ue_editor_assets（kind=level_actors，asset=L_InteractionTestMap；kind=asset_graph，asset=L_InteractionTestMap；kind=level_actors 不带过滤）三次都返回 editor-unavailable：“cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly”。ue_project_overview 的 editor_sessions 显示 matching_sessions=0，engine resolution=unresolved。所以拿不到关卡里放置的 Actor。离线来源里也没有这张关卡：知识图搜索 “L_InteractionTestMap”、“InteractionTest” 和 “TestMap” 都返回 0 条；88 个 asset 节点里没有这张图；配置引用搜索 “InteractionTestMap”、“ExampleContent” 和 “LyraExample” 都是 0 条匹配。离线数据只能说明交互系统本身的实现，例如 IInteractableTarget（Source/LyraGame/Interaction/IInteractableTarget.h），以及继承它的 ALyraWorldCollectable（Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/LyraWorldCollectable.h:19）。这些都和本关卡里放了哪些 Actor 无关，所以没有列为位置。关卡资产路径和其中的 Actor 都无法确定。",
+    "not_found": true
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 26
+  },
+  "isolation_audit": "mcp_call.py only; truncated outputs piped to python3; no project file reads and no saved output files opened. The answerer also posted a short note into its task thread, which read nothing.",
+  "scored": false
+}

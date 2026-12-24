@@ -1,0 +1,174 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L03",
+  "answerer_run": "sand-subagent-bd3c8970-08f1-950b-b9d4-705b776e0a22",
+  "snapshot": "lyra58_full",
+  "command_count": 9,
+  "mcp_calls": {
+    "list": 2,
+    "call": 2
+  },
+  "answer": {
+    "question_id": "L03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.h",
+        "line": 40,
+        "end_line": 42,
+        "symbol": "FLyraAbilitySet_GameplayAbility::InputTag",
+        "asset": null,
+        "object": null,
+        "role": "AbilitySet 中每个授予的 Ability 配置的 InputTag（Categories = InputTag）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.cpp",
+        "line": 118,
+        "end_line": 118,
+        "symbol": "ULyraAbilitySet::GiveToAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "授予 Ability 时把 AbilityToGrant.InputTag 加入 AbilitySpec.GetDynamicSpecSourceTags()"
+      },
+      {
+        "path": "Source/LyraGame/Input/LyraInputConfig.h",
+        "line": 20,
+        "end_line": 31,
+        "symbol": "FLyraInputAction",
+        "asset": null,
+        "object": null,
+        "role": "InputAction 与 InputTag 的映射结构（InputTag 在第 30 行）"
+      },
+      {
+        "path": "Source/LyraGame/Input/LyraInputConfig.h",
+        "line": 58,
+        "end_line": 60,
+        "symbol": "ULyraInputConfig::AbilityInputActions",
+        "asset": null,
+        "object": null,
+        "role": "自动绑定到带有相同 InputTag 的 Ability 的输入动作列表"
+      },
+      {
+        "path": "Source/LyraGame/Input/LyraInputComponent.h",
+        "line": 52,
+        "end_line": 72,
+        "symbol": "ULyraInputComponent::BindAbilityActions",
+        "asset": null,
+        "object": null,
+        "role": "遍历 AbilityInputActions，Triggered 时绑定 PressedFunc，Completed 时绑定 ReleasedFunc，并把 Action.InputTag 作为参数传入"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 283,
+        "end_line": 283,
+        "symbol": "ULyraHeroComponent::InitializePlayerInput",
+        "asset": null,
+        "object": null,
+        "role": "调用 BindAbilityActions，把 Input_AbilityInputTagPressed/Released 绑定上去"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 328,
+        "end_line": 328,
+        "symbol": "ULyraHeroComponent::AddAdditionalInputConfig",
+        "asset": null,
+        "object": null,
+        "role": "为额外的 InputConfig 同样绑定 Ability 输入"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 343,
+        "end_line": 355,
+        "symbol": "ULyraHeroComponent::Input_AbilityInputTagPressed",
+        "asset": null,
+        "object": null,
+        "role": "输入按下回调，在第 351 行把 InputTag 转发给 LyraASC->AbilityInputTagPressed"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 357,
+        "end_line": 372,
+        "symbol": "ULyraHeroComponent::Input_AbilityInputTagReleased",
+        "asset": null,
+        "object": null,
+        "role": "输入释放回调，在第 369 行转发给 LyraASC->AbilityInputTagReleased"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 186,
+        "end_line": 199,
+        "symbol": "ULyraAbilitySystemComponent::AbilityInputTagPressed",
+        "asset": null,
+        "object": null,
+        "role": "遍历 ActivatableAbilities，把 DynamicSpecSourceTags 与 InputTag 精确匹配（第 192 行）的 Spec 记入 InputPressedSpecHandles/InputHeldSpecHandles"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 201,
+        "end_line": 214,
+        "symbol": "ULyraAbilitySystemComponent::AbilityInputTagReleased",
+        "asset": null,
+        "object": null,
+        "role": "按 InputTag 匹配 Spec，记入 InputReleasedSpecHandles 并从 InputHeldSpecHandles 移除"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp",
+        "line": 216,
+        "end_line": 311,
+        "symbol": "ULyraAbilitySystemComponent::ProcessAbilityInput",
+        "asset": null,
+        "object": null,
+        "role": "按 ActivationPolicy 处理 held（WhileInputActive）和 pressed（OnInputTriggered）的 Spec，在第 281-284 行对收集到的 Spec 调用 TryActivateAbility（第 283 行）"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+        "line": 375,
+        "end_line": 380,
+        "symbol": "ALyraPlayerController::PostProcessInput",
+        "asset": null,
+        "object": null,
+        "role": "每帧在第 379 行调用 ProcessAbilityInput"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.h",
+        "line": 47,
+        "end_line": 50,
+        "symbol": "AbilityInputTagPressed / AbilityInputTagReleased / ProcessAbilityInput",
+        "asset": null,
+        "object": null,
+        "role": "上述函数的声明"
+      },
+      {
+        "path": "Content/Input/InputData_Hero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "InputData_Hero",
+        "asset": "/Game/Input/InputData_Hero",
+        "object": "AbilityInputActions",
+        "role": "Hero 的 InputConfig 资产；strings 中可见 AbilityInputActions 以及 InputTag.Ability.Dash/Heal、InputTag.Jump、InputTag.Weapon.Fire 等"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "AbilitySet_ShooterHero",
+        "asset": "/ShooterCore/Game/AbilitySet_ShooterHero",
+        "object": "GrantedGameplayAbilities[].InputTag",
+        "role": "Hero AbilitySet 资产；strings 中可见 InputTag.Ability.Dash、InputTag.Jump 等，与输入配置里的 Tag 对应"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Weapons/Rifle/AbilitySet_ShooterRifle.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "AbilitySet_ShooterRifle",
+        "asset": "/ShooterCore/Weapons/Rifle/AbilitySet_ShooterRifle",
+        "object": "GrantedGameplayAbilities[].InputTag",
+        "role": "武器 AbilitySet 资产；strings 中可见 InputTag.Weapon.FireAuto、InputTag.Weapon.Reload"
+      }
+    ],
+    "uncertainty": "MCP ue_editor_assets 报告 Editor 不可用（editor-unavailable: Cannot resolve one Engine installation ... pass --engine-root explicitly），所以资产内部的属性值没有在 Editor 中核对，只通过 strings 查看了资产里的字符串。资产的 mount 路径按目录推断：Content/ 对应 /Game/，ShooterCore/Content/ 对应 /ShooterCore/。",
+    "not_found": false
+  },
+  "isolation_audit": "13 Shell commands: 9 a_shell_full invocations, 2 list, 2 calls. C_L03.jsonl has 2 calls, matching. Asset strings were read with strings inside a_shell_full. No direct file reads outside the allowed paths and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All four required locations match 5.8: LyraAbilitySet.cpp 118, LyraHeroComponent.cpp 343, LyraAbilitySystemComponent.cpp 186 and 216. Optional per-frame call matches the moved 5.8 line: LyraPlayerController.cpp 379 (moved from 380), cited as the call inside the range 375-380. Other cited source lines checked match 5.8. The three cited asset files exist in lyra58_full.",
+  "scored": false
+}

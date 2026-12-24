@@ -1,0 +1,64 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "MS03",
+  "answerer_run": "sand-subagent-c73ec0a2-7836-8912-1e31-7a83ee9c1b1f",
+  "answer": {
+    "question_id": "MS03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/Attributes/LyraHealthSet.cpp",
+        "line": 144,
+        "end_line": null,
+        "symbol": "ULyraHealthSet::PostGameplayEffectExecute",
+        "asset": null,
+        "object": null,
+        "role": "发出：这里调用 UGameplayMessageSubsystem::BroadcastMessage 发出 Lyra.Damage.Message（FLyraVerbMessage）。第 134 行先把 Message.Verb 设为 TAG_Lyra_Damage_Message"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 20,
+        "end_line": null,
+        "symbol": "UAssistProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "监听：这里调用 RegisterListener(TAG_Lyra_Damage_Message, &ThisClass::OnDamageMessage)"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 23,
+        "end_line": null,
+        "symbol": "UAssistProcessor::OnDamageMessage",
+        "asset": null,
+        "object": null,
+        "role": "监听回调：AssistProcessor 注册的 Lyra.Damage.Message 处理函数，这是它定义开始的行"
+      },
+      {
+        "path": "Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp",
+        "line": 26,
+        "end_line": null,
+        "symbol": "ULyraDamageLogDebuggerComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "监听：这里调用 RegisterListener(TAG_Lyra_Damage_Message, &ThisClass::OnDamageMessage)"
+      },
+      {
+        "path": "Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp",
+        "line": 84,
+        "end_line": null,
+        "symbol": "ULyraDamageLogDebuggerComponent::OnDamageMessage",
+        "asset": null,
+        "object": null,
+        "role": "监听回调：DamageLogDebugger 注册的处理函数，这是它定义开始的行"
+      }
+    ],
+    "uncertainty": "带 include_editor=true 的 ue_message_flow 报错 editor-unavailable（“cannot resolve project/engine for Editor discovery… pass --engine-root explicitly”），所以蓝图里的发出和监听点没有核对。离线 C++ 结果只有上面这些。知识图谱里还有几处通道由运行时参数决定、没有解析出来的转发点，它们可能会再次发出这条消息：Source/LyraGame/Player/LyraPlayerState.cpp:297（ClientBroadcastMessage_Implementation）、Source/LyraGame/Messages/LyraVerbMessageReplication.cpp:58（RebroadcastMessage）、Source/LyraGame/GameModes/LyraGameState.cpp:107（MulticastMessageToClients_Implementation）。另外，Source/LyraGame/Weapons/LyraDamageLogDebuggerComponent.cpp:32（EndPlay）有一处取消订阅，图谱标为 candidate。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 22
+  },
+  "isolation_audit": "mcp_call.py only. Transcript has 2 list and 22 call invocations, matching B_MS03.jsonl (22 calls). No project file reads and no saved output files opened. The answerer posted a progress note with the answer into the task thread despite the instruction not to message the user; that note read nothing.",
+  "line_check_5_8": "All three required expected locations match 5.8: broadcast at LyraHealthSet.cpp line 144, listener at AssistProcessor.cpp line 20, listener at LyraDamageLogDebuggerComponent.cpp line 26. The two callback definitions at AssistProcessor.cpp line 23 and LyraDamageLogDebuggerComponent.cpp line 84 also match.",
+  "scored": false
+}

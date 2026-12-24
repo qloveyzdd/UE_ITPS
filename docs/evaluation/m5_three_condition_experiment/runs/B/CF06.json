@@ -1,0 +1,28 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF06",
+  "answerer_run": "sand-subagent-eda54a1a-167a-9e02-bbd4-2c87fb94fe6c",
+  "mcp_calls": {
+    "list": 2,
+    "call": 4
+  },
+  "answer": {
+    "question_id": "CF06",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "PrimaryAssetTypesToScan (PrimaryAssetType=\"LyraExperienceDefinition\")",
+        "asset": null,
+        "object": "Directories=((Path=\"/Game/System/Experiences\"))",
+        "role": "[/Script/Engine.AssetManagerSettings] 段中 +PrimaryAssetTypesToScan 对 LyraExperienceDefinition 的登记：扫描目录为 /Game/System/Experiences（bApplyRecursively=True）；另有 SpecificAssets 单独列出 /Game/System/FrontEnd/B_LyraFrontEnd_Experience，它是指定资产，不是扫描目录"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "6 Shell commands, all through mcp_call.py: 2 list and 4 call, matching B_CF06.jsonl (4 calls). No project file reads and no saved output files opened.",
+  "line_check_5_8": "Required Config/DefaultGame.ini line 65 matches 5.8 and registers LyraExperienceDefinition with scan directory /Game/System/Experiences.",
+  "scored": false
+}

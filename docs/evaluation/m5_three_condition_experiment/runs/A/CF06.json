@@ -1,0 +1,62 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "CF06",
+  "answerer_run": "sand-subagent-d67546e6-d684-5e5c-a3ff-5efe12d2cd1b",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 16,
+  "answer": {
+    "question_id": "CF06",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "PrimaryAssetTypesToScan (PrimaryAssetType=\"LyraExperienceDefinition\")",
+        "asset": null,
+        "object": "[/Script/Engine.AssetManagerSettings] Directories=((Path=\"/Game/System/Experiences\"))",
+        "role": "项目配置中登记 LyraExperienceDefinition 主资产的扫描目录：/Game/System/Experiences（递归扫描）；另有 SpecificAssets 单独指定 /Game/System/FrontEnd/B_LyraFrontEnd_Experience.B_LyraFrontEnd_Experience"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/ShooterCore.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraExperienceDefinition",
+        "asset": "/ShooterCore/ShooterCore",
+        "object": "PrimaryAssetTypesToScan -> Directories",
+        "role": "ShooterCore GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录：Experiences、System/Experiences（相对插件，即 /ShooterCore/Experiences、/ShooterCore/System/Experiences）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/ShooterExplorer.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraExperienceDefinition",
+        "asset": "/ShooterExplorer/ShooterExplorer",
+        "object": "PrimaryAssetTypesToScan -> Directories",
+        "role": "ShooterExplorer GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录：System/Experiences（即 /ShooterExplorer/System/Experiences）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterTests/Content/ShooterTests.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraExperienceDefinition",
+        "asset": "/ShooterTests/ShooterTests",
+        "object": "PrimaryAssetTypesToScan -> Directories",
+        "role": "ShooterTests GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录：System/Experiences（即 /ShooterTests/System/Experiences）"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/Content/TopDownArena.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraExperienceDefinition",
+        "asset": "/TopDownArena/TopDownArena",
+        "object": "PrimaryAssetTypesToScan -> Directories",
+        "role": "TopDownArena GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录：System/Experiences（即 /TopDownArena/System/Experiences）"
+      }
+    ],
+    "uncertainty": "如果题目中的“配置”只指 ini 配置文件，则答案只有 Config/DefaultGame.ini 第 65 行。四个 GameFeatureData 资产是二进制文件，其中的类型和目录对应关系是用 Python 解析属性数据得到的，没有行号。插件里的目录按相对插件根目录的写法存储，括号里是我推断的完整路径。",
+    "not_found": false
+  },
+  "isolation_audit": "All 16 Shell calls went through sandbox/a_shell_full. One scan was backgrounded after 30 seconds; AwaitShell reported completion and pointed at the saved terminal output, but did not print that output, and the transcript shows no later read of it. The answerer said it did not open saved output files. Python inside the sandbox read the GameFeatureData assets read-only. No reads outside the sandbox.",
+  "line_check_5_8": "The only expected location, required, Config/DefaultGame.ini line 65 PrimaryAssetTypesToScan LyraExperienceDefinition, matches. The four GameFeatureData assets contain PrimaryAssetTypesToScan, LyraExperienceDefinition, and System/Experiences strings; ShooterCore also contains Experiences.",
+  "scored": false
+}

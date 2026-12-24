@@ -1,0 +1,57 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L01",
+  "answerer_run": "sand-subagent-7c5209ee-f05b-9783-d906-e1a0d3b72afe",
+  "snapshot": "lyra58_full",
+  "command_count": 4,
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "L01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.h",
+        "line": 153,
+        "end_line": 153,
+        "symbol": "ALyraPlayerState::AbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "ALyraPlayerState（玩家的 PlayerState）上的成员字段 TObjectPtr<ULyraAbilitySystemComponent> AbilitySystemComponent。它上面第 151 行的注释写着 \"The ability system component sub-object used by player characters.\"，说明玩家角色用的 ASC 就放在这里。"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 34,
+        "end_line": 36,
+        "symbol": "ALyraPlayerState::ALyraPlayerState",
+        "asset": null,
+        "object": null,
+        "role": "ALyraPlayerState 的构造函数，用 CreateDefaultSubobject<ULyraAbilitySystemComponent>(this, TEXT(\"AbilitySystemComponent\")) 把 ASC 作为 PlayerState 的默认子对象创建出来，并设为复制。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraCharacterWithAbilities.h",
+        "line": 15,
+        "end_line": 16,
+        "symbol": "ALyraCharacterWithAbilities",
+        "asset": null,
+        "object": null,
+        "role": "佐证：注释写着 \"ALyraCharacter typically gets the ability system component from the possessing player state\"，说明普通角色的 ASC 来自 PlayerState。ALyraCharacterWithAbilities 是例外，它自己带一个 ASC（第 33 行的字段）。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraCharacter.cpp",
+        "line": 187,
+        "end_line": 194,
+        "symbol": "ALyraCharacter::GetAbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "佐证：角色通过 PawnExtComponent 取得 ASC，并不自己持有它。"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "7 Shell commands: 4 a_shell_full invocations, 2 list, 1 call. C_L01.jsonl has 1 call, ue_symbol, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer did not post a progress note.",
+  "line_check_5_8": "Required LyraPlayerState.h 153 AbilitySystemComponent matches. Optional LyraPlayerState.cpp 34 constructor matches. Optional LyraPawnExtensionComponent.cpp 105 and LyraGameState.h 86 not cited.",
+  "scored": false
+}

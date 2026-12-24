@@ -1,0 +1,4 @@
+{"time": "2026-12-24T12:28:24", "condition": "B", "tool": "ue_project_overview", "arguments": {"include": ["modules", "targets"], "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 4525, "seconds": 0.85}
+{"time": "2026-12-24T12:28:30", "condition": "B", "tool": "ue_project_overview", "arguments": {"include": ["modules", "plugins"], "detail": "full", "warnings": "all", "limits": true, "max_bytes": 65536}, "is_error": false, "returned_bytes": 6103, "seconds": 0.84}
+{"time": "2026-12-24T12:28:36", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "LyraGame", "kind": "type", "detail": "compact"}, "is_error": false, "returned_bytes": 242, "seconds": 1.08}
+{"time": "2026-12-24T12:28:36", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "LyraEditor", "kind": "type", "detail": "compact"}, "is_error": false, "returned_bytes": 244, "seconds": 1.07}

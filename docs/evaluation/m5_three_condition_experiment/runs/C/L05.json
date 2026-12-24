@@ -1,0 +1,120 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L05",
+  "answerer_run": "sand-subagent-6023a1b0-5481-ffd4-7421-f3b4e85aa152",
+  "snapshot": "lyra58_full",
+  "command_count": 8,
+  "mcp_calls": {
+    "list": 2,
+    "call": 4
+  },
+  "answer": {
+    "question_id": "L05",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+        "line": 18,
+        "end_line": 18,
+        "symbol": "TAG_Ability_Interaction_Activate = \"Ability.Interaction.Activate\"",
+        "asset": null,
+        "object": null,
+        "role": "定义触发交互能力所用的 Gameplay Tag：Ability.Interaction.Activate"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.cpp",
+        "line": 78,
+        "end_line": 122,
+        "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction",
+        "asset": null,
+        "object": null,
+        "role": "取 CurrentOptions[0]，构造 Payload（第 96 行 EventTag = TAG_Ability_Interaction_Activate），第 103 行调用 CustomizeInteractionEventData，并在第 114-120 行通过 TargetAbilitySystem->TriggerAbilityFromGameplayEvent(TargetInteractionAbilityHandle, ..., TAG_Ability_Interaction_Activate, ...) 以该 Tag 触发交互选项对应的能力"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.h",
+        "line": 37,
+        "end_line": 37,
+        "symbol": "ULyraGameplayAbility_Interact::TriggerInteraction (BlueprintCallable)",
+        "asset": null,
+        "object": null,
+        "role": "TriggerInteraction 的声明，可从蓝图调用"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/InteractionOption.h",
+        "line": 14,
+        "end_line": 57,
+        "symbol": "FInteractionOption (InteractionAbilityToGrant / TargetAbilitySystem / TargetInteractionAbilityHandle)",
+        "asset": null,
+        "object": null,
+        "role": "交互选项结构体；TargetAbilitySystem 与 TargetInteractionAbilityHandle 指明被事件 Tag 触发的能力"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Tasks/AbilityTask_WaitForInteractableTargets.cpp",
+        "line": 107,
+        "end_line": 150,
+        "symbol": "UAbilityTask_WaitForInteractableTargets::UpdateInteractableOptions",
+        "asset": null,
+        "object": null,
+        "role": "收集交互选项，并为每个选项解析 TargetInteractionAbilityHandle（包括 InteractionAbilityToGrant 授予的情况），只保留当前可激活的选项"
+      },
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 12,
+        "end_line": 12,
+        "symbol": "Ability.Interaction.Activate",
+        "asset": null,
+        "object": null,
+        "role": "在配置中注册了该 Gameplay Tag"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Input/Abilities/GA_Interact.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GA_Interact",
+        "asset": "/ShooterExplorer/Input/Abilities/GA_Interact",
+        "object": "TriggerInteraction",
+        "role": "玩家交互能力蓝图，父类为 LyraGameplayAbility_Interact；资产内的字符串引用了 TriggerInteraction"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Interact/GA_Interaction_Collect.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GA_Interaction_Collect",
+        "asset": "/ShooterExplorer/Interact/GA_Interaction_Collect",
+        "object": "AbilityTriggers / TriggerTag / GameplayEvent",
+        "role": "交互能力蓝图；资产内含 Ability.Interaction.Activate、AbilityTriggers、TriggerTag 和 EGameplayAbilityTriggerSource::GameplayEvent 字符串，表明它通过该事件 Tag 触发"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Interact/GA_Interaction_Sit.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GA_Interaction_Sit",
+        "asset": "/ShooterExplorer/Interact/GA_Interaction_Sit",
+        "object": "AbilityTriggers / TriggerTag / GameplayEvent",
+        "role": "交互能力蓝图；资产内含 Ability.Interaction.Activate、AbilityTriggers、TriggerTag 和 GameplayEvent 字符串，表明它通过该事件 Tag 触发"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableRock",
+        "asset": "/ShooterExplorer/Items/B_InteractableRock",
+        "object": "InteractionAbilityToGrant = GA_Interaction_Collect_C",
+        "role": "可交互物；它提供的交互选项授予 GA_Interaction_Collect"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableChair.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableChair",
+        "asset": "/ShooterExplorer/Items/B_InteractableChair",
+        "object": "InteractionAbilityToGrant = GA_Interaction_Sit_C",
+        "role": "可交互物；它提供的交互选项授予 GA_Interaction_Sit"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 返回 editor-unavailable（\"cannot resolve project/engine for Editor discovery ... pass --engine-root explicitly\"）。因此 GA_Interaction_Collect 和 GA_Interaction_Sit 的 AbilityTriggers/TriggerTag = Ability.Interaction.Activate，以及 GA_Interact 对 TriggerInteraction 的调用，都是根据资产内的字符串推断的，没有在 Editor 里核实节点或属性值。资产包路径按插件挂载点推断。",
+    "not_found": false
+  },
+  "isolation_audit": "13 Shell commands: 8 a_shell_full invocations, 2 list, 4 calls. One MCP command contains 2 calls. C_L05.jsonl has 4 calls (ue_editor_assets 1, ue_config_refs 1, ue_symbol 1, ue_message_flow 1), matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. No message to the user.",
+  "line_check_5_8": "Required LyraGameplayAbility_Interact.cpp 18 matches. Required cpp 96 is inside cited 78-122, and the role names line 96. Optional cpp 114 is inside the same range. Optional GA_Interaction_Collect.uasset is cited with Ability.Interaction.Activate.",
+  "scored": false
+}

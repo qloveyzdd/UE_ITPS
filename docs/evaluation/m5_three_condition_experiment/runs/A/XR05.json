@@ -1,0 +1,71 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "XR05",
+  "answerer_run": "sand-subagent-8d7d4613-5d79-33da-5df5-d0a81350409f",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 5,
+  "answer": {
+    "question_id": "XR05",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Jump.h",
+        "line": 21,
+        "end_line": 21,
+        "symbol": "ULyraGameplayAbility_Jump",
+        "asset": null,
+        "object": null,
+        "role": "类声明 `class ULyraGameplayAbility_Jump : public ULyraGameplayAbility`，直接继承 ULyraGameplayAbility"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Death.h",
+        "line": 22,
+        "end_line": 22,
+        "symbol": "ULyraGameplayAbility_Death",
+        "asset": null,
+        "object": null,
+        "role": "类声明 `class ULyraGameplayAbility_Death : public ULyraGameplayAbility`，直接继承 ULyraGameplayAbility"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraGameplayAbility_Reset.h",
+        "line": 23,
+        "end_line": 23,
+        "symbol": "ULyraGameplayAbility_Reset",
+        "asset": null,
+        "object": null,
+        "role": "类声明 `class ULyraGameplayAbility_Reset : public ULyraGameplayAbility`，直接继承 ULyraGameplayAbility"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 14,
+        "end_line": 14,
+        "symbol": "ULyraGamePhaseAbility",
+        "asset": null,
+        "object": null,
+        "role": "类声明 `class ULyraGamePhaseAbility : public ULyraGameplayAbility`，直接继承 ULyraGameplayAbility"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraGameplayAbility_FromEquipment.h",
+        "line": 18,
+        "end_line": 18,
+        "symbol": "ULyraGameplayAbility_FromEquipment",
+        "asset": null,
+        "object": null,
+        "role": "类声明 `class ULyraGameplayAbility_FromEquipment : public ULyraGameplayAbility`，直接继承 ULyraGameplayAbility"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/Abilities/LyraGameplayAbility_Interact.h",
+        "line": 23,
+        "end_line": 23,
+        "symbol": "ULyraGameplayAbility_Interact",
+        "asset": null,
+        "object": null,
+        "role": "类声明 `class ULyraGameplayAbility_Interact : public ULyraGameplayAbility`，直接继承 ULyraGameplayAbility"
+      }
+    ],
+    "uncertainty": "ULyraGameplayAbility_RangedWeapon（Source/LyraGame/Weapons/LyraGameplayAbility_RangedWeapon.h:47）继承自 ULyraGameplayAbility_FromEquipment，属于间接子类，因此未列入。Plugins 目录下没有找到直接继承 ULyraGameplayAbility 的 C++ 类。",
+    "not_found": false
+  },
+  "audit": "5 Shell commands, all through sandbox/a_shell_full. No saved output files opened.",
+  "line_check_5_8": "The six cited lines are the six direct subclasses of ULyraGameplayAbility. LyraGameplayAbility_RangedWeapon.h line 47 inherits ULyraGameplayAbility_FromEquipment, so it is indirect. These six match the 5.8 expected locations.",
+  "scored": false
+}

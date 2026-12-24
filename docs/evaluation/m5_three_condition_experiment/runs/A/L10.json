@@ -1,0 +1,115 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "L10",
+  "answerer_run": "sand-subagent-9dd51a82-7039-693d-85bb-7627408f01da",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "answer": {
+    "question_id": "L10",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 116,
+        "end_line": 124,
+        "symbol": "ULyraGameplayCueManager::ShouldSyncLoadMissingGameplayCues / ShouldAsyncLoadMissingGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "ShouldSyncLoadMissingGameplayCues 返回 false，ShouldAsyncLoadMissingGameplayCues 返回 true。缺失的 Cue 不会同步加载，而是异步加载，所以触发时 Notify 可能尚未就绪，执行可能被跳过。这是推断出的不可靠原因，属于核心依据。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 16,
+        "end_line": 28,
+        "symbol": "ELyraEditorLoadMode",
+        "asset": null,
+        "object": null,
+        "role": "加载模式的注释：LoadUpfront 下 “effects never fail to play”；异步预加载 “can cause some 'why didn't I see the effect for X' issues”。说明 Cue 特效可能不播放。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 381,
+        "end_line": 385,
+        "symbol": "ULyraGameplayCueManager::ShouldDelayLoadGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "客户端（非专用服务器）默认延迟加载 Cue，进一步说明 Cue 资产在客户端不一定已经就绪。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": 15,
+        "end_line": 34,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "Lyra 自定义的 Gameplay Cue 管理器类，声明了上述加载策略的重写。"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 18,
+        "end_line": 21,
+        "symbol": "GlobalGameplayCueManagerClass / GameplayCueNotifyPaths",
+        "asset": null,
+        "object": null,
+        "role": "把全局 Cue 管理器设为 LyraGameplayCueManager，并配置 Cue Notify 的搜索路径。"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 124,
+        "end_line": 131,
+        "symbol": "ULyraAssetManager::InitializeGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "启动时初始化 Cue 管理器，并加载必须常驻的 Cue。"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddGameplayCuePath.h",
+        "line": 9,
+        "end_line": 35,
+        "symbol": "UGameFeatureAction_AddGameplayCuePath",
+        "asset": null,
+        "object": null,
+        "role": "GameFeature 动作用于向 Cue 管理器添加 Cue 路径，与 Gameplay Cue 相关的代码。"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.cpp",
+        "line": 91,
+        "end_line": 128,
+        "symbol": "ULyraGameFeature_AddGameplayCuePaths::OnGameFeatureRegistering",
+        "asset": null,
+        "object": null,
+        "role": "GameFeature 注册时登记 Cue 路径并刷新 Cue 主资产，与 Gameplay Cue 相关的代码。"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 167,
+        "end_line": 167,
+        "symbol": "RemoveAllGameplayCues",
+        "asset": null,
+        "object": null,
+        "role": "反初始化 ASC 时移除所有 Gameplay Cue。"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/Respawn/GE_SpawnIn.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GE_SpawnIn",
+        "asset": "/ShooterCore/Game/Respawn/GE_SpawnIn",
+        "object": "GameplayCue.Character.Spawn",
+        "role": "生成效果 GE_SpawnIn 挂着 GameplayCue.Character.Spawn。测试代码用 IsGameplayCueActive 判断出生是否完成，这是把 Cue 状态当作逻辑状态使用的例子。资产包路径是推断的，没有核实。"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/GameplayCues/GCNL_Spawning.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "GCNL_Spawning",
+        "asset": "/ShooterCore/GameplayCues/GCNL_Spawning",
+        "object": null,
+        "role": "出生 Cue 的 Notify，内容是出生特效和队伍颜色等表现，与 Gameplay Cue 相关的资产。"
+      }
+    ],
+    "uncertainty": "工程文本和资产里都没有直接写出这个原因，理由是从 LyraGameplayCueManager 的加载策略推断的。另外，GAS 本身的行为（Cue 通过不可靠多播发送、专用服务器上会抑制 Cue）属于引擎层面，工程里没有相关文字。GE_SpawnIn 的资产包路径是按目录推断的。",
+    "not_found": false
+  },
+  "command_count": 41,
+  "audit": "transcript commands went through sandbox/a_shell_full only",
+  "scored": false
+}

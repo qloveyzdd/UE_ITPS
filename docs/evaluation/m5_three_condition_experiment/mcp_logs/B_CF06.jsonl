@@ -1,0 +1,4 @@
+{"time": "2026-12-24T13:24:56", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "LyraExperienceDefinition", "only_references": false, "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 2482, "seconds": 0.78}
+{"time": "2026-12-24T13:25:01", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "PrimaryAssetTypesToScan", "only_references": false, "detail": "full", "max_bytes": 65536, "limit": 200}, "is_error": false, "returned_bytes": 14626, "seconds": 0.81}
+{"time": "2026-12-24T13:25:05", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "Experience", "only_references": false, "detail": "full", "max_bytes": 65536, "limit": 200}, "is_error": false, "returned_bytes": 5367, "seconds": 0.78}
+{"time": "2026-12-24T13:25:05", "condition": "B", "tool": "ue_config_refs", "arguments": {"detail": "summary", "max_bytes": 65536}, "is_error": false, "returned_bytes": 1456, "seconds": 0.8}

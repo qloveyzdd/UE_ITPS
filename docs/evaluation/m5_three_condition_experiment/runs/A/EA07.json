@@ -1,0 +1,35 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "EA07",
+  "answerer_run": "sand-subagent-94bc1d6c-3945-1fae-1b4a-466f95a3e06d",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 21,
+  "answer": {
+    "question_id": "EA07",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "AbilityTagRelationships",
+        "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+        "object": "AbilityTagRelationships[0..8] (FLyraAbilityTagRelationship: AbilityTag / AbilityTagsToBlock / AbilityTagsToCancel / ActivationRequiredTags / ActivationBlockedTags)",
+        "role": "ULyraAbilityTagRelationshipMapping 资产，共 9 条关系。出现的能力 Tag（Ability.*）：Ability.Type.Action、Ability.Type.Action.ADS、Ability.Type.Action.Dash、Ability.Type.Action.Drop、Ability.Type.Action.Emote、Ability.Type.Action.Grenade、Ability.Type.Action.Melee、Ability.Type.Action.Reload、Ability.Type.Action.WeaponFire。出现的状态 Tag（Status.*）：Status.Death.Dead、Status.Death.Dying（位于 [0] Ability.Type.Action 的 ActivationBlockedTags）。另外还出现 Movement.Mode.Falling（位于 [8] Ability.Type.Action.Emote 的 ActivationBlockedTags）。"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": 14,
+        "end_line": 49,
+        "symbol": "FLyraAbilityTagRelationship / ULyraAbilityTagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "定义资产的结构：AbilityTag（单个能力 Tag）以及 AbilityTagsToBlock、AbilityTagsToCancel、ActivationRequiredTags、ActivationBlockedTags 四个容器"
+      }
+    ],
+    "uncertainty": "Movement.Mode.Falling 出现在状态相关的 ActivationBlockedTags 中，但它的前缀是 Movement 而不是 Status，所以不确定题目里的“状态 Tag”是否包含它。资产是二进制文件，没有行号。",
+    "not_found": false
+  },
+  "audit": "Exported transcript shows 21 Shell commands, all through sandbox/a_shell_full. The answerer listed 20; the extra command is the later rg. Python parsing read the od dump from the pipe. No saved output files opened.",
+  "line_check_5_8": "Asset strings contain Ability.Type.Action and its ADS, Dash, Drop, Emote, Grenade, Melee, Reload and WeaponFire children, plus Status.Death.Dead, Status.Death.Dying and Movement.Mode.Falling. The 5.8 asset-content recheck lists the same 12 tags. Header: line 14 is struct FLyraAbilityTagRelationship, line 49 is AbilityTagRelationships.",
+  "scored": false
+}

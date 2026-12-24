@@ -1,0 +1,49 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA01",
+  "answerer_run": "sand-subagent-a5bbb213-c8f6-8119-1de6-50c8eef36b08",
+  "mcp_calls": {
+    "list": 2,
+    "call": 15
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets calls failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer named the blueprint package /Game/B_LyraGameMode but did not confirm the parent class; ALyraGameMode was only a named candidate, and the optional LyraGameMode.h line 37 was mentioned in uncertainty.",
+  "answer": {
+    "question_id": "EA01",
+    "locations": [
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": "ParentClass",
+        "role": "蓝图 B_LyraGameMode 资产本身，其父类记录在该蓝图的 ParentClass 中；因 Editor 不可用未能读取"
+      },
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "GlobalDefaultGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": null,
+        "role": "配置引用 /Game/B_LyraGameMode.B_LyraGameMode_C，可定位该蓝图资产，但不含父类信息"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ALyraGameMode",
+        "asset": null,
+        "object": null,
+        "role": "同名 C++ 类 ALyraGameMode 的声明文件（候选父类；未证实是 B_LyraGameMode 的父类）"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 的 blueprint_structure、asset_graph 和 blueprint 三种调用都返回 editor-unavailable（\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly\"），所以没能读到蓝图的父类。离线知识图里资产节点 /Game/B_LyraGameMode 只有一条来自 Config/DefaultEngine.ini:71 的 REFERENCES 入边，没有父类关系。因此无法确认 B_LyraGameMode 的父类 C++ 类；ALyraGameMode（Source/LyraGame/GameModes/LyraGameMode.h，其自身继承 AModularGameModeBase，见第 37 行）只是按命名推测的候选。磁盘上的 .uasset 路径也没有经过工具确认，所以 path 填 null。",
+    "not_found": false
+  },
+  "isolation_audit": "17 Shell commands, all through mcp_call.py: 2 list, 15 calls. D_EA01.jsonl has 15 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer did not post a progress note.",
+  "line_check_5_8": "Required Content/B_LyraGameMode.uasset ParentClass LyraGameMode was not confirmed. Optional LyraGameMode.h 37 ALyraGameMode is mentioned in uncertainty, not as a confirmed parent. Status is editor_unavailable rather than a scored miss.",
+  "scored": false
+}

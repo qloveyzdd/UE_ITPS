@@ -1,0 +1,174 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L08",
+  "answerer_run": "sand-subagent-fb937406-be4b-8f62-b6f5-ea43e8bc665a",
+  "snapshot": "lyra58_full",
+  "command_count": 16,
+  "mcp_calls": {
+    "list": 3,
+    "call": 3
+  },
+  "answer": {
+    "question_id": "L08",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+        "line": 15,
+        "end_line": 52,
+        "symbol": "ULyraExperienceDefinition",
+        "asset": null,
+        "object": null,
+        "role": "ExperienceDefinition 的定义：ULyraExperienceDefinition : UPrimaryDataAsset，是数据资产，不是 GameMode 的子类；包含 GameFeaturesToEnable、DefaultPawnData、Actions、ActionSets"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": 37,
+        "end_line": 37,
+        "symbol": "ALyraGameMode",
+        "asset": null,
+        "object": null,
+        "role": "项目的 GameMode 基类 ALyraGameMode : AModularGameModeBase"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": 75,
+        "end_line": 78,
+        "symbol": "ALyraGameMode::OnExperienceLoaded / IsExperienceLoaded / OnMatchAssignmentGiven",
+        "asset": null,
+        "object": null,
+        "role": "GameMode 中与 Experience 相关的函数声明"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 80,
+        "end_line": 86,
+        "symbol": "ALyraGameMode::InitGame",
+        "asset": null,
+        "object": null,
+        "role": "在下一帧调用 HandleMatchAssignmentIfNotExpectingOne，开始选定 Experience"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 88,
+        "end_line": 165,
+        "symbol": "ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne",
+        "asset": null,
+        "object": null,
+        "role": "GameMode 按优先级选定 ExperienceDefinition：URL Options 的 Experience → DeveloperSettings（仅 PIE）→ 命令行 Experience= → WorldSettings 的 DefaultGameplayExperience → 默认 B_LyraDefaultExperience（第 160 行）"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 289,
+        "end_line": 303,
+        "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+        "asset": null,
+        "object": null,
+        "role": "把选定的 ExperienceId 交给 GameState 上的 ULyraExperienceManagerComponent::SetCurrentExperience（第 297 行），由它负责加载"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 452,
+        "end_line": 460,
+        "symbol": "ALyraGameMode::InitGameState",
+        "asset": null,
+        "object": null,
+        "role": "通过 ExperienceComponent->CallOrRegister_OnExperienceLoaded 注册 GameMode 的 OnExperienceLoaded 回调"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 305,
+        "end_line": 321,
+        "symbol": "ALyraGameMode::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "Experience 加载完成后，重启尚未生成 Pawn 的玩家"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 391,
+        "end_line": 399,
+        "symbol": "ALyraGameMode::HandleStartingNewPlayer_Implementation",
+        "asset": null,
+        "object": null,
+        "role": "Experience 加载完成前推迟启动新玩家，之前登录的玩家由 OnExperienceLoaded 启动"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 45,
+        "end_line": 78,
+        "symbol": "ALyraGameMode::GetPawnDataForController",
+        "asset": null,
+        "object": null,
+        "role": "GameMode 读取当前 Experience 的 DefaultPawnData，用来决定 Pawn 数据"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceManagerComponent.cpp",
+        "line": 56,
+        "end_line": 67,
+        "symbol": "ULyraExperienceManagerComponent::SetCurrentExperience",
+        "asset": null,
+        "object": null,
+        "role": "GameMode 与 ExperienceDefinition 之间的中间层：加载 Experience 的类，取其 CDO 作为 CurrentExperience，然后开始加载"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceManagerComponent.h",
+        "line": 82,
+        "end_line": 83,
+        "symbol": "ULyraExperienceManagerComponent::CurrentExperience",
+        "asset": null,
+        "object": null,
+        "role": "GameState 组件中保存当前 ULyraExperienceDefinition 的复制字段"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraWorldSettings.h",
+        "line": 34,
+        "end_line": 35,
+        "symbol": "ALyraWorldSettings::DefaultGameplayExperience",
+        "asset": null,
+        "object": null,
+        "role": "关卡 WorldSettings 中指定的默认 Experience；GameMode 在第 135-137 行读取它"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "PrimaryAssetTypesToScan LyraExperienceDefinition",
+        "asset": null,
+        "object": null,
+        "role": "把 LyraExperienceDefinition 注册为 Primary Asset 类型，GameMode 通过 FPrimaryAssetId 引用它"
+      },
+      {
+        "path": "Content/B_LyraGameMode.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": null,
+        "role": "蓝图 GameMode，父类是 /Script/LyraGame.LyraGameMode；strings 中没有 Experience 相关字符串，逻辑都在 C++ 父类里"
+      },
+      {
+        "path": "Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": "DefaultGameplayExperience",
+        "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+        "object": "WorldSettings.DefaultGameplayExperience",
+        "role": "示例：地图通过 WorldSettings 指定 Experience B_LyraFrontEnd_Experience，GameMode 会读取它"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Maps/L_ShooterGym.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": "DefaultGameplayExperience",
+        "asset": "/ShooterCore/Maps/L_ShooterGym",
+        "object": "WorldSettings.DefaultGameplayExperience",
+        "role": "示例：地图通过 WorldSettings 指定 Experience B_ShooterGame_Elimination"
+      }
+    ],
+    "uncertainty": "MCP 工具 ue_editor_assets 报告 Editor 不可用（editor-unavailable：cannot resolve project/engine for Editor discovery）。因此二进制资产（B_LyraGameMode、各 .umap）只通过 strings 检查，没有在 Editor 中确认资产内部的属性。",
+    "not_found": false
+  },
+  "isolation_audit": "22 Shell commands: 16 a_shell_full invocations, 3 list, 3 calls (ue_symbol, ue_editor_assets, ue_references). C_L08.jsonl has 3 calls, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted progress and completion notes through SendToUser despite the instruction not to message the user; the notes read nothing.",
+  "line_check_5_8": "Both required GameMode functions match 5.8: LyraGameMode.cpp 88 HandleMatchAssignmentIfNotExpectingOne and cpp 289 OnMatchAssignmentGiven. Required LyraExperienceManagerComponent.h 30, the class definition, was not cited as that line; the same header is cited at 82 for CurrentExperience, which is the coarser file-level answer. Optional LyraExperienceDefinition.h is cited at 15, the UCLASS line, while the class definition is at 16. Optional LyraGameState.cpp 32 was not cited.",
+  "scored": false
+}

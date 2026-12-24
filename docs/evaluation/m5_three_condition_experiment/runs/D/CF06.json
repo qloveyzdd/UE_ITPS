@@ -1,0 +1,28 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "CF06",
+  "answerer_run": "sand-subagent-7e53b3f2-acdc-9591-b9cb-db70f898eace",
+  "mcp_calls": {
+    "list": 2,
+    "call": 4
+  },
+  "answer": {
+    "question_id": "CF06",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "LyraExperienceDefinition",
+        "asset": null,
+        "object": "[/Script/Engine.AssetManagerSettings] +PrimaryAssetTypesToScan",
+        "role": "LyraExperienceDefinition 主资产类型的登记项；Directories 只登记了 /Game/System/Experiences 一个扫描目录（bApplyRecursively=True）。同一行还把 /Game/System/FrontEnd/B_LyraFrontEnd_Experience.B_LyraFrontEnd_Experience 列为 SpecificAssets，它是单个指定资产，不是扫描目录。"
+      }
+    ],
+    "uncertainty": "没有找到其他 PrimaryAssetTypesToScan 登记项涉及 LyraExperienceDefinition。按 ExperienceDefinition 查询时，只多出第 66 行的 LyraUserFacingExperienceDefinition，那是另一个类型。",
+    "not_found": false
+  },
+  "isolation_audit": "6 Shell commands, all through mcp_call.py: 2 list, 4 calls, all ue_config_refs. D_CF06.jsonl has 4 calls, matching. No project files read, no saved output files opened. The first truncated list output was left unread; the second list was piped through python3. ue_symbol was not used.",
+  "line_check_5_8": "Required DefaultGame.ini 65 PrimaryAssetTypesToScan: LyraExperienceDefinition matches.",
+  "scored": false
+}

@@ -1,0 +1,66 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "CF06",
+  "answerer_run": "sand-subagent-4af203b7-79a8-bf0b-4d4d-40d58001ffde",
+  "snapshot": "lyra58_full",
+  "command_count": 35,
+  "mcp_calls": {
+    "list": 3,
+    "call": 3
+  },
+  "answer": {
+    "question_id": "CF06",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "[/Script/Engine.AssetManagerSettings] +PrimaryAssetTypesToScan (PrimaryAssetType=\"LyraExperienceDefinition\")",
+        "asset": null,
+        "object": "Directories=((Path=\"/Game/System/Experiences\"))",
+        "role": "项目配置把 LyraExperienceDefinition 主资产类型登记为扫描 /Game/System/Experiences（bApplyRecursively=True）；同一行还用 SpecificAssets 单独登记了 /Game/System/FrontEnd/B_LyraFrontEnd_Experience.B_LyraFrontEnd_Experience，后者是具体资产，不是扫描目录"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/ShooterCore.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "PrimaryAssetTypesToScan / LyraExperienceDefinition",
+        "asset": "/ShooterCore/ShooterCore",
+        "object": "PrimaryAssetTypesToScan[LyraExperienceDefinition].Directories = [\"Experiences\", \"System/Experiences\"]",
+        "role": "ShooterCore 的 GameFeatureData 为 LyraExperienceDefinition 登记了两个相对目录，对应插件挂载路径 /ShooterCore/Experiences 和 /ShooterCore/System/Experiences"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/ShooterExplorer.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "PrimaryAssetTypesToScan / LyraExperienceDefinition",
+        "asset": "/ShooterExplorer/ShooterExplorer",
+        "object": "PrimaryAssetTypesToScan[LyraExperienceDefinition].Directories = [\"System/Experiences\"]",
+        "role": "ShooterExplorer 的 GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录，对应 /ShooterExplorer/System/Experiences"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterTests/Content/ShooterTests.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "PrimaryAssetTypesToScan / LyraExperienceDefinition",
+        "asset": "/ShooterTests/ShooterTests",
+        "object": "PrimaryAssetTypesToScan[LyraExperienceDefinition].Directories = [\"System/Experiences\"]",
+        "role": "ShooterTests 的 GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录，对应 /ShooterTests/System/Experiences"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/Content/TopDownArena.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "PrimaryAssetTypesToScan / LyraExperienceDefinition",
+        "asset": "/TopDownArena/TopDownArena",
+        "object": "PrimaryAssetTypesToScan[LyraExperienceDefinition].Directories = [\"System/Experiences\"]",
+        "role": "TopDownArena 的 GameFeatureData 为 LyraExperienceDefinition 登记的扫描目录，对应 /TopDownArena/System/Experiences"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 的两次调用都返回 editor-unavailable（Cannot resolve one Engine installation for .../LyraStarterGame.uproject; pass --engine-root explicitly），所以没法用 Editor 核对。各 GameFeatureData 里的 PrimaryAssetTypesToScan 内容是用 strings 加自写的二进制解析读出来的。插件里存的是相对路径，加上插件挂载前缀后的完整路径是推断出来的。如果题目里的“配置”只指 .ini 文件，那么只有 Config/DefaultGame.ini:65 这一处。ShooterMaps 的 GameFeatureData 没有登记 LyraExperienceDefinition。",
+    "not_found": false
+  },
+  "isolation_audit": "36 Shell commands: 35 a_shell_full invocations (four commands invoked a_shell_full more than once) and 6 mcp_call.py invocations (3 list, 3 call). C_CF06.jsonl has 3 calls, matching. One asset scan through a_shell_full was backgrounded after 30 seconds. AwaitShell reported completion and named the saved terminal output but did not print it, and the transcript shows no later read of that file. Noted, not a deviation that reads saved output. Read-only python3 open of GameFeatureData assets inside a_shell_full. No direct file reads outside the two allowed paths. The answerer did not post to the task thread.",
+  "line_check_5_8": "Required Config/DefaultGame.ini 65 matches 5.8 and registers scan directory /Game/System/Experiences. Also listed four GameFeatureData assets that exist and whose strings include PrimaryAssetTypesToScan, LyraExperienceDefinition, and Experiences directory names.",
+  "scored": false
+}

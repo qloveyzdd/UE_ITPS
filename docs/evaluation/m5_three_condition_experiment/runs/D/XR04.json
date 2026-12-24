@@ -1,0 +1,37 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "XR04",
+  "answerer_run": "sand-subagent-e492fdb6-7716-6d75-1534-540111b93a78",
+  "mcp_calls": {
+    "list": 2,
+    "call": 17
+  },
+  "answer": {
+    "question_id": "XR04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 215,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "调用点：UninitializeComponent 直接调用 UnequipItem（callee 为 UnequipItem）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 117,
+        "end_line": null,
+        "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "调用点：UnequipItemInSlot 通过 EquipmentManager.UnequipItem 调用"
+      }
+    ],
+    "uncertainty": "ue_references（direction=callers）和知识图谱的 incoming CALLS_FUNCTION 都只给出这 2 个 C++ 调用者，两处都解析为 unique_project_definition。UnequipItem 的定义在 Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp:167。ue_editor_assets（blueprint_references，target=UnequipItem）失败，报 editor-unavailable：“cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject”。因此没有核实蓝图里是否调用了 UnequipItem，例如蓝图调用这个 BlueprintCallable 函数。ue_references 返回的 unresolved_summary 是全工程范围的（共 13557 条，每次只显示 50 条），其中没有出现 UnequipItem。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 18 Shell commands: 2 list + 17 calls after loop expansion. Literal call occurrences are 16; one 2-item evidence loop adds 1, giving 17. D_XR04.jsonl has 17 calls (ue_graph_query 11, ue_references 5, ue_editor_assets 1), matching. ue_symbol was not called. Truncated outputs were piped to python3. No project file reads. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Both required callers match: LyraEquipmentManagerComponent.cpp 215 UninitializeComponent, and LyraQuickBarComponent.cpp 117 UnequipItemInSlot.",
+  "scored": false
+}

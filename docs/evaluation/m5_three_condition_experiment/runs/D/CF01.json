@@ -1,0 +1,46 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "CF01",
+  "answerer_run": "sand-subagent-f10654b7-349c-fdad-30c4-eda96e41a9a6",
+  "mcp_calls": {
+    "list": 2,
+    "call": 14
+  },
+  "answer": {
+    "question_id": "CF01",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 31,
+        "end_line": 31,
+        "symbol": "AssetManagerClassName",
+        "asset": null,
+        "object": "[/Script/Engine.Engine] AssetManagerClassName",
+        "role": "配置项，指定项目使用的 AssetManager 类为 /Script/LyraGame.LyraAssetManager"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAssetManager",
+        "asset": null,
+        "object": null,
+        "role": "ULyraAssetManager 类的 C++ 定义（类节点所在的头文件）；类的字段在第 89、97、110 行"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAssetManager",
+        "asset": null,
+        "object": null,
+        "role": "ULyraAssetManager 成员函数的实现文件，例如构造函数在第 35 行"
+      }
+    ],
+    "uncertainty": "工具给出的类节点位置只有 Source/LyraGame/System/LyraAssetManager.h，没有类声明所在的行号，所以这个位置的 line 留空。按 C++ 惯例，类定义在头文件里；.cpp 里是成员函数实现，作为补充列出。",
+    "not_found": false
+  },
+  "isolation_audit": "16 Shell commands, all through mcp_call.py: 2 list and 14 calls. D_CF01.jsonl has 14 calls, matching. Output was piped to python3; no saved output files were opened. No project files were read. ue_symbol was not used. The answerer looked up SendToUser and posted a completion note despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required Config/DefaultEngine.ini line 31 AssetManagerClassName matches the moved 5.8 line. Required Source/LyraGame/System/LyraAssetManager.h ULyraAssetManager is cited at file level without expected line 31.",
+  "scored": false
+}

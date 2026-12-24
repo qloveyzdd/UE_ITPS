@@ -1,0 +1,48 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "CF01",
+  "answerer_run": "sand-subagent-22c2b892-b24c-6c22-245b-4a2cdd7a554b",
+  "snapshot": "lyra58_full",
+  "command_count": 5,
+  "mcp_calls": {
+    "list": 2,
+    "call": 2
+  },
+  "answer": {
+    "question_id": "CF01",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 31,
+        "end_line": 31,
+        "symbol": "AssetManagerClassName",
+        "asset": null,
+        "object": "[/Script/Engine.Engine] AssetManagerClassName=/Script/LyraGame.LyraAssetManager",
+        "role": "配置项：指定项目使用的 AssetManager 类为 /Script/LyraGame.LyraAssetManager"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.h",
+        "line": 31,
+        "end_line": 120,
+        "symbol": "ULyraAssetManager",
+        "asset": null,
+        "object": null,
+        "role": "C++ 类定义：ULyraAssetManager : public UAssetManager（第 30 行为 UCLASS(MinimalAPI, Config = Game)，第 120 行为 };）"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAssetManager",
+        "asset": null,
+        "object": null,
+        "role": "该类成员函数的 C++ 实现文件（补充）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "9 Shell commands: 5 a_shell_full invocations, 2 list, 2 calls. C_CF01.jsonl has 2 calls (ue_config_refs 1, ue_symbol 1), matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Both required locations match the moved 5.8 lines: DefaultEngine.ini 31 AssetManagerClassName, and LyraAssetManager.h 31 ULyraAssetManager. The implementation file LyraAssetManager.cpp is supplementary.",
+  "scored": false
+}

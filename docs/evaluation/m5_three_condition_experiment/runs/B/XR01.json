@@ -1,0 +1,28 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "XR01",
+  "answerer_run": "sand-subagent-8e18de01-51b4-6841-741d-ece7d07932dd",
+  "mcp_calls": {
+    "list": 2,
+    "call": 12
+  },
+  "answer": {
+    "question_id": "XR01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 100,
+        "end_line": null,
+        "symbol": "ULyraQuickBarComponent::EquipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "唯一的 C++ 调用点：在 EquipItemInSlot（定义于第 86 行）中，通过 EquipmentManager.EquipItem 直接调用 ULyraEquipmentManagerComponent::EquipItem（调用表达式为 EquipmentManager->EquipItem()）"
+      }
+    ],
+    "uncertainty": "C++ 层面的结果是一致的：ue_references 用限定名和简名查询都只返回 1 个调用者，知识图谱中指向该函数的入边也只有这一条 CALLS_FUNCTION。不过蓝图方面没能核实：ue_editor_assets blueprint_references 报错 editor-unavailable，所以无法排除蓝图调用。另外，ue_references 的 unresolved_summary 是整个工程的统计，返回的样本里没有与 EquipItem 相关的条目；图谱中也没有蓝图节点。",
+    "not_found": false
+  },
+  "isolation_audit": "14 Shell commands, all through mcp_call.py. Transcript has 2 list and 12 call invocations, matching B_XR01.jsonl (12 calls). Truncated outputs were piped to python3. No project file reads and no saved output files opened. ue_editor_assets returned editor-unavailable; the answerer recorded that in uncertainty and did not switch to reading files. XR01 is not an Editor-set question. The answerer said it did not post into the task thread.",
+  "line_check_5_8": "The only required expected call site matches 5.8: LyraQuickBarComponent.cpp line 100. Text search finds that one call, plus the definition at LyraEquipmentManagerComponent.cpp 148 and the declaration at LyraEquipmentManagerComponent.h 123, which the answerer mentioned separately and correctly excluded as non-calls.",
+  "scored": false
+}

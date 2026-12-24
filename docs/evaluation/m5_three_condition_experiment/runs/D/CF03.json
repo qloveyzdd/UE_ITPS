@@ -1,0 +1,37 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "CF03",
+  "answerer_run": "sand-subagent-462fec20-b727-f33d-27d8-d50ac660b08a",
+  "mcp_calls": {
+    "list": 2,
+    "call": 5
+  },
+  "answer": {
+    "question_id": "CF03",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 73,
+        "end_line": 73,
+        "symbol": "GameDefaultMap",
+        "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+        "object": "[/Script/EngineSettings.GameMapsSettings] GameDefaultMap",
+        "role": "游戏默认启动地图的配置项，值为 /Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd"
+      },
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 74,
+        "end_line": 74,
+        "symbol": "EditorStartupMap",
+        "asset": "/Game/System/DefaultEditorMap/L_DefaultEditorOverview",
+        "object": "[/Script/EngineSettings.GameMapsSettings] EditorStartupMap",
+        "role": "对照项：编辑器启动时打开的地图，不是游戏默认启动地图"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 6 Shell commands: 2 list + 5 calls. One command contains 2 calls. D_CF03.jsonl has 5 calls, all ue_config_refs, matching. ue_symbol was not called. Truncated outputs were piped to python3. No project file reads. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required DefaultEngine.ini 73 GameDefaultMap matches the moved 5.8 line, and the value names L_LyraFrontEnd. Optional map file Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap was not cited as a file path; the package path was given. EditorStartupMap at line 74 is a contrast, not the game default.",
+  "scored": false
+}

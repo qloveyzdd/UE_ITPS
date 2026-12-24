@@ -1,0 +1,57 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "EA05",
+  "answerer_run": "sand-subagent-5354d5ab-0bf2-e4d7-e11e-357d19e94bb2",
+  "snapshot": "lyra58_full",
+  "command_count": 23,
+  "mcp_calls": {
+    "list": 3,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "EA05",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableChair_C",
+        "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+        "object": "PersistentLevel actors: B_InteractableRock_C_1 (ActorLabel \"Chair1\"), B_InteractableRock_C_2 (ActorLabel \"Chair2\"), B_InteractableRock_C_0 (ActorLabel \"Chair3\"), B_InteractableRock_C_4 (ActorLabel \"Chair4\")",
+        "role": "关卡中放置的 4 个可交互椅子 Actor。它们的类是 B_InteractableChair_C，但内部对象名以 B_InteractableRock_C_ 开头；每个都带有 SmartObject、ContextualAnimSceneActor、Back、Base 组件"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableRock_C",
+        "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+        "object": "PersistentLevel actors: B_InteractableRock_C_3 (ActorLabel \"B_InteractableRock3\"), B_InteractableRock_C_5 (ActorLabel \"B_InteractableRock6\")",
+        "role": "关卡中放置的 2 个可交互岩石 Actor，类为 B_InteractableRock_C，带有 StaticMesh 组件"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableChair.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableChair_C",
+        "asset": "/ShooterExplorer/Items/B_InteractableChair",
+        "object": "ParentClass LyraWorldCollectable; InteractionOption / InteractionAbilityToGrant -> GA_Interaction_Sit; SmartObject; ContextualAnimSceneActor",
+        "role": "椅子可交互 Actor 的蓝图类，父类为 LyraWorldCollectable，交互时授予 GA_Interaction_Sit"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Items/B_InteractableRock.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_InteractableRock_C",
+        "asset": "/ShooterExplorer/Items/B_InteractableRock",
+        "object": "ParentClass LyraWorldCollectable; InteractionOption / InteractionAbilityToGrant -> GA_Interaction_Collect",
+        "role": "岩石可交互 Actor 的蓝图类，父类为 LyraWorldCollectable，交互时授予 GA_Interaction_Collect"
+      }
+    ],
+    "uncertainty": "ue_editor_assets(level_actors) 调用失败，报 editor-unavailable：“cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly”。因此 Actor 列表来自离线解析 .umap 的导出表（类、Outer 为 PersistentLevel）、各 Actor 的组件 Outer 关系以及 ActorLabel 字符串。文件是二进制，没有行号。注意：4 个椅子实例的内部名是 B_InteractableRock_C_0/1/2/4，但类其实是 B_InteractableChair_C，ActorLabel 为 Chair3/Chair1/Chair2/Chair4。关卡里还有 10 个 StaticMeshActor（Cube、Cube2–Cube9、Cube11），它们不是可交互类，未计入。",
+    "not_found": false
+  },
+  "isolation_audit": "27 Shell commands: 23 a_shell_full invocations, 3 list, 1 call. C_EA05.jsonl has 1 call, matching. Map and asset contents were read with strings and read-only python inside a_shell_full. One command used cat > /dev/null, which writes nothing to the project. No direct file reads outside the allowed paths and no saved output files opened. The completion arrived in the transcript without a separate completion notice; it is saved here once.",
+  "line_check_5_8": "Required map Plugins/GameFeatures/ShooterExplorer/Content/Maps/L_InteractionTestMap.umap is cited, and the required rock actors B_InteractableRock3 and B_InteractableRock6 are named. Optional chair actors are also named, with labels Chair1 through Chair4. Editor was unavailable, but condition C also had the map file, and the answer was produced rather than left empty.",
+  "scored": false
+}

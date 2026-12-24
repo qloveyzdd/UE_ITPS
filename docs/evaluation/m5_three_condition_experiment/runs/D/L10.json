@@ -1,0 +1,127 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "L10",
+  "answerer_run": "sand-subagent-4d94d5a2-7bcf-554d-c781-d0e1b49baeb9",
+  "mcp_calls": {
+    "list": 2,
+    "call": 48
+  },
+  "answer": {
+    "question_id": "L10",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "Lyra 自定义的 GameplayCueManager 类，是项目里 Gameplay Cue 相关代码的主体；类声明所在行无法从工具结果确认"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": 76,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager::LoadedGameplayTagsToProcess",
+        "asset": null,
+        "object": null,
+        "role": "Cue 管理器的字段，类型为 FLoadedGameplayTagToProcessData（该结构体的构造函数在第 62-63 行）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.cpp",
+        "line": 54,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "Cue 管理器的实现文件：构造函数在第 54 行，Get 在第 59 行，OnCreated 在第 64 行，LoadAlwaysLoadedCues 在第 71 行，ShouldSyncLoadMissingGameplayCues 在第 116 行，ShouldAsyncLoadMissingGameplayCues 在第 121 行，ShouldDelayLoadGameplayCues 在第 381 行，RefreshGameplayCuePrimaryAsset 在第 391 行"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 124,
+        "end_line": null,
+        "symbol": "ULyraAssetManager::InitializeGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "启动时初始化 Gameplay Cue 管理器；第 128 行调用 ULyraGameplayCueManager::Get，第 130 行调用 LoadAlwaysLoadedCues"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddGameplayCuePath.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "UGameFeatureAction_AddGameplayCuePath",
+        "asset": null,
+        "object": null,
+        "role": "GameFeature 动作用于添加 Gameplay Cue 路径；GetDirectoryPathsToAdd 在第 29 行，实现在 GameFeatureAction_AddGameplayCuePath.cpp（构造函数第 12 行，IsDataValid 第 19 行）"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.cpp",
+        "line": 91,
+        "end_line": null,
+        "symbol": "ULyraGameFeature_AddGameplayCuePaths::OnGameFeatureRegistering",
+        "asset": null,
+        "object": null,
+        "role": "GameFeature 注册时加入 Cue 路径，第 123 行调用 RefreshGameplayCuePrimaryAsset；注销处理 OnGameFeatureUnregistering 在第 130 行；类声明在 LyraGameFeaturePolicy.h"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.cpp",
+        "line": 33,
+        "end_line": null,
+        "symbol": "GetGameplayCueDefaultClasses",
+        "asset": null,
+        "object": null,
+        "role": "编辑器侧 Gameplay Cue 辅助函数；GetGameplayCueInterfaceClasses 在第 42 行，GetGameplayCuePath 在第 56 行"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 18,
+        "end_line": 21,
+        "symbol": "GlobalGameplayCueManagerClass / GameplayCueNotifyPaths",
+        "asset": null,
+        "object": null,
+        "role": "第 18 行把 GlobalGameplayCueManagerClass 设为 LyraGameplayCueManager，第 19 行是 GlobalGameplayCueManagerName，第 20-21 行把 GameplayCueNotifyPaths 设为 /Game/GameplayCueNotifies 和 /Game/GameplayCues"
+      },
+      {
+        "path": "Config/DefaultEditor.ini",
+        "line": 10,
+        "end_line": 12,
+        "symbol": "NewAssetDefaultClasses",
+        "asset": null,
+        "object": null,
+        "role": "编辑器新建资产的默认类配置，涉及 GameplayCueNotify_Burst、BurstLatent 和 Looping"
+      },
+      {
+        "path": "Source/LyraGame/Messages/LyraVerbMessageHelpers.cpp",
+        "line": 68,
+        "end_line": null,
+        "symbol": "ULyraVerbMessageHelpers::VerbMessageToCueParameters",
+        "asset": null,
+        "object": null,
+        "role": "在 VerbMessage（Gameplay Message）和 GameplayCueParameters 之间转换；反向转换 CueParametersToVerbMessage 在第 83 行"
+      },
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/GameplayCueNotifies",
+        "object": null,
+        "role": "配置中登记的 Gameplay Cue Notify 内容路径"
+      },
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/GameplayCues",
+        "object": null,
+        "role": "配置中登记的 Gameplay Cue 内容路径"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 和 ue_message_flow(include_editor) 都返回 editor-unavailable（无法为该工程确定唯一的 Engine 安装），ue_project_overview 显示没有匹配的 Editor 会话。因此 /Game/GameplayCueNotifies 和 /Game/GameplayCues 下的蓝图 Cue 资产没有检查。可用工具只给出符号和位置，不返回源码或注释文本，所以没能确认说明“为什么 Gameplay Cue 不应承担必须可靠同步的游戏逻辑”的那段文字具体在哪一行。它可能在上面某个 Cue 相关文件的注释里，也可能在 LyraGameState 的消息多播相关代码里：MulticastMessageToClients_Implementation 在 Source/LyraGame/GameModes/LyraGameState.cpp:103，MulticastReliableMessageToClients_Implementation 在第 111 行。这一点没有核实。",
+    "not_found": false
+  },
+  "isolation_audit": "30 Shell commands, all through mcp_call.py: 2 list, 48 logged calls. Two eval invocations in one command failed on quoting before the tool ran and are not in the log. Loops of 4 and 3 were expanded. D_L10.jsonl has 48 calls, matching. Output was piped to python3; no saved output files were opened. No project files read. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h ULyraGameplayCueManager is cited at file level without expected line 21. Optional Config/DefaultGame.ini line 18 GlobalGameplayCueManagerClass and line 20 GameplayCueNotifyPaths are inside cited 18-21, and the role names both lines.",
+  "scored": false
+}

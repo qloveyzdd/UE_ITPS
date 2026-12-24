@@ -1,0 +1,72 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "MS02",
+  "answerer_run": "sand-subagent-d7c39a5c-f9ef-b1c0-0360-15000193efb4",
+  "answer": {
+    "question_id": "MS02",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "UAssistProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "订阅点：通过 UGameplayMessageSubsystem::RegisterListener 用 TAG_Lyra_Elimination_Message 注册监听，回调为 UAssistProcessor::OnEliminationMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "UElimChainProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "订阅点：通过 UGameplayMessageSubsystem::RegisterListener 用 ElimChain::TAG_Lyra_Elimination_Message 注册监听，回调为 UElimChainProcessor::OnEliminationMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "UElimStreakProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "订阅点：通过 UGameplayMessageSubsystem::RegisterListener 用 ElimStreak::TAG_Lyra_Elimination_Message 注册监听，回调为 UElimStreakProcessor::OnEliminationMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 40,
+        "end_line": null,
+        "symbol": "UAssistProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "监听回调函数定义（处理 Lyra.Elimination.Message）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 22,
+        "end_line": null,
+        "symbol": "UElimChainProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "监听回调函数定义（处理 Lyra.Elimination.Message）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+        "line": 22,
+        "end_line": null,
+        "symbol": "UElimStreakProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "监听回调函数定义（处理 Lyra.Elimination.Message）"
+      }
+    ],
+    "uncertainty": "只查了离线 C++ 消息站点，没有扫描蓝图（本题只问 C++）。ue_message_flow 和知识图谱里 Lyra.Elimination.Message 的 SUBSCRIBES_EVENT 都只有上述 3 个订阅点。另有几处频道是动态的，无法静态确定：UGameplayMessageSubsystem::RegisterListener（频道参数 Channel，属于通用 API）、以及 ALyraGameState::MulticastMessageToClients_Implementation、FLyraVerbMessageReplication::RebroadcastMessage、ALyraPlayerState::ClientBroadcastMessage_Implementation 这几处转发点，它们可能转发该消息，但不算直接监听者。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 14
+  },
+  "isolation_audit": "mcp_call.py only; truncated list output piped to python3, no file reads.",
+  "scored": false
+}

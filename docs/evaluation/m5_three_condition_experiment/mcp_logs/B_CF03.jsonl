@@ -1,0 +1,5 @@
+{"time": "2026-12-24T13:20:55", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "Map", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 6017, "seconds": 0.79}
+{"time": "2026-12-24T13:20:58", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "DefaultMap", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 746, "seconds": 0.82}
+{"time": "2026-12-24T13:20:59", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GameMapsSettings", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 2309, "seconds": 0.8}
+{"time": "2026-12-24T13:21:03", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "ServerDefaultMap", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 1033, "seconds": 0.8}
+{"time": "2026-12-24T13:21:04", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "L_LyraFrontEnd", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 5103, "seconds": 0.82}

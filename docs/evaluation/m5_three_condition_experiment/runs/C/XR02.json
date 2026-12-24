@@ -1,0 +1,48 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "XR02",
+  "answerer_run": "sand-subagent-67f5021e-5e68-7ae7-9589-fb880a842223",
+  "snapshot": "lyra58_full",
+  "command_count": 5,
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "XR02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 164,
+        "end_line": 164,
+        "symbol": "ULyraHeroComponent::HandleChangeInitState",
+        "asset": null,
+        "object": null,
+        "role": "唯一调用点：PawnExtComp->InitializeAbilitySystem(LyraPS->GetLyraAbilitySystemComponent(), LyraPS)，在 InitState_DataAvailable -> InitState_DataInitialized 的状态转换中执行"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 105,
+        "end_line": null,
+        "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "被调用函数的定义（参考）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.h",
+        "line": 62,
+        "end_line": null,
+        "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "声明（参考）；未标记 UFUNCTION，因此不能从蓝图调用"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "8 Shell commands plus one AwaitShell: 5 a_shell_full invocations, 2 list, 1 call. C_XR02.jsonl has 1 call, matching. One asset scan was backgrounded after 30 seconds; AwaitShell reported completion and named the saved terminal output but did not print it, and the transcript shows no later read of that file. Noted, not a deviation that reads saved output. No direct file reads outside the allowed paths. No thread note.",
+  "line_check_5_8": "Required call site matches 5.8: LyraHeroComponent.cpp 164. Definition LyraPawnExtensionComponent.cpp 105 and declaration h 62, cited as reference, also match.",
+  "scored": false
+}

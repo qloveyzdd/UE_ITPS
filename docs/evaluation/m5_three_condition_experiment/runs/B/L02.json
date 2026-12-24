@@ -1,0 +1,217 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L02",
+  "answerer_run": "sand-subagent-4c581639-745e-a016-fdc9-93af8c136628",
+  "answer": {
+    "question_id": "L02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 44,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseAbility::GamePhaseTag",
+        "asset": null,
+        "object": null,
+        "role": "阶段 Ability 上的 FGameplayTag 字段，每个阶段用它来标识自己，是区分阶段的依据"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 14,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseAbility",
+        "asset": null,
+        "object": null,
+        "role": "阶段 Ability 基类，继承自 ULyraGameplayAbility；阶段由它的蓝图子类定义"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.h",
+        "line": 22,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseAbility::GetGamePhaseTag",
+        "asset": null,
+        "object": null,
+        "role": "返回 GamePhaseTag，供子系统读取阶段标识"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.cpp",
+        "line": 50,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseAbility::IsDataValid",
+        "asset": null,
+        "object": null,
+        "role": "第 54 行调用 GamePhaseTag.IsValid()，校验阶段必须设置有效的 Gameplay Tag"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.cpp",
+        "line": 25,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseAbility::ActivateAbility",
+        "asset": null,
+        "object": null,
+        "role": "第 31 行调用 ULyraGamePhaseSubsystem::OnBeginPhase，把阶段开始通知给子系统"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseAbility.cpp",
+        "line": 37,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseAbility::EndAbility",
+        "asset": null,
+        "object": null,
+        "role": "第 43 行调用 ULyraGamePhaseSubsystem::OnEndPhase，把阶段结束通知给子系统"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 46,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem",
+        "asset": null,
+        "object": null,
+        "role": "管理阶段的世界子系统；按 Gameplay Tag 提供 StartPhase、WhenPhaseStartsOrIsActive、WhenPhaseEnds、IsPhaseActive 等接口"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "EPhaseTagMatchType",
+        "asset": null,
+        "object": null,
+        "role": "枚举，决定观察者按精确匹配还是层级匹配来比较阶段 Tag；工具没有给出它的行号"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 83,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::FLyraGamePhaseEntry",
+        "asset": null,
+        "object": null,
+        "role": "活动阶段条目，其中 PhaseTag（第 86 行）记录该阶段的 Tag"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 90,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::ActivePhaseMap",
+        "asset": null,
+        "object": null,
+        "role": "按 Ability 句柄保存活动阶段及其 PhaseTag 的映射"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.h",
+        "line": 92,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::FPhaseObserver",
+        "asset": null,
+        "object": null,
+        "role": "阶段观察者，包含 PhaseTag（第 97 行）和 MatchType（第 98 行），用来按 Tag 订阅阶段开始或结束"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 50,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::StartPhase",
+        "asset": null,
+        "object": null,
+        "role": "在 GameState 的 ASC 上给予并激活阶段 Ability（第 57 行 GiveAbilityAndActivateOnce）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 99,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::WhenPhaseStartsOrIsActive",
+        "asset": null,
+        "object": null,
+        "role": "注册以 PhaseTag 和 MatchType 为条件的开始观察者；如果阶段已激活（第 107 行 IsPhaseActive）就立即回调"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 113,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::WhenPhaseEnds",
+        "asset": null,
+        "object": null,
+        "role": "注册以 PhaseTag 和 MatchType 为条件的结束观察者"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 122,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::IsPhaseActive",
+        "asset": null,
+        "object": null,
+        "role": "第 127 行用 PhaseEntry.PhaseTag.MatchesTag 判断指定 Tag 的阶段是否处于活动状态"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 136,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::OnBeginPhase",
+        "asset": null,
+        "object": null,
+        "role": "第 138 行通过 GetGamePhaseTag 取得新阶段的 Tag；第 159 行读取已有阶段的 Tag；第 168 行用 IncomingPhaseTag.MatchesTag 做层级比较，第 173 行取消被新阶段取代的阶段；第 185 行用观察者的 IsMatch 通知匹配的观察者"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 193,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::OnEndPhase",
+        "asset": null,
+        "object": null,
+        "role": "第 195 行通过 GetGamePhaseTag 取得结束阶段的 Tag；第 206 行用观察者的 IsMatch 通知结束观察者"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Phases/LyraGamePhaseSubsystem.cpp",
+        "line": 213,
+        "end_line": null,
+        "symbol": "ULyraGamePhaseSubsystem::FPhaseObserver::IsMatch",
+        "asset": null,
+        "object": null,
+        "role": "按 MatchType 比较观察者的 PhaseTag 和阶段 Tag，第 220 行调用 MatchesTag 做层级匹配"
+      },
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 102,
+        "end_line": null,
+        "symbol": "ShooterGame.GamePhase.MatchBeginCountdown",
+        "asset": null,
+        "object": null,
+        "role": "声明的阶段相关 Gameplay Tag"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 54,
+        "end_line": null,
+        "symbol": "ShooterGame.GamePhase.Playing",
+        "asset": null,
+        "object": null,
+        "role": "声明的阶段 Gameplay Tag：Playing"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 55,
+        "end_line": null,
+        "symbol": "ShooterGame.GamePhase.PostGame",
+        "asset": null,
+        "object": null,
+        "role": "声明的阶段 Gameplay Tag：PostGame"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 56,
+        "end_line": null,
+        "symbol": "ShooterGame.GamePhase.Warmup",
+        "asset": null,
+        "object": null,
+        "role": "声明的阶段 Gameplay Tag：Warmup"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 和带 include_editor 的 ue_message_flow 都返回 editor-unavailable（无法为该 .uproject 解析出唯一的 Engine 安装）。因此无法确认 ULyraGamePhaseAbility 的蓝图资产（阶段蓝图）及其 GamePhaseTag 默认值，也无法确认调用 K2_StartPhase / K2_WhenPhaseStartsOrIsActive 的蓝图；这些位置都记为 null。知识图谱中的资产节点也不包含阶段资产。各函数的结束行没有工具证据，所以 end_line 都是 null。EPhaseTagMatchType 只定位到文件，没有行号。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 53
+  },
+  "isolation_audit": "mcp_call.py only, with truncated outputs piped to python3. Call log B_L02.jsonl has 53 calls, of which 3 failed editor-unavailable. One extra shell command was only echo done and read nothing. No project file reads and no saved output files opened.",
+  "line_check_5_8": "Every cited start line matches the named declaration or definition, and the parenthetical lines in roles match. EPhaseTagMatchType is declared at LyraGamePhaseSubsystem.h line 26; the answer left that line null. Phase tag ini lines match. Blueprint phase assets were not identified because the Editor was unavailable; this question is not an Editor-set question, so the answer stays scored later rather than editor_unavailable.",
+  "scored": false
+}

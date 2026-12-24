@@ -1,0 +1,66 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "OV01",
+  "answerer_run": "sand-subagent-cd297823-27d3-c6e0-5ebe-0a124a997974",
+  "snapshot": "lyra58_full",
+  "command_count": 4,
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "OV01",
+    "locations": [
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": 6,
+        "end_line": 21,
+        "symbol": "Modules",
+        "asset": null,
+        "object": null,
+        "role": "工程中唯一的 .uproject 文件，它的 Modules 数组声明了 2 个游戏模块：LyraGame 和 LyraEditor"
+      },
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": 8,
+        "end_line": 15,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "声明模块 LyraGame，Type 为 Runtime，LoadingPhase 为 Default"
+      },
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": 17,
+        "end_line": 20,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "声明模块 LyraEditor，Type 为 Editor，LoadingPhase 为 Default"
+      },
+      {
+        "path": "Source/LyraGame/LyraGame.Build.cs",
+        "line": 5,
+        "end_line": null,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "LyraGame 模块的 Build.cs，第 5 行是 public class LyraGame : ModuleRules，整个文件共 117 行"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.Build.cs",
+        "line": 5,
+        "end_line": null,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "LyraEditor 模块的 Build.cs，第 5 行是 public class LyraEditor : ModuleRules，整个文件共 77 行"
+      }
+    ],
+    "uncertainty": "我把“游戏模块”理解为 .uproject 里声明的工程模块，所以插件模块（例如 Plugins/ 下各插件的 Build.cs，以及 GameFeatures 插件 ShooterCore、ShooterTests、TopDownArena 的 runtime 模块）没有列入。如果出题方也想要插件模块，就需要再补上这些文件。",
+    "not_found": false
+  },
+  "isolation_audit": "7 Shell commands: 4 a_shell_full invocations, 2 list, 1 call. C_OV01.jsonl has 1 call, matching. No direct file reads outside the allowed paths and no saved output files opened. No thread note.",
+  "line_check_5_8": "All four required locations match 5.8: LyraStarterGame.uproject 8 LyraGame and 17 LyraEditor, plus Source/LyraGame/LyraGame.Build.cs and Source/LyraEditor/LyraEditor.Build.cs.",
+  "scored": false
+}

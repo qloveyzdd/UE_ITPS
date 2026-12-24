@@ -1,0 +1,1402 @@
+{
+  "schema": "ue-itps.question-order.v1",
+  "created": "2026-12-24",
+  "plan_reference": "docs/evaluation/m5_three_condition_experiment_plan.md 3.2（提交 1e55255）",
+  "question_order_seed": 20261224,
+  "rng": "Python random.Random(seed).shuffle，对问题集原顺序的题号列表打乱一次得到 base_order",
+  "conditions": {
+    "A": "grep 加读文件",
+    "B": "只用 MCP",
+    "C": "两者结合",
+    "D": "MCP（不提供 ue_symbol），可选"
+  },
+  "repetitions_planned": 1,
+  "base_order": [
+    "CF07",
+    "SY01",
+    "SY03",
+    "L04",
+    "EA03",
+    "CF02",
+    "XR05",
+    "XR06",
+    "EA06",
+    "XR02",
+    "CF05",
+    "MS05",
+    "MS01",
+    "MS02",
+    "EA04",
+    "L01",
+    "L08",
+    "SY02",
+    "EA02",
+    "L07",
+    "MS06",
+    "L03",
+    "SY04",
+    "MS03",
+    "L09",
+    "XR03",
+    "CF03",
+    "CF04",
+    "L10",
+    "EA01",
+    "OV03",
+    "XR07",
+    "L02",
+    "OV01",
+    "XR04",
+    "L06",
+    "CF01",
+    "OV02",
+    "MS04",
+    "EA07",
+    "L05",
+    "EA05",
+    "CF06",
+    "XR01"
+  ],
+  "question_order": {
+    "A": [
+      "CF07",
+      "EA03",
+      "EA06",
+      "MS01",
+      "L08",
+      "MS06",
+      "L09",
+      "L10",
+      "L02",
+      "CF01",
+      "L05",
+      "L04",
+      "XR06",
+      "MS05",
+      "L01",
+      "L07",
+      "MS03",
+      "CF04",
+      "XR07",
+      "L06",
+      "EA07",
+      "XR01",
+      "SY03",
+      "XR05",
+      "CF05",
+      "EA04",
+      "EA02",
+      "SY04",
+      "CF03",
+      "OV03",
+      "XR04",
+      "MS04",
+      "CF06",
+      "SY01",
+      "CF02",
+      "XR02",
+      "MS02",
+      "SY02",
+      "L03",
+      "XR03",
+      "EA01",
+      "OV01",
+      "OV02",
+      "EA05"
+    ],
+    "B": [
+      "SY01",
+      "CF02",
+      "XR02",
+      "MS02",
+      "SY02",
+      "L03",
+      "XR03",
+      "EA01",
+      "OV01",
+      "OV02",
+      "EA05",
+      "CF07",
+      "EA03",
+      "EA06",
+      "MS01",
+      "L08",
+      "MS06",
+      "L09",
+      "L10",
+      "L02",
+      "CF01",
+      "L05",
+      "L04",
+      "XR06",
+      "MS05",
+      "L01",
+      "L07",
+      "MS03",
+      "CF04",
+      "XR07",
+      "L06",
+      "EA07",
+      "XR01",
+      "SY03",
+      "XR05",
+      "CF05",
+      "EA04",
+      "EA02",
+      "SY04",
+      "CF03",
+      "OV03",
+      "XR04",
+      "MS04",
+      "CF06"
+    ],
+    "C": [
+      "SY03",
+      "XR05",
+      "CF05",
+      "EA04",
+      "EA02",
+      "SY04",
+      "CF03",
+      "OV03",
+      "XR04",
+      "MS04",
+      "CF06",
+      "SY01",
+      "CF02",
+      "XR02",
+      "MS02",
+      "SY02",
+      "L03",
+      "XR03",
+      "EA01",
+      "OV01",
+      "OV02",
+      "EA05",
+      "CF07",
+      "EA03",
+      "EA06",
+      "MS01",
+      "L08",
+      "MS06",
+      "L09",
+      "L10",
+      "L02",
+      "CF01",
+      "L05",
+      "L04",
+      "XR06",
+      "MS05",
+      "L01",
+      "L07",
+      "MS03",
+      "CF04",
+      "XR07",
+      "L06",
+      "EA07",
+      "XR01"
+    ],
+    "D": [
+      "L04",
+      "XR06",
+      "MS05",
+      "L01",
+      "L07",
+      "MS03",
+      "CF04",
+      "XR07",
+      "L06",
+      "EA07",
+      "XR01",
+      "SY03",
+      "XR05",
+      "CF05",
+      "EA04",
+      "EA02",
+      "SY04",
+      "CF03",
+      "OV03",
+      "XR04",
+      "MS04",
+      "CF06",
+      "SY01",
+      "CF02",
+      "XR02",
+      "MS02",
+      "SY02",
+      "L03",
+      "XR03",
+      "EA01",
+      "OV01",
+      "OV02",
+      "EA05",
+      "CF07",
+      "EA03",
+      "EA06",
+      "MS01",
+      "L08",
+      "MS06",
+      "L09",
+      "L10",
+      "L02",
+      "CF01",
+      "L05"
+    ]
+  },
+  "condition_sequence_per_question": {
+    "OV01": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "OV02": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "OV03": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "SY01": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "SY02": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "SY03": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "SY04": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "XR01": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "XR02": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "XR03": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "XR04": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "XR05": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "XR06": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "XR07": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "MS01": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "MS02": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "MS03": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "MS04": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "MS05": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "MS06": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "CF01": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "CF02": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "CF03": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "CF04": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "CF05": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "CF06": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "CF07": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "EA01": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "EA02": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "EA03": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "EA04": [
+      "C",
+      "D",
+      "A",
+      "B"
+    ],
+    "EA05": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "EA06": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "EA07": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "L01": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "L02": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "L03": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "L04": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "L05": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "L06": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "L07": [
+      "D",
+      "A",
+      "B",
+      "C"
+    ],
+    "L08": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "L09": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "L10": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "global_schedule": [
+    {
+      "step": 1,
+      "condition": "A",
+      "question_id": "CF07"
+    },
+    {
+      "step": 2,
+      "condition": "B",
+      "question_id": "SY01"
+    },
+    {
+      "step": 3,
+      "condition": "C",
+      "question_id": "SY03"
+    },
+    {
+      "step": 4,
+      "condition": "D",
+      "question_id": "L04"
+    },
+    {
+      "step": 5,
+      "condition": "A",
+      "question_id": "EA03"
+    },
+    {
+      "step": 6,
+      "condition": "B",
+      "question_id": "CF02"
+    },
+    {
+      "step": 7,
+      "condition": "C",
+      "question_id": "XR05"
+    },
+    {
+      "step": 8,
+      "condition": "D",
+      "question_id": "XR06"
+    },
+    {
+      "step": 9,
+      "condition": "A",
+      "question_id": "EA06"
+    },
+    {
+      "step": 10,
+      "condition": "B",
+      "question_id": "XR02"
+    },
+    {
+      "step": 11,
+      "condition": "C",
+      "question_id": "CF05"
+    },
+    {
+      "step": 12,
+      "condition": "D",
+      "question_id": "MS05"
+    },
+    {
+      "step": 13,
+      "condition": "A",
+      "question_id": "MS01"
+    },
+    {
+      "step": 14,
+      "condition": "B",
+      "question_id": "MS02"
+    },
+    {
+      "step": 15,
+      "condition": "C",
+      "question_id": "EA04"
+    },
+    {
+      "step": 16,
+      "condition": "D",
+      "question_id": "L01"
+    },
+    {
+      "step": 17,
+      "condition": "A",
+      "question_id": "L08"
+    },
+    {
+      "step": 18,
+      "condition": "B",
+      "question_id": "SY02"
+    },
+    {
+      "step": 19,
+      "condition": "C",
+      "question_id": "EA02"
+    },
+    {
+      "step": 20,
+      "condition": "D",
+      "question_id": "L07"
+    },
+    {
+      "step": 21,
+      "condition": "A",
+      "question_id": "MS06"
+    },
+    {
+      "step": 22,
+      "condition": "B",
+      "question_id": "L03"
+    },
+    {
+      "step": 23,
+      "condition": "C",
+      "question_id": "SY04"
+    },
+    {
+      "step": 24,
+      "condition": "D",
+      "question_id": "MS03"
+    },
+    {
+      "step": 25,
+      "condition": "A",
+      "question_id": "L09"
+    },
+    {
+      "step": 26,
+      "condition": "B",
+      "question_id": "XR03"
+    },
+    {
+      "step": 27,
+      "condition": "C",
+      "question_id": "CF03"
+    },
+    {
+      "step": 28,
+      "condition": "D",
+      "question_id": "CF04"
+    },
+    {
+      "step": 29,
+      "condition": "A",
+      "question_id": "L10"
+    },
+    {
+      "step": 30,
+      "condition": "B",
+      "question_id": "EA01"
+    },
+    {
+      "step": 31,
+      "condition": "C",
+      "question_id": "OV03"
+    },
+    {
+      "step": 32,
+      "condition": "D",
+      "question_id": "XR07"
+    },
+    {
+      "step": 33,
+      "condition": "A",
+      "question_id": "L02"
+    },
+    {
+      "step": 34,
+      "condition": "B",
+      "question_id": "OV01"
+    },
+    {
+      "step": 35,
+      "condition": "C",
+      "question_id": "XR04"
+    },
+    {
+      "step": 36,
+      "condition": "D",
+      "question_id": "L06"
+    },
+    {
+      "step": 37,
+      "condition": "A",
+      "question_id": "CF01"
+    },
+    {
+      "step": 38,
+      "condition": "B",
+      "question_id": "OV02"
+    },
+    {
+      "step": 39,
+      "condition": "C",
+      "question_id": "MS04"
+    },
+    {
+      "step": 40,
+      "condition": "D",
+      "question_id": "EA07"
+    },
+    {
+      "step": 41,
+      "condition": "A",
+      "question_id": "L05"
+    },
+    {
+      "step": 42,
+      "condition": "B",
+      "question_id": "EA05"
+    },
+    {
+      "step": 43,
+      "condition": "C",
+      "question_id": "CF06"
+    },
+    {
+      "step": 44,
+      "condition": "D",
+      "question_id": "XR01"
+    },
+    {
+      "step": 45,
+      "condition": "B",
+      "question_id": "CF07"
+    },
+    {
+      "step": 46,
+      "condition": "C",
+      "question_id": "SY01"
+    },
+    {
+      "step": 47,
+      "condition": "D",
+      "question_id": "SY03"
+    },
+    {
+      "step": 48,
+      "condition": "A",
+      "question_id": "L04"
+    },
+    {
+      "step": 49,
+      "condition": "B",
+      "question_id": "EA03"
+    },
+    {
+      "step": 50,
+      "condition": "C",
+      "question_id": "CF02"
+    },
+    {
+      "step": 51,
+      "condition": "D",
+      "question_id": "XR05"
+    },
+    {
+      "step": 52,
+      "condition": "A",
+      "question_id": "XR06"
+    },
+    {
+      "step": 53,
+      "condition": "B",
+      "question_id": "EA06"
+    },
+    {
+      "step": 54,
+      "condition": "C",
+      "question_id": "XR02"
+    },
+    {
+      "step": 55,
+      "condition": "D",
+      "question_id": "CF05"
+    },
+    {
+      "step": 56,
+      "condition": "A",
+      "question_id": "MS05"
+    },
+    {
+      "step": 57,
+      "condition": "B",
+      "question_id": "MS01"
+    },
+    {
+      "step": 58,
+      "condition": "C",
+      "question_id": "MS02"
+    },
+    {
+      "step": 59,
+      "condition": "D",
+      "question_id": "EA04"
+    },
+    {
+      "step": 60,
+      "condition": "A",
+      "question_id": "L01"
+    },
+    {
+      "step": 61,
+      "condition": "B",
+      "question_id": "L08"
+    },
+    {
+      "step": 62,
+      "condition": "C",
+      "question_id": "SY02"
+    },
+    {
+      "step": 63,
+      "condition": "D",
+      "question_id": "EA02"
+    },
+    {
+      "step": 64,
+      "condition": "A",
+      "question_id": "L07"
+    },
+    {
+      "step": 65,
+      "condition": "B",
+      "question_id": "MS06"
+    },
+    {
+      "step": 66,
+      "condition": "C",
+      "question_id": "L03"
+    },
+    {
+      "step": 67,
+      "condition": "D",
+      "question_id": "SY04"
+    },
+    {
+      "step": 68,
+      "condition": "A",
+      "question_id": "MS03"
+    },
+    {
+      "step": 69,
+      "condition": "B",
+      "question_id": "L09"
+    },
+    {
+      "step": 70,
+      "condition": "C",
+      "question_id": "XR03"
+    },
+    {
+      "step": 71,
+      "condition": "D",
+      "question_id": "CF03"
+    },
+    {
+      "step": 72,
+      "condition": "A",
+      "question_id": "CF04"
+    },
+    {
+      "step": 73,
+      "condition": "B",
+      "question_id": "L10"
+    },
+    {
+      "step": 74,
+      "condition": "C",
+      "question_id": "EA01"
+    },
+    {
+      "step": 75,
+      "condition": "D",
+      "question_id": "OV03"
+    },
+    {
+      "step": 76,
+      "condition": "A",
+      "question_id": "XR07"
+    },
+    {
+      "step": 77,
+      "condition": "B",
+      "question_id": "L02"
+    },
+    {
+      "step": 78,
+      "condition": "C",
+      "question_id": "OV01"
+    },
+    {
+      "step": 79,
+      "condition": "D",
+      "question_id": "XR04"
+    },
+    {
+      "step": 80,
+      "condition": "A",
+      "question_id": "L06"
+    },
+    {
+      "step": 81,
+      "condition": "B",
+      "question_id": "CF01"
+    },
+    {
+      "step": 82,
+      "condition": "C",
+      "question_id": "OV02"
+    },
+    {
+      "step": 83,
+      "condition": "D",
+      "question_id": "MS04"
+    },
+    {
+      "step": 84,
+      "condition": "A",
+      "question_id": "EA07"
+    },
+    {
+      "step": 85,
+      "condition": "B",
+      "question_id": "L05"
+    },
+    {
+      "step": 86,
+      "condition": "C",
+      "question_id": "EA05"
+    },
+    {
+      "step": 87,
+      "condition": "D",
+      "question_id": "CF06"
+    },
+    {
+      "step": 88,
+      "condition": "A",
+      "question_id": "XR01"
+    },
+    {
+      "step": 89,
+      "condition": "C",
+      "question_id": "CF07"
+    },
+    {
+      "step": 90,
+      "condition": "D",
+      "question_id": "SY01"
+    },
+    {
+      "step": 91,
+      "condition": "A",
+      "question_id": "SY03"
+    },
+    {
+      "step": 92,
+      "condition": "B",
+      "question_id": "L04"
+    },
+    {
+      "step": 93,
+      "condition": "C",
+      "question_id": "EA03"
+    },
+    {
+      "step": 94,
+      "condition": "D",
+      "question_id": "CF02"
+    },
+    {
+      "step": 95,
+      "condition": "A",
+      "question_id": "XR05"
+    },
+    {
+      "step": 96,
+      "condition": "B",
+      "question_id": "XR06"
+    },
+    {
+      "step": 97,
+      "condition": "C",
+      "question_id": "EA06"
+    },
+    {
+      "step": 98,
+      "condition": "D",
+      "question_id": "XR02"
+    },
+    {
+      "step": 99,
+      "condition": "A",
+      "question_id": "CF05"
+    },
+    {
+      "step": 100,
+      "condition": "B",
+      "question_id": "MS05"
+    },
+    {
+      "step": 101,
+      "condition": "C",
+      "question_id": "MS01"
+    },
+    {
+      "step": 102,
+      "condition": "D",
+      "question_id": "MS02"
+    },
+    {
+      "step": 103,
+      "condition": "A",
+      "question_id": "EA04"
+    },
+    {
+      "step": 104,
+      "condition": "B",
+      "question_id": "L01"
+    },
+    {
+      "step": 105,
+      "condition": "C",
+      "question_id": "L08"
+    },
+    {
+      "step": 106,
+      "condition": "D",
+      "question_id": "SY02"
+    },
+    {
+      "step": 107,
+      "condition": "A",
+      "question_id": "EA02"
+    },
+    {
+      "step": 108,
+      "condition": "B",
+      "question_id": "L07"
+    },
+    {
+      "step": 109,
+      "condition": "C",
+      "question_id": "MS06"
+    },
+    {
+      "step": 110,
+      "condition": "D",
+      "question_id": "L03"
+    },
+    {
+      "step": 111,
+      "condition": "A",
+      "question_id": "SY04"
+    },
+    {
+      "step": 112,
+      "condition": "B",
+      "question_id": "MS03"
+    },
+    {
+      "step": 113,
+      "condition": "C",
+      "question_id": "L09"
+    },
+    {
+      "step": 114,
+      "condition": "D",
+      "question_id": "XR03"
+    },
+    {
+      "step": 115,
+      "condition": "A",
+      "question_id": "CF03"
+    },
+    {
+      "step": 116,
+      "condition": "B",
+      "question_id": "CF04"
+    },
+    {
+      "step": 117,
+      "condition": "C",
+      "question_id": "L10"
+    },
+    {
+      "step": 118,
+      "condition": "D",
+      "question_id": "EA01"
+    },
+    {
+      "step": 119,
+      "condition": "A",
+      "question_id": "OV03"
+    },
+    {
+      "step": 120,
+      "condition": "B",
+      "question_id": "XR07"
+    },
+    {
+      "step": 121,
+      "condition": "C",
+      "question_id": "L02"
+    },
+    {
+      "step": 122,
+      "condition": "D",
+      "question_id": "OV01"
+    },
+    {
+      "step": 123,
+      "condition": "A",
+      "question_id": "XR04"
+    },
+    {
+      "step": 124,
+      "condition": "B",
+      "question_id": "L06"
+    },
+    {
+      "step": 125,
+      "condition": "C",
+      "question_id": "CF01"
+    },
+    {
+      "step": 126,
+      "condition": "D",
+      "question_id": "OV02"
+    },
+    {
+      "step": 127,
+      "condition": "A",
+      "question_id": "MS04"
+    },
+    {
+      "step": 128,
+      "condition": "B",
+      "question_id": "EA07"
+    },
+    {
+      "step": 129,
+      "condition": "C",
+      "question_id": "L05"
+    },
+    {
+      "step": 130,
+      "condition": "D",
+      "question_id": "EA05"
+    },
+    {
+      "step": 131,
+      "condition": "A",
+      "question_id": "CF06"
+    },
+    {
+      "step": 132,
+      "condition": "B",
+      "question_id": "XR01"
+    },
+    {
+      "step": 133,
+      "condition": "D",
+      "question_id": "CF07"
+    },
+    {
+      "step": 134,
+      "condition": "A",
+      "question_id": "SY01"
+    },
+    {
+      "step": 135,
+      "condition": "B",
+      "question_id": "SY03"
+    },
+    {
+      "step": 136,
+      "condition": "C",
+      "question_id": "L04"
+    },
+    {
+      "step": 137,
+      "condition": "D",
+      "question_id": "EA03"
+    },
+    {
+      "step": 138,
+      "condition": "A",
+      "question_id": "CF02"
+    },
+    {
+      "step": 139,
+      "condition": "B",
+      "question_id": "XR05"
+    },
+    {
+      "step": 140,
+      "condition": "C",
+      "question_id": "XR06"
+    },
+    {
+      "step": 141,
+      "condition": "D",
+      "question_id": "EA06"
+    },
+    {
+      "step": 142,
+      "condition": "A",
+      "question_id": "XR02"
+    },
+    {
+      "step": 143,
+      "condition": "B",
+      "question_id": "CF05"
+    },
+    {
+      "step": 144,
+      "condition": "C",
+      "question_id": "MS05"
+    },
+    {
+      "step": 145,
+      "condition": "D",
+      "question_id": "MS01"
+    },
+    {
+      "step": 146,
+      "condition": "A",
+      "question_id": "MS02"
+    },
+    {
+      "step": 147,
+      "condition": "B",
+      "question_id": "EA04"
+    },
+    {
+      "step": 148,
+      "condition": "C",
+      "question_id": "L01"
+    },
+    {
+      "step": 149,
+      "condition": "D",
+      "question_id": "L08"
+    },
+    {
+      "step": 150,
+      "condition": "A",
+      "question_id": "SY02"
+    },
+    {
+      "step": 151,
+      "condition": "B",
+      "question_id": "EA02"
+    },
+    {
+      "step": 152,
+      "condition": "C",
+      "question_id": "L07"
+    },
+    {
+      "step": 153,
+      "condition": "D",
+      "question_id": "MS06"
+    },
+    {
+      "step": 154,
+      "condition": "A",
+      "question_id": "L03"
+    },
+    {
+      "step": 155,
+      "condition": "B",
+      "question_id": "SY04"
+    },
+    {
+      "step": 156,
+      "condition": "C",
+      "question_id": "MS03"
+    },
+    {
+      "step": 157,
+      "condition": "D",
+      "question_id": "L09"
+    },
+    {
+      "step": 158,
+      "condition": "A",
+      "question_id": "XR03"
+    },
+    {
+      "step": 159,
+      "condition": "B",
+      "question_id": "CF03"
+    },
+    {
+      "step": 160,
+      "condition": "C",
+      "question_id": "CF04"
+    },
+    {
+      "step": 161,
+      "condition": "D",
+      "question_id": "L10"
+    },
+    {
+      "step": 162,
+      "condition": "A",
+      "question_id": "EA01"
+    },
+    {
+      "step": 163,
+      "condition": "B",
+      "question_id": "OV03"
+    },
+    {
+      "step": 164,
+      "condition": "C",
+      "question_id": "XR07"
+    },
+    {
+      "step": 165,
+      "condition": "D",
+      "question_id": "L02"
+    },
+    {
+      "step": 166,
+      "condition": "A",
+      "question_id": "OV01"
+    },
+    {
+      "step": 167,
+      "condition": "B",
+      "question_id": "XR04"
+    },
+    {
+      "step": 168,
+      "condition": "C",
+      "question_id": "L06"
+    },
+    {
+      "step": 169,
+      "condition": "D",
+      "question_id": "CF01"
+    },
+    {
+      "step": 170,
+      "condition": "A",
+      "question_id": "OV02"
+    },
+    {
+      "step": 171,
+      "condition": "B",
+      "question_id": "MS04"
+    },
+    {
+      "step": 172,
+      "condition": "C",
+      "question_id": "EA07"
+    },
+    {
+      "step": 173,
+      "condition": "D",
+      "question_id": "L05"
+    },
+    {
+      "step": 174,
+      "condition": "A",
+      "question_id": "EA05"
+    },
+    {
+      "step": 175,
+      "condition": "B",
+      "question_id": "CF06"
+    },
+    {
+      "step": 176,
+      "condition": "C",
+      "question_id": "XR01"
+    }
+  ],
+  "rules": [
+    "每题独立会话。",
+    "question_order[条件] 是该条件下 44 题的作答顺序。",
+    "condition_sequence_per_question 是同一题在四个条件下的先后次序，按题目在 base_order 中的位置轮换。",
+    "global_schedule 按轮次排列：第 k 轮中每题以其条件序列的第 k 个条件出现；不做 D 时删去 condition 为 D 的步骤，其余相对次序不变。",
+    "生成后不再修改。"
+  ],
+  "status": "实验开始前生成；未答题"
+}

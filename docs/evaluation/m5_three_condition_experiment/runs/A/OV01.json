@@ -1,0 +1,62 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "OV01",
+  "answerer_run": "sand-subagent-3ea4d531-a97b-49a3-9c58-79f6022c1194",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 5,
+  "answer": {
+    "question_id": "OV01",
+    "locations": [
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": 6,
+        "end_line": 21,
+        "symbol": "Modules",
+        "asset": null,
+        "object": null,
+        "role": "工程唯一的 .uproject 中的 Modules 数组，声明了 LyraGame 和 LyraEditor 两个模块"
+      },
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": 8,
+        "end_line": 8,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "声明游戏模块 LyraGame，Type 为 Runtime，LoadingPhase 为 Default"
+      },
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": 17,
+        "end_line": 17,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "声明编辑器模块 LyraEditor，Type 为 Editor"
+      },
+      {
+        "path": "Source/LyraGame/LyraGame.Build.cs",
+        "line": 5,
+        "end_line": 5,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "LyraGame 模块的 Build.cs，定义了 public class LyraGame : ModuleRules"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.Build.cs",
+        "line": 5,
+        "end_line": 5,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "LyraEditor 模块的 Build.cs，定义了 public class LyraEditor : ModuleRules"
+      }
+    ],
+    "uncertainty": "如果“游戏模块”只指运行时游戏模块，那只有 LyraGame 符合，LyraEditor 是 Editor 类型。插件模块（例如 ShooterCoreRuntime、TopDownArenaRuntime）是在 .uplugin 文件里声明的，不在 .uproject 里，所以没有列入。",
+    "not_found": false
+  },
+  "isolation_audit": "All 5 Shell calls went through sandbox/a_shell_full. No reads outside the sandbox and no saved output files opened. The answerer listed all 5 commands. The answerer posted a completion note into the task thread despite the instruction not to message the user; that note read nothing.",
+  "line_check_5_8": "All four required expected locations match 5.8: LyraStarterGame.uproject line 8 LyraGame, line 17 LyraEditor, Source/LyraGame/LyraGame.Build.cs, and Source/LyraEditor/LyraEditor.Build.cs. The Modules array range 6-21 also contains both declarations.",
+  "scored": false
+}

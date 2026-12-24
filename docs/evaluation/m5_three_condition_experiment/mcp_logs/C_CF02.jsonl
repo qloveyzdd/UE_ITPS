@@ -1,0 +1,2 @@
+{"time": "2026-12-24T13:34:10", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "GlobalDefaultGameMode", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 695, "seconds": 0.81}
+{"time": "2026-12-24T13:34:16", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint_structure", "asset": "/Game/B_LyraGameMode"}, "is_error": true, "returned_bytes": 351, "seconds": 0.69}

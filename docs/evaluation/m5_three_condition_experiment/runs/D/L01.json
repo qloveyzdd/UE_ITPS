@@ -1,0 +1,55 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "L01",
+  "answerer_run": "sand-subagent-d624faaa-8701-3db3-8d33-2f3937d5574f",
+  "mcp_calls": {
+    "list": 2,
+    "call": 16
+  },
+  "answer": {
+    "question_id": "L01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.h",
+        "line": 153,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::AbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "ALyraPlayerState 声明的 ULyraAbilitySystemComponent 成员字段，即玩家 ASC 的持有字段"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 34,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::ALyraPlayerState",
+        "asset": null,
+        "object": null,
+        "role": "构造函数中通过 ObjectInitializer.CreateDefaultSubobject<ULyraAbilitySystemComponent> 创建 ASC，并在 35-36 行设置复制"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 164,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::HandleChangeInitState",
+        "asset": null,
+        "object": null,
+        "role": "玩家英雄 Pawn 从 LyraPS.GetLyraAbilitySystemComponent() 取得 ASC，并传给 PawnExtComp.InitializeAbilitySystem；说明 Pawn 只是使用 ASC，并不持有它"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerController.cpp",
+        "line": 151,
+        "end_line": null,
+        "symbol": "ALyraPlayerController::GetLyraAbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "PlayerController 通过 LyraPS.GetLyraAbilitySystemComponent() 转发到 PlayerState 的 ASC"
+      }
+    ],
+    "uncertainty": "这些工具不返回源码正文，所以结束行无法确认，一律记为 null。ULyraPawnExtensionComponent（LyraPawnExtensionComponent.h:103）和 ULyraHealthComponent（LyraHealthComponent.h:124）也有指向 ULyraAbilitySystemComponent 的字段，但调用关系显示它们只是缓存或引用。ALyraCharacterWithAbilities（LyraCharacterWithAbilities.h:33）和 ALyraGameState（LyraGameState.h:86）各自拥有自己的 ASC，但没有证据表明它们持有玩家的 ASC。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 11 Shell commands: 2 list + 16 calls. One loop issued 4 calls and another loop issued 2 calls plus a separate graph query. D_L01.jsonl has 16 calls (ue_references 15, ue_graph_query 1), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3. No project file reads and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required LyraPlayerState.h 153 AbilitySystemComponent matches 5.8. Optional creation site LyraPlayerState.cpp 34 matches. Also listed LyraHeroComponent.cpp 164 and LyraPlayerController.cpp 151, both matching 5.8. Not cited: optional LyraPawnExtensionComponent.cpp 105 and optional LyraGameState.h 86, though the latter is mentioned in uncertainty.",
+  "scored": false
+}

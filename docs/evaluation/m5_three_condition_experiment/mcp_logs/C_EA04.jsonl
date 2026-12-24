@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:19:14", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "data_asset", "asset": "/ShooterCore/Game/AbilitySet_ShooterHero", "detail": "full", "max_bytes": 65536}, "is_error": true, "returned_bytes": 351, "seconds": 0.67}

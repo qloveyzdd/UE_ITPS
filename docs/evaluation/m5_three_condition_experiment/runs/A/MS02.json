@@ -1,0 +1,98 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "MS02",
+  "answerer_run": "sand-subagent-b6faec9f-aa29-6410-6895-3baf9b1f5d9d",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 9,
+  "answer": {
+    "question_id": "MS02",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 19,
+        "end_line": 19,
+        "symbol": "UElimChainProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "通过 RegisterListener 注册监听 Lyra.Elimination.Message（tag 在第 13 行的 ElimChain 命名空间中定义），回调为 OnEliminationMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 22,
+        "end_line": 58,
+        "symbol": "UElimChainProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "Lyra.Elimination.Message 的监听回调实现（统计淘汰链）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/MessageProcessors/ElimChainProcessor.h",
+        "line": 27,
+        "end_line": 48,
+        "symbol": "UElimChainProcessor",
+        "asset": null,
+        "object": null,
+        "role": "监听类声明；StartListening 重写在第 32 行，OnEliminationMessage 回调声明在第 43 行"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 19,
+        "end_line": 19,
+        "symbol": "UAssistProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "通过 RegisterListener 注册监听 Lyra.Elimination.Message（tag 在第 12 行定义），回调为 OnEliminationMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 40,
+        "end_line": 73,
+        "symbol": "UAssistProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "Lyra.Elimination.Message 的监听回调实现（结算助攻）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/MessageProcessors/AssistProcessor.h",
+        "line": 28,
+        "end_line": 43,
+        "symbol": "UAssistProcessor",
+        "asset": null,
+        "object": null,
+        "role": "监听类声明；StartListening 重写在第 33 行，OnEliminationMessage 回调声明在第 37 行"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+        "line": 19,
+        "end_line": 19,
+        "symbol": "UElimStreakProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "通过 RegisterListener 注册监听 Lyra.Elimination.Message（tag 在第 13 行的 ElimStreak 命名空间中定义），回调为 OnEliminationMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+        "line": 22,
+        "end_line": 52,
+        "symbol": "UElimStreakProcessor::OnEliminationMessage",
+        "asset": null,
+        "object": null,
+        "role": "Lyra.Elimination.Message 的监听回调实现（统计连杀）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/MessageProcessors/ElimStreakProcessor.h",
+        "line": 17,
+        "end_line": 35,
+        "symbol": "UElimStreakProcessor",
+        "asset": null,
+        "object": null,
+        "role": "监听类声明；StartListening 重写在第 22 行，OnEliminationMessage 回调声明在第 30 行"
+      }
+    ],
+    "uncertainty": "Source/LyraGame/Character/LyraHealthComponent.cpp 第 22 行和第 172、181 行定义并广播 Lyra.Elimination.Message，它是发送方而不是监听方，因此没有列入。这些 processor 的蓝图子类可能在资产里配置或监听相关内容，但本题只问 C++ 代码，所以没有检查资产。",
+    "not_found": false
+  },
+  "isolation_audit": "All 9 Shell calls went through sandbox/a_shell_full. No reads outside the sandbox and no saved output files opened.",
+  "line_check_5_8": "All three required expected listeners match 5.8: ElimChainProcessor.cpp line 19, AssistProcessor.cpp line 19, ElimStreakProcessor.cpp line 19. Source search finds RegisterListener for the elimination tag only at those three lines. Callback implementations and class declarations were also listed.",
+  "scored": false
+}

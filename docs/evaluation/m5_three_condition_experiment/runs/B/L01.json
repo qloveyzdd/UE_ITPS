@@ -1,0 +1,64 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L01",
+  "answerer_run": "sand-subagent-6136991c-a2e5-2cdb-9bb1-ff8082eb4a86",
+  "answer": {
+    "question_id": "L01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.h",
+        "line": 153,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::AbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "玩家的 ASC 由 ALyraPlayerState 持有：这里声明了成员 TObjectPtr<ULyraAbilitySystemComponent> AbilitySystemComponent"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 34,
+        "end_line": 36,
+        "symbol": "ALyraPlayerState::ALyraPlayerState",
+        "asset": null,
+        "object": null,
+        "role": "PlayerState 构造函数在这里用 CreateDefaultSubobject<ULyraAbilitySystemComponent> 创建 ASC 子对象（第 34 行），并设置复制（第 35-36 行）"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.h",
+        "line": 62,
+        "end_line": 63,
+        "symbol": "ALyraPlayerState::GetLyraAbilitySystemComponent / GetAbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "ALyraPlayerState 实现 IAbilitySystemInterface，通过这两个访问器对外提供 ASC"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 164,
+        "end_line": null,
+        "symbol": "ULyraHeroComponent::HandleChangeInitState",
+        "asset": null,
+        "object": null,
+        "role": "把 ALyraPlayerState->GetLyraAbilitySystemComponent() 传给 PawnExtensionComponent::InitializeAbilitySystem，说明 Pawn 使用的 ASC 来自 PlayerState"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.h",
+        "line": 103,
+        "end_line": null,
+        "symbol": "ULyraPawnExtensionComponent::AbilitySystemComponent",
+        "asset": null,
+        "object": null,
+        "role": "相关但不是持有者：这里只缓存一个指向 ASC 的指针，由 InitializeAbilitySystem（LyraPawnExtensionComponent.cpp:105）从外部传入；Character 自己没有 ASC 成员，它的 GetAbilitySystemComponent（LyraCharacter.cpp:187）通过 PawnExtComponent 取 ASC"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 13
+  },
+  "isolation_audit": "mcp_call.py only. Transcript has 2 list and 13 call invocations, matching B_L01.jsonl (13 calls). The first list output was truncated and a saved-output path was shown; the answerer reran list and piped it to python3 instead of opening the saved file. No project file reads.",
+  "line_check_5_8": "Required expected holder at LyraPlayerState.h line 153 matches. Optional expected creation at LyraPlayerState.cpp line 34 matches. Optional expected InitializeAbilitySystem at LyraPawnExtensionComponent.cpp line 105 was named in the role text, not given as its own location. Optional expected other holder at LyraGameState.h line 86 was not given. Other cited lines match 5.8: LyraPlayerState.h 62-63, LyraHeroComponent.cpp 164, LyraPawnExtensionComponent.h 103.",
+  "scored": false
+}

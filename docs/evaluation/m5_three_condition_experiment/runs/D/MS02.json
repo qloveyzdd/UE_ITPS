@@ -1,0 +1,46 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "MS02",
+  "answerer_run": "sand-subagent-24df0642-7c7b-c15e-419e-2c3cf8b1e7e6",
+  "mcp_calls": {
+    "list": 2,
+    "call": 15
+  },
+  "answer": {
+    "question_id": "MS02",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/AssistProcessor.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "UAssistProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "订阅 Lyra.Elimination.Message（载荷 FLyraVerbMessage）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimChainProcessor.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "UElimChainProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "订阅 Lyra.Elimination.Message（载荷 FLyraVerbMessage）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/MessageProcessors/ElimStreakProcessor.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "UElimStreakProcessor::StartListening",
+        "asset": null,
+        "object": null,
+        "role": "订阅 Lyra.Elimination.Message（载荷 FLyraVerbMessage）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "9 Shell commands, all through mcp_call.py: 2 list, and 15 calls after expanding two for loops (three inspects and three evidence calls). D_MS02.jsonl has 15 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All three required StartListening sites at line 19 match: AssistProcessor.cpp, ElimChainProcessor.cpp, and ElimStreakProcessor.cpp.",
+  "scored": false
+}

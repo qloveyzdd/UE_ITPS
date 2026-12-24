@@ -1,0 +1,35 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "CF02",
+  "answerer_run": "sand-subagent-996219d4-b97d-45ea-396d-37635888f33c",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 3,
+  "answer": {
+    "question_id": "CF02",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "GlobalDefaultGameMode",
+        "asset": null,
+        "object": null,
+        "role": "默认 GameMode 的配置项，位于 [/Script/EngineSettings.GameMapsSettings]（第 70 行）下，值为 /Game/B_LyraGameMode.B_LyraGameMode_C"
+      },
+      {
+        "path": "Content/B_LyraGameMode.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode_C",
+        "asset": "/Game/B_LyraGameMode",
+        "object": "B_LyraGameMode (BlueprintGeneratedClass，父类 /Script/LyraGame.LyraGameMode)",
+        "role": "GlobalDefaultGameMode 指向的资产文件；strings 中可见 /Game/B_LyraGameMode.B_LyraGameMode_C 以及父类 LyraGameMode"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "All 3 Shell calls went through sandbox/a_shell_full. No reads outside the sandbox and no saved output files opened.",
+  "line_check_5_8": "Both required expected locations match: Config/DefaultEngine.ini line 71 GlobalDefaultGameMode (moved from 66 in 5.7), and the referenced asset Content/B_LyraGameMode.uasset, which exists.",
+  "scored": false
+}

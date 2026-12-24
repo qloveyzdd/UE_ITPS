@@ -1,0 +1,73 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "XR07",
+  "answerer_run": "sand-subagent-f85a0187-894c-6a2e-3c1b-65c5cd490576",
+  "mcp_calls": {
+    "list": 2,
+    "call": 14
+  },
+  "answer": {
+    "question_id": "XR07",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 459,
+        "end_line": null,
+        "symbol": "ALyraGameMode::InitGameState",
+        "asset": null,
+        "object": null,
+        "role": "调用 ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded 注册回调"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 181,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::PostInitializeComponents",
+        "asset": null,
+        "object": null,
+        "role": "调用 ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded 注册回调"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/AsyncAction_ExperienceReady.cpp",
+        "line": 80,
+        "end_line": null,
+        "symbol": "UAsyncAction_ExperienceReady::Step2_ListenToExperienceLoading",
+        "asset": null,
+        "object": null,
+        "role": "调用 ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded 注册回调（蓝图异步节点 WaitForExperienceReady 的底层实现）"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+        "line": 38,
+        "end_line": null,
+        "symbol": "ULyraFrontendStateComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "调用 CallOrRegister_OnExperienceLoaded_HighPriority 注册回调"
+      },
+      {
+        "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+        "line": 43,
+        "end_line": null,
+        "symbol": "ULyraTeamCreationComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "调用 CallOrRegister_OnExperienceLoaded_HighPriority 注册回调"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+        "line": 29,
+        "end_line": null,
+        "symbol": "ULyraBotCreationComponent::BeginPlay",
+        "asset": null,
+        "object": null,
+        "role": "调用 CallOrRegister_OnExperienceLoaded_LowPriority 注册回调"
+      }
+    ],
+    "uncertainty": "只核对了 C++ 调用关系。ue_editor_assets 查询 blueprint_references 时报告 editor-unavailable（无法解析 Engine 安装：Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject），所以没能检查蓝图里是否直接调用了这三个函数。另外，ULyraSettingsLocal::OnExperienceLoaded 是在 LyraExperienceManagerComponent.cpp:358 的 OnExperienceFullLoadCompleted 里被直接调用的，不经过 CallOrRegister 系列函数，所以没有列入。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 13 Shell commands: 2 list + 14 calls. One loop issued 2 calls and another issued 3 calls; one other command issued 2 calls. D_XR07.jsonl has 14 calls (ue_references 7, ue_graph_query 6, ue_editor_assets 1), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3. No project file reads and no saved output files opened. No thread note.",
+  "line_check_5_8": "All three required call sites match 5.8: LyraGameMode.cpp 459, LyraPlayerState.cpp 181, AsyncAction_ExperienceReady.cpp 80. All three optional call sites also match: LyraFrontendStateComponent.cpp 38, LyraTeamCreationComponent.cpp 43, LyraBotCreationComponent.cpp 29.",
+  "scored": false
+}

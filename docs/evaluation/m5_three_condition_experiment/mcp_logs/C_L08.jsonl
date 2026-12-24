@@ -1,0 +1,3 @@
+{"time": "2026-12-24T13:51:10", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne"}, "is_error": false, "returned_bytes": 6760, "seconds": 1.37}
+{"time": "2026-12-24T13:51:18", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint_structure", "asset": "/Game/B_LyraGameMode"}, "is_error": true, "returned_bytes": 351, "seconds": 0.75}
+{"time": "2026-12-24T13:51:24", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "ULyraExperienceManagerComponent::SetCurrentExperience", "direction": "callers"}, "is_error": false, "returned_bytes": 709, "seconds": 1.2}

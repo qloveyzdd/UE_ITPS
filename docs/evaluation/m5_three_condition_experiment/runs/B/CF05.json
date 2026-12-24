@@ -1,0 +1,46 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF05",
+  "answerer_run": "sand-subagent-573c42f0-ed8c-9a7d-3500-5ee58601d745",
+  "mcp_calls": {
+    "list": 2,
+    "call": 8
+  },
+  "answer": {
+    "question_id": "CF05",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 56,
+        "end_line": 56,
+        "symbol": "DefaultPawnData",
+        "asset": "/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn",
+        "object": "[/Script/LyraGame.LyraAssetManager] DefaultPawnData",
+        "role": "配置位置：DefaultPawnData=/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.h",
+        "line": 97,
+        "end_line": 97,
+        "symbol": "ULyraAssetManager::DefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "被配置赋值的字段声明，类型 TSoftObjectPtr<ULyraPawnData>"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 139,
+        "end_line": null,
+        "symbol": "ULyraAssetManager::GetDefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "读取兜底 DefaultPawnData 的访问函数（第 141 行调用 GetAsset）"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报 editor-unavailable（无法为该工程解析唯一的 Engine 安装），所以没有在 Editor 里核对目标资产是否存在。配置索引里只有这一处 DefaultPawnData 声明。",
+    "not_found": false
+  },
+  "isolation_audit": "10 Shell commands, all through mcp_call.py: 2 list and 8 call, matching B_CF05.jsonl (8 calls). Truncated list output was piped to python3. No project file reads and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required Config/DefaultGame.ini line 56 matches 5.8 and names DefaultPawnData=/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn. Optional asset Content/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.uasset exists; the answer named the asset path /Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn but not the .uasset file path. Also listed field declaration LyraAssetManager.h 97 and GetDefaultPawnData at LyraAssetManager.cpp 139, which are not expected locations. CF05 is not an Editor-set question, so the editor-unavailable note does not change scoring status.",
+  "scored": false
+}

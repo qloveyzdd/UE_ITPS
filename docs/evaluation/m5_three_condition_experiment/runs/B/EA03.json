@@ -1,0 +1,40 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "EA03",
+  "answerer_run": "sand-subagent-09891acd-c4f0-894e-7efc-aef58c02f54a",
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "All four ue_editor_assets calls (data_asset, primary_assets, asset_graph, blueprint_references) failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed only the ULyraPawnData field definitions, not the assets referenced by HeroData_ShooterGame.",
+  "answer": {
+    "question_id": "EA03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": 45,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": "TagRelationshipMapping",
+        "role": "PawnData（HeroData_*）上保存 AbilityTagRelationshipMapping 资产引用的属性，类型为 TObjectPtr<ULyraAbilityTagRelationshipMapping>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 41,
+        "end_line": 41,
+        "symbol": "ULyraPawnData::AbilitySets",
+        "asset": null,
+        "object": "AbilitySets",
+        "role": "PawnData（HeroData_*）上保存 AbilitySet 引用的属性，类型为 TArray<TObjectPtr<ULyraAbilitySet>>"
+      }
+    ],
+    "uncertainty": "Editor 不可用。ue_editor_assets 的 data_asset、primary_assets、asset_graph 和 blueprint_references 四种查询都返回 editor-unavailable，原因是无法为 LyraStarterGame.uproject 解析引擎安装。ue_project_overview 显示匹配的 Editor 会话为 0。因此没有读取 HeroData_ShooterGame 的属性值，无法确定它具体引用了哪个 AbilityTagRelationshipMapping 资产和哪个 AbilitySet。它的资产包路径和磁盘文件路径也没有确认。离线知识图谱和配置引用里都搜不到 HeroData_ShooterGame，图谱里也没有 HeroData。上面列出的两个位置是 ULyraPawnData 中保存这两类引用的属性定义，不是该资产实例本身。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 28
+  },
+  "isolation_audit": "mcp_call.py only; truncated outputs piped to python3; no project file reads and no saved output files opened. The answerer also posted a short note into its task thread, which read nothing.",
+  "line_check_5_8": "LyraPawnData.h line 41 is AbilitySets and line 45 is TagRelationshipMapping.",
+  "scored": false
+}

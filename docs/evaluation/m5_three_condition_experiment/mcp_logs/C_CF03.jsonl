@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:24:32", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "GameDefaultMap", "detail": "full"}, "is_error": false, "returned_bytes": 726, "seconds": 0.77}

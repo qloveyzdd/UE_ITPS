@@ -1,0 +1,80 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "SY02",
+  "answerer_run": "sand-subagent-7cbb84a6-b9cd-fca9-d89c-05a8eeb1e255",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 2,
+  "answer": {
+    "question_id": "SY02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 24,
+        "end_line": 54,
+        "symbol": "ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "ULyraPawnData 类定义（继承 UPrimaryDataAsset）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 37,
+        "end_line": 37,
+        "symbol": "ULyraPawnData::PawnClass",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TSubclassOf<APawn>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 41,
+        "end_line": 41,
+        "symbol": "ULyraPawnData::AbilitySets",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TArray<TObjectPtr<ULyraAbilitySet>>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": 45,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TObjectPtr<ULyraAbilityTagRelationshipMapping>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 49,
+        "end_line": 49,
+        "symbol": "ULyraPawnData::InputConfig",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TObjectPtr<ULyraInputConfig>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 53,
+        "end_line": 53,
+        "symbol": "ULyraPawnData::DefaultCameraMode",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TSubclassOf<ULyraCameraMode>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.cpp",
+        "line": 7,
+        "end_line": 13,
+        "symbol": "ULyraPawnData::ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "构造函数实现，初始化 PawnClass、InputConfig、DefaultCameraMode 为 nullptr"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "Both Shell calls went through sandbox/a_shell_full. No reads outside the sandbox and no saved output files opened. The answerer posted a completion note into the task thread despite the instruction not to message the user; that note read nothing.",
+  "line_check_5_8": "Required expected type definition is LyraPawnData.h line 25 (class ULyraPawnData). The answer gave the range 24-54 starting at the UCLASS macro on line 24, which contains line 25. All five optional expected member fields match: lines 37, 41, 45, 49, 53.",
+  "scored": false
+}

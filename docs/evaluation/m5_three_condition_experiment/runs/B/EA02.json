@@ -1,0 +1,58 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "EA02",
+  "answerer_run": "sand-subagent-081921d5-5994-2479-ca5a-257428fdfa0c",
+  "mcp_calls": {
+    "list": 2,
+    "call": 25
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "Three ue_editor_assets calls (data_asset, blueprint, primary_assets) failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed related field declarations only and did not give Content/System/Experiences/B_LyraDefaultExperience.uasset, SimplePawnData, or W_DefaultHUDLayout.",
+  "answer": {
+    "question_id": "EA02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+        "line": 43,
+        "end_line": 43,
+        "symbol": "ULyraExperienceDefinition::DefaultPawnData",
+        "asset": null,
+        "object": "DefaultPawnData",
+        "role": "Experience 定义类中声明 PawnData 的字段（TObjectPtr<const ULyraPawnData>）。B_LyraDefaultExperience 在这个属性上指定的值没有读到"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddWidget.h",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "UGameFeatureAction_AddWidgets::Layout",
+        "asset": null,
+        "object": "Layout",
+        "role": "AddWidgets 动作中声明 HUD 布局请求数组的字段（TArray<FLyraHUDLayoutRequest>）。只是字段声明，没有读到这个资产里的取值"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddWidget.h",
+        "line": 21,
+        "end_line": 21,
+        "symbol": "FLyraHUDLayoutRequest::LayoutClass",
+        "asset": null,
+        "object": "LayoutClass",
+        "role": "HUD 布局请求结构体中存放布局 Widget 类的字段"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 65,
+        "end_line": 65,
+        "symbol": "PrimaryAssetTypesToScan (LyraExperienceDefinition)",
+        "asset": null,
+        "object": null,
+        "role": "说明 LyraExperienceDefinition 类资产从 /Game/System/Experiences 目录扫描。这一行没有点名 B_LyraDefaultExperience"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 的 data_asset、blueprint、primary_assets 三次调用都返回 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject\"。ue_project_overview 显示 matching_sessions=0。离线工具里，ue_config_refs 和 ue_graph_query 搜索 B_LyraDefaultExperience、DefaultExperience、LyraDefault 都是 0 条结果。因此无法确认这个资产的文件路径和包路径，也无法确认它指定的 PawnData 和 HUD 布局具体是哪一个。注意 Config/DefaultGame.ini:56 的 DefaultPawnData=/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn 属于 LyraAssetManager 的全局回退配置，不是这个 Experience 资产里的设置。上面列出的位置只是相关字段的声明处。",
+    "not_found": false
+  },
+  "isolation_audit": "27 Shell commands, all through mcp_call.py: 2 list and 25 call, matching B_EA02.jsonl (25 calls). The answerer's own list omitted one call, ue_graph_query search kind=asset with no query; the transcript and log both include it. Truncated outputs were piped to python3. No project file reads and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required asset property is Content/System/Experiences/B_LyraDefaultExperience.uasset DefaultPawnData = SimplePawnData. Optional HUD layout is Actions[].Layout = W_DefaultHUDLayout. Asset-content recheck is consistent for both. The answer did not identify the asset or those values because the Editor was unavailable.",
+  "scored": false
+}

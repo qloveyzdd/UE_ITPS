@@ -1,0 +1,327 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L09",
+  "answerer_run": "sand-subagent-94b9c9e4-893b-a9c7-8563-88bd94db5287",
+  "snapshot": "lyra58_full",
+  "command_count": 16,
+  "mcp_calls": {
+    "list": 2,
+    "call": 3
+  },
+  "answer": {
+    "question_id": "L09",
+    "locations": [
+      {
+        "path": "Plugins/CommonUser/CommonUser.uplugin",
+        "line": 6,
+        "end_line": 6,
+        "symbol": "CommonUser",
+        "asset": null,
+        "object": null,
+        "role": "插件描述：为在线和平台操作提供 gameplay 代码和蓝图封装"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 205,
+        "end_line": 211,
+        "symbol": "UCommonUserSubsystem",
+        "asset": null,
+        "object": null,
+        "role": "登录子系统：处理用户身份和登录状态的查询与变更"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 279,
+        "end_line": 290,
+        "symbol": "UCommonUserSubsystem::TryToInitializeForLocalPlay",
+        "asset": null,
+        "object": null,
+        "role": "本地玩家初始化/登录（含创建 LocalPlayer，可允许游客）"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 292,
+        "end_line": 301,
+        "symbol": "UCommonUserSubsystem::TryToLoginForOnlinePlay",
+        "asset": null,
+        "object": null,
+        "role": "把已本地登录的用户做完整在线登录和账户权限检查"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 303,
+        "end_line": 311,
+        "symbol": "UCommonUserSubsystem::TryToInitializeUser",
+        "asset": null,
+        "object": null,
+        "role": "通用登录/初始化入口，用 FCommonUserInitializeParams 决定登录到哪里"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 313,
+        "end_line": 322,
+        "symbol": "UCommonUserSubsystem::ListenForLoginKeyInput",
+        "asset": null,
+        "object": null,
+        "role": "监听按键（Press Start / 本地多人新用户）触发登录"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 324,
+        "end_line": 334,
+        "symbol": "UCommonUserSubsystem::CancelUserInitialization / TryToLogOutUser / ResetUserState",
+        "asset": null,
+        "object": null,
+        "role": "取消初始化、登出、回到主菜单时重置登录状态"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 223,
+        "end_line": 233,
+        "symbol": "OnUserInitializeComplete / OnHandleSystemMessage / OnUserPrivilegeChanged",
+        "asset": null,
+        "object": null,
+        "role": "登录初始化完成、系统消息、权限可用性变化的委托"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 46,
+        "end_line": 47,
+        "symbol": "UCommonUserInfo",
+        "asset": null,
+        "object": null,
+        "role": "单个用户的逻辑表示，含 IsLoggedIn/IsDoingLogin、权限缓存、NetId、昵称（76-106）"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserSubsystem.h",
+        "line": 159,
+        "end_line": 160,
+        "symbol": "FCommonUserInitializeParams",
+        "asset": null,
+        "object": null,
+        "role": "登录初始化参数结构"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/CommonUserSubsystem.cpp",
+        "line": 979,
+        "end_line": 1230,
+        "symbol": "UCommonUserSubsystem::TryToInitializeForLocalPlay ... ResetUserState",
+        "asset": null,
+        "object": null,
+        "role": "登录相关函数实现：979 TryToInitializeForLocalPlay，997 TryToLoginForOnlinePlay，1007 TryToInitializeUser，1106 ListenForLoginKeyInput，1141 CancelUserInitialization，1177 TryToLogOutUser，1230 ResetUserState"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/AsyncAction_CommonUserInitialize.h",
+        "line": 23,
+        "end_line": 47,
+        "symbol": "UAsyncAction_CommonUserInitialize",
+        "asset": null,
+        "object": null,
+        "role": "蓝图异步登录节点：38 InitializeForLocalPlay，47 LoginForOnlinePlay，51 OnInitializationComplete"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/AsyncAction_CommonUserInitialize.cpp",
+        "line": 10,
+        "end_line": 40,
+        "symbol": "UAsyncAction_CommonUserInitialize::InitializeForLocalPlay / LoginForOnlinePlay",
+        "asset": null,
+        "object": null,
+        "role": "异步登录节点实现"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserTypes.h",
+        "line": 45,
+        "end_line": 149,
+        "symbol": "ECommonUserOnlineContext / ECommonUserInitializationState / ECommonUserPrivilege / ECommonUserAvailability / ECommonUserPrivilegeResult",
+        "asset": null,
+        "object": null,
+        "role": "登录/权限相关枚举类型"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+        "line": 265,
+        "end_line": 271,
+        "symbol": "UCommonSessionSubsystem",
+        "asset": null,
+        "object": null,
+        "role": "会话子系统类定义"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+        "line": 282,
+        "end_line": 308,
+        "symbol": "UCommonSessionSubsystem::CreateOnlineHostSessionRequest / CreateOnlineSearchSessionRequest / HostSession / QuickPlaySession / JoinSession / FindSessions / CleanUpSessions",
+        "asset": null,
+        "object": null,
+        "role": "会话能力：创建主持/搜索请求、主持、快速加入或创建、加入、查找、清理会话"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+        "line": 310,
+        "end_line": 344,
+        "symbol": "OnUserRequestedSessionEvent / OnJoinSessionCompleteEvent / OnCreateSessionCompleteEvent / OnSessionInformationChangedEvent / OnDestroySessionRequestedEvent",
+        "asset": null,
+        "object": null,
+        "role": "会话事件（邀请接受、加入/创建完成、会话信息变化、离开请求）"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+        "line": 52,
+        "end_line": 62,
+        "symbol": "ECommonSessionOnlineMode / UCommonSession_HostSessionRequest",
+        "asset": null,
+        "object": null,
+        "role": "在线模式枚举（Offline/LAN/Online）和主持会话请求对象"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+        "line": 118,
+        "end_line": 119,
+        "symbol": "UCommonSession_SearchResult",
+        "asset": null,
+        "object": null,
+        "role": "可加入会话的搜索结果对象"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonSessionSubsystem.h",
+        "line": 173,
+        "end_line": 174,
+        "symbol": "UCommonSession_SearchSessionRequest",
+        "asset": null,
+        "object": null,
+        "role": "会话搜索请求对象"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/CommonSessionSubsystem.cpp",
+        "line": 459,
+        "end_line": 459,
+        "symbol": "UCommonSessionSubsystem::HostSession",
+        "asset": null,
+        "object": null,
+        "role": "主持会话实现"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/CommonSessionSubsystem.cpp",
+        "line": 756,
+        "end_line": 756,
+        "symbol": "UCommonSessionSubsystem::FindSessions",
+        "asset": null,
+        "object": null,
+        "role": "查找会话实现"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/CommonSessionSubsystem.cpp",
+        "line": 878,
+        "end_line": 878,
+        "symbol": "UCommonSessionSubsystem::QuickPlaySession",
+        "asset": null,
+        "object": null,
+        "role": "快速游戏实现"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/CommonSessionSubsystem.cpp",
+        "line": 987,
+        "end_line": 987,
+        "symbol": "UCommonSessionSubsystem::CleanUpSessions",
+        "asset": null,
+        "object": null,
+        "role": "清理会话实现"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Private/CommonSessionSubsystem.cpp",
+        "line": 1157,
+        "end_line": 1157,
+        "symbol": "UCommonSessionSubsystem::JoinSession",
+        "asset": null,
+        "object": null,
+        "role": "加入会话实现"
+      },
+      {
+        "path": "Plugins/CommonUser/Source/CommonUser/Public/CommonUserBasicPresence.h",
+        "line": 15,
+        "end_line": 21,
+        "symbol": "UCommonUserBasicPresence",
+        "asset": null,
+        "object": null,
+        "role": "把会话子系统的信息推送到 Presence 接口"
+      },
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 410,
+        "end_line": 413,
+        "symbol": "[/Script/CommonUser.CommonSessionSubsystem]",
+        "asset": null,
+        "object": null,
+        "role": "会话配置：bUseLobbiesDefault=true，bUseLobbiesVoiceChatDefault=true"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+        "line": 94,
+        "end_line": 134,
+        "symbol": "ULyraFrontendStateComponent",
+        "asset": null,
+        "object": null,
+        "role": "Lyra 前端流程：获取登录子系统、104 清理会话、134 调用 TryToInitializeForLocalPlay"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 176,
+        "end_line": 258,
+        "symbol": "ALyraGameMode",
+        "asset": null,
+        "object": null,
+        "role": "Lyra GameMode：182 TryToLoginForOnlinePlay，258 HostSession"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraUserFacingExperienceDefinition.cpp",
+        "line": 22,
+        "end_line": 24,
+        "symbol": "ULyraUserFacingExperienceDefinition",
+        "asset": null,
+        "object": null,
+        "role": "通过 CreateOnlineHostSessionRequest 构造主持请求"
+      },
+      {
+        "path": "Plugins/CommonGame/Source/Private/CommonGameInstance.cpp",
+        "line": 89,
+        "end_line": 184,
+        "symbol": "UCommonGameInstance",
+        "asset": null,
+        "object": null,
+        "role": "CommonGame 使用登录/会话子系统，117 CleanUpSessions，184 JoinSession"
+      },
+      {
+        "path": "Content/UI/Menu/W_UserLoginButton.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/UI/Menu/W_UserLoginButton",
+        "object": null,
+        "role": "登录按钮 Widget，字符串中引用 CommonUserSubsystem/CommonUserInitializeParams"
+      },
+      {
+        "path": "Content/UI/Menu/Experiences/W_HostSessionScreen.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/UI/Menu/Experiences/W_HostSessionScreen",
+        "object": null,
+        "role": "主持会话界面，字符串中引用 CommonSessionSubsystem、AsyncAction_CommonUserInitialize::LoginForOnlinePlay"
+      },
+      {
+        "path": "Content/UI/Menu/Experiences/W_SessionBrowserScreen.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/UI/Menu/Experiences/W_SessionBrowserScreen",
+        "object": null,
+        "role": "会话浏览界面，字符串中引用 CommonSessionSubsystem::FindSessions 和 SearchResult"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报告 Editor 不可用（editor-unavailable：无法为工程解析唯一 Engine 安装），所以三个 Widget 资产内部的图表和节点没有核实；它们与 CommonUser 的关联只来自 strings 提取的字符串。",
+    "not_found": false
+  },
+  "isolation_audit": "21 Shell commands: 16 a_shell_full invocations, 2 list, 3 calls (ue_symbol 2, ue_editor_assets 1). C_L09.jsonl has 3 calls, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted progress and completion notes through SendToUser despite the instruction not to message the user; the notes read nothing.",
+  "line_check_5_8": "Both required class definitions are inside cited ranges and match 5.8: CommonUserSubsystem.h 211 is inside 205-211, and CommonSessionSubsystem.h 271 is inside 265-271. Optional login and session methods are inside cited ranges: TryToInitializeForLocalPlay 290 inside 279-290, TryToLoginForOnlinePlay 301 inside 292-301, HostSession 292 and JoinSession 300 inside CommonSessionSubsystem.h 282-308. Optional AsyncAction_CommonUserInitialize is cited at 23, the UCLASS line; the class definition is at 24.",
+  "scored": false
+}

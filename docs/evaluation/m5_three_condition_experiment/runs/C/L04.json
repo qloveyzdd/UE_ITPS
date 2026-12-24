@@ -1,0 +1,75 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L04",
+  "answerer_run": "sand-subagent-ef5a4bd5-678e-7202-d33c-196d34346f4d",
+  "snapshot": "lyra58_full",
+  "command_count": 8,
+  "mcp_calls": {
+    "list": 3,
+    "call": 2
+  },
+  "answer": {
+    "question_id": "L04",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/TagRelationships_ShooterHero.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAbilityTagRelationshipMapping",
+        "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+        "object": "AbilityTagRelationships",
+        "role": "Ability Tag Relationship Mapping 数据资产，是 ULyraAbilityTagRelationshipMapping 的实例；具体的 Tag 关系配置在它的 AbilityTagRelationships 数组里（strings 可见 Ability.Type.Action.*、Status.Death.* 等 Tag）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": 42,
+        "end_line": 49,
+        "symbol": "ULyraAbilityTagRelationshipMapping::AbilityTagRelationships",
+        "asset": null,
+        "object": null,
+        "role": "Mapping 的 DataAsset 类型定义；可编辑数组 AbilityTagRelationships（第 49 行）的元素类型是 FLyraAbilityTagRelationship（第 14-37 行）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Game/HeroData_ShooterGame.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraPawnData",
+        "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+        "object": "TagRelationshipMapping",
+        "role": "PawnData 资产，它的 TagRelationshipMapping 属性引用 /ShooterCore/Game/TagRelationships_ShooterHero"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/Game/HeroData_Explorer.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraPawnData",
+        "asset": "/ShooterExplorer/Game/HeroData_Explorer",
+        "object": "TagRelationshipMapping",
+        "role": "PawnData 资产，同样引用 /ShooterCore/Game/TagRelationships_ShooterHero"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": 45,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "PawnData 中用来指定 Mapping 资产的属性"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 146,
+        "end_line": 146,
+        "symbol": "ULyraPawnExtensionComponent",
+        "asset": null,
+        "object": null,
+        "role": "初始化 Ability System 时调用 SetTagRelationshipMapping，把 PawnData 里的 Mapping 设到 ASC 上"
+      }
+    ],
+    "uncertainty": "MCP 工具 ue_editor_assets 报告 Editor 不可用（editor-unavailable：无法为该工程解析 Engine 安装）。因此无法通过 Editor 读取 DataAsset 的属性值，Mapping 资产的内容和 PawnData 的引用关系是用 strings 查看二进制资产确认的，资产内部没有行号。",
+    "not_found": false
+  },
+  "isolation_audit": "13 Shell commands: 8 a_shell_full invocations, 3 list, 2 calls. C_L04.jsonl has 2 calls, both ue_editor_assets, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Both required locations match: LyraPawnData.h 45 TagRelationshipMapping, and LyraPawnExtensionComponent.cpp 146 SetTagRelationshipMapping. Optional LyraAbilityTagRelationshipMapping.h 42 is the start of cited 42-49. Optional HeroData_ShooterGame.uasset is cited with TagRelationshipMapping.",
+  "scored": false
+}

@@ -1,0 +1,93 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "XR04",
+  "answerer_run": "sand-subagent-7037eff7-93d1-e592-6c1e-c70f20961f11",
+  "snapshot": "lyra58_full",
+  "command_count": 10,
+  "mcp_calls": {
+    "list": 3,
+    "call": 3
+  },
+  "answer": {
+    "question_id": "XR04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 117,
+        "end_line": 117,
+        "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "Direct call: EquipmentManager->UnequipItem(EquippedItem)"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 111,
+        "end_line": 121,
+        "symbol": "ULyraQuickBarComponent::UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "Body of the calling function"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 215,
+        "end_line": 215,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "Direct call: UnequipItem(EquipInstance), run for each equipment instance during cleanup"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 203,
+        "end_line": 218,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "Body of the calling function"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 139,
+        "end_line": 139,
+        "symbol": "ULyraQuickBarComponent::SetActiveSlotIndex_Implementation",
+        "asset": null,
+        "object": null,
+        "role": "Indirect caller: calls UnequipItemInSlot() when the active slot changes"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 187,
+        "end_line": 187,
+        "symbol": "ULyraQuickBarComponent::RemoveItemFromSlot",
+        "asset": null,
+        "object": null,
+        "role": "Indirect caller: calls UnequipItemInSlot() when the removed slot is the active slot"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 167,
+        "end_line": 179,
+        "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "Definition of the target function"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 126,
+        "end_line": 126,
+        "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "Declaration of the target function (UFUNCTION BlueprintCallable, BlueprintAuthorityOnly)"
+      }
+    ],
+    "uncertainty": "ue_editor_assets (blueprint_references, target UnequipItem) reported Editor unavailable: editor-unavailable, \"cannot resolve project/engine for Editor discovery\". So Blueprint calls were not checked in the Editor. The function is BlueprintCallable. A binary scan of all .uasset/.umap files found no \"UnequipItem\" string in ASCII, UTF-16LE or UTF-16BE. The only asset hits for \"Unequip\" were the AM_MM_Generic_Unequip animation montage, K2_OnUnequipped and WeaponUnequipMontage. It is therefore unlikely that any Blueprint calls it, but that is not confirmed by the Editor.",
+    "not_found": false
+  },
+  "isolation_audit": "16 Shell commands: 10 through a_shell_full and 6 through mcp_call.py (3 list, 3 call). C_XR04.jsonl has 3 calls, matching. One asset scan through a_shell_full was backgrounded after 30 seconds. AwaitShell reported completion and named the saved terminal output but did not print it, and the transcript shows no later read of that file. Noted, not a deviation that reads saved output. No direct file reads outside the two allowed paths. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Both required call sites match 5.8: LyraQuickBarComponent.cpp 117 and LyraEquipmentManagerComponent.cpp 215. Also listed the bodies of those calling functions, two indirect callers at LyraQuickBarComponent.cpp 139 and 187, the definition at LyraEquipmentManagerComponent.cpp 167, and the declaration at LyraEquipmentManagerComponent.h 126.",
+  "scored": false
+}

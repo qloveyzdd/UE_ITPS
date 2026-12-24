@@ -1,0 +1,35 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "SY01",
+  "answerer_run": "sand-subagent-e0c1a091-2a5c-ee12-c6e9-e2ef2af43200",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 2,
+  "answer": {
+    "question_id": "SY01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 148,
+        "end_line": 165,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "函数定义：第 148 行是签名，函数体从第 149 行的 { 到第 165 行的 }"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 123,
+        "end_line": 123,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的函数声明，仅作参考，不是定义"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "Both Shell calls went through sandbox/a_shell_full. No reads outside the sandbox and no saved output files opened.",
+  "line_check_5_8": "Required expected definition at LyraEquipmentManagerComponent.cpp line 148 matches, and the function ends at line 165. Optional expected declaration at LyraEquipmentManagerComponent.h line 123 matches.",
+  "scored": false
+}

@@ -1,0 +1,39 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "SY01",
+  "answerer_run": "sand-subagent-c15b9aaa-f3d9-da72-98bc-a49ed170ad2c",
+  "snapshot": "lyra58_full",
+  "command_count": 3,
+  "mcp_calls": {
+    "list": 1,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "SY01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 148,
+        "end_line": 165,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "定义（函数体从第 148 行开始，到第 165 行的 '}' 结束）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 123,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "头文件中的声明，不是定义"
+      }
+    ],
+    "uncertainty": "ue_symbol 返回了 warning 'source-unit-engine-unresolved'，但定位结果正常，rg 文本搜索的结果与它一致。没有出现 Editor 不可用的报告。",
+    "not_found": false
+  },
+  "isolation_audit": "5 Shell commands: 3 through a_shell_full and 2 through mcp_call.py (1 list, 1 call). C_SY01.jsonl has 1 call, matching. No direct file reads outside the two allowed paths and no saved output files opened. The answerer did not post to the task thread.",
+  "line_check_5_8": "Required definition LyraEquipmentManagerComponent.cpp 148 matches 5.8, and the function body ends at 165. Optional declaration LyraEquipmentManagerComponent.h 123 matches and is labeled as a declaration.",
+  "scored": false
+}

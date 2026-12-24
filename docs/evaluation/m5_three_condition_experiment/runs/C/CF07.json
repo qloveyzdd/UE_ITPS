@@ -1,0 +1,39 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "CF07",
+  "answerer_run": "sand-subagent-5d0d65fd-9415-0593-e5bc-35175d2e2c4b",
+  "snapshot": "lyra58_full",
+  "command_count": 2,
+  "mcp_calls": {
+    "list": 1,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "CF07",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 52,
+        "end_line": 52,
+        "symbol": "GameFeaturesManagerClassName",
+        "asset": null,
+        "object": null,
+        "role": "在 [/Script/GameFeatures.GameFeaturesSubsystemSettings] 节（第 51 行）中把项目策略类配置为 /Script/LyraGame.LyraGameFeaturePolicy"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/LyraGameFeaturePolicy.h",
+        "line": 19,
+        "end_line": 19,
+        "symbol": "ULyraGameFeaturePolicy",
+        "asset": null,
+        "object": null,
+        "role": "被配置的项目策略类的定义（继承自 UDefaultGameFeaturesProjectPolicies），作为佐证"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "4 Shell commands: 2 a_shell_full invocations, 1 list, 1 call (ue_config_refs). C_CF07.jsonl has 1 call, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required Config/DefaultGame.ini 52 GameFeaturesManagerClassName matches 5.8. Optional LyraGameFeaturePolicy.h 19 matches 5.8.",
+  "scored": false
+}

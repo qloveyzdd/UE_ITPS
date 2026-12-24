@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:48:12", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "asset": "/ShooterExplorer/Items/B_InteractableRock", "detail": "full", "max_bytes": 32768}, "is_error": true, "returned_bytes": 351, "seconds": 0.71}

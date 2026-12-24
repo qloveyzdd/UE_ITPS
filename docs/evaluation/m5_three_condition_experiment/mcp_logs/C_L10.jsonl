@@ -1,0 +1,5 @@
+{"time": "2026-12-24T13:55:39", "condition": "C", "tool": "ue_project_overview", "arguments": {"include": ["editor_sessions"], "detail": "summary"}, "is_error": false, "returned_bytes": 953, "seconds": 3.89}
+{"time": "2026-12-24T13:57:27", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGameplayCueManager", "detail": "compact"}, "is_error": false, "returned_bytes": 926, "seconds": 1.21}
+{"time": "2026-12-24T13:57:27", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "GameplayCue", "detail": "compact"}, "is_error": false, "returned_bytes": 1346, "seconds": 0.88}
+{"time": "2026-12-24T13:58:28", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGameplayCueManager", "kind": "type", "detail": "compact"}, "is_error": false, "returned_bytes": 4858, "seconds": 1.26}
+{"time": "2026-12-24T13:58:30", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "asset": "/Game/GameplayCueNotifies/GCN_Character_Heal"}, "is_error": true, "returned_bytes": 351, "seconds": 0.74}

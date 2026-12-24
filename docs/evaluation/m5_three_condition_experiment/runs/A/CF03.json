@@ -1,0 +1,44 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "CF03",
+  "answerer_run": "sand-subagent-3029c794-cdf6-8410-8f6e-6e93f7ffb9fb",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 4,
+  "answer": {
+    "question_id": "CF03",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 73,
+        "end_line": 73,
+        "symbol": "GameDefaultMap",
+        "asset": null,
+        "object": null,
+        "role": "位于 [/Script/EngineSettings.GameMapsSettings] 节（第 70 行）下，配置值为 GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd，即游戏默认启动地图是 L_LyraFrontEnd（前端主菜单地图）"
+      },
+      {
+        "path": "Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/Game/System/FrontEnd/Maps/L_LyraFrontEnd",
+        "object": "LyraWorldSettings (DefaultGameplayExperience -> /Game/System/FrontEnd/B_LyraFrontEnd_Experience)",
+        "role": "GameDefaultMap 指向的默认启动地图资产本身"
+      },
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 74,
+        "end_line": 74,
+        "symbol": "EditorStartupMap",
+        "asset": null,
+        "object": null,
+        "role": "对比项：这是编辑器启动时打开的地图（/Game/System/DefaultEditorMap/L_DefaultEditorOverview），不是游戏默认启动地图"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "audit": "4 Shell commands, all through sandbox/a_shell_full. Also one task-thread progress note via SendToUser, which read nothing. No saved output files opened, no answer-key or scoring files referenced.",
+  "line_check_5_8": "Matches the 5.8 expected locations: DefaultEngine.ini line 73 GameDefaultMap=/Game/System/FrontEnd/Maps/L_LyraFrontEnd.L_LyraFrontEnd (moved from 68), and the map file Content/System/FrontEnd/Maps/L_LyraFrontEnd.umap, whose strings include LyraWorldSettings and B_LyraFrontEnd_Experience. Line 74 EditorStartupMap is a contrast item, not an expected location.",
+  "scored": false
+}

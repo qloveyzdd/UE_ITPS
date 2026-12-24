@@ -1,0 +1,27 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "XR02",
+  "answerer_run": "sand-subagent-7073042c-fe52-24ec-0fdc-e9487c7ba337",
+  "answer": {
+    "question_id": "XR02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraHeroComponent.cpp",
+        "line": 164,
+        "end_line": 164,
+        "symbol": "ULyraHeroComponent::HandleChangeInitState",
+        "asset": null,
+        "object": null,
+        "role": "唯一的 C++ 直接调用点：ULyraHeroComponent::HandleChangeInitState（定义于同文件第 145 行）内通过 PawnExtComp.InitializeAbilitySystem 调用 ULyraPawnExtensionComponent::InitializeAbilitySystem"
+      }
+    ],
+    "uncertainty": "ue_references 和知识图谱都只返回这一个调用方。图谱没有与该函数相关的不确定关系。Editor 当前没有运行（匹配会话为 0），所以没有检查蓝图里是否有调用。该函数的声明（Source/LyraGame/Character/LyraPawnExtensionComponent.h:62）在签名中没有显示 UFUNCTION/BlueprintCallable，因此蓝图调用的可能性较低，但未经验证。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 11
+  },
+  "isolation_audit": "mcp_call.py only; long outputs were piped to python3, no file reads.",
+  "scored": false
+}

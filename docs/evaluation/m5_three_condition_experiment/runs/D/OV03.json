@@ -1,0 +1,109 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "OV03",
+  "answerer_run": "sand-subagent-72737183-d3bb-111b-0b3e-6abd1c0cff67",
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "OV03",
+    "locations": [
+      {
+        "path": "Source/LyraClient.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraClientTarget",
+        "asset": null,
+        "object": null,
+        "role": "Client Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraEditor.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraEditorTarget",
+        "asset": null,
+        "object": null,
+        "role": "Editor Target（modules: LyraGame, LyraEditor）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraGame.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGameTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraGameEOS.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGameEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraGameSteam.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGameSteamTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraGameSteamEOS.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGameSteamEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Game Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraServer.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraServerTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraServerEOS.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraServerEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraServerSteam.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraServerSteamTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server Target（modules: LyraGame）的 Target.cs 文件"
+      },
+      {
+        "path": "Source/LyraServerSteamEOS.Target.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraServerSteamEOSTarget",
+        "asset": null,
+        "object": null,
+        "role": "Server Target（modules: LyraGame）的 Target.cs 文件"
+      }
+    ],
+    "uncertainty": "ue_project_overview 只返回了文件路径，没有行号，所以 line 都是 null。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 3 Shell commands: 2 list + 1 call. D_OV03.jsonl has 1 call, ue_project_overview, matching. ue_symbol was not called. Truncated list output was piped to python3. No project file reads. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All 10 required Target.cs files under Source/ are cited. Expected locations are file-level, so null lines are acceptable.",
+  "scored": false
+}

@@ -1,0 +1,2 @@
+{"time": "2026-12-24T14:05:03", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "ULyraExperienceManagerComponent::SetCurrentExperience", "direction": "callers", "detail": "full"}, "is_error": false, "returned_bytes": 14873, "seconds": 1.28}
+{"time": "2026-12-24T14:05:08", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "SetCurrentExperience", "direction": "callers", "detail": "compact"}, "is_error": false, "returned_bytes": 676, "seconds": 1.17}

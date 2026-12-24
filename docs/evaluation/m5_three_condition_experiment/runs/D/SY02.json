@@ -1,0 +1,64 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "SY02",
+  "answerer_run": "sand-subagent-d780bf7a-59ff-812c-469c-cb89e8568ced",
+  "mcp_calls": {
+    "list": 2,
+    "call": 21
+  },
+  "answer": {
+    "question_id": "SY02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "ULyraPawnData 类型的定义文件（知识图谱 cxx_class 节点位置；工具未给出类定义的行号）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 41,
+        "end_line": null,
+        "symbol": "ULyraPawnData::AbilitySets",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 AbilitySets，类型关联 ULyraAbilitySet"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": null,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TagRelationshipMapping，类型关联 ULyraAbilityTagRelationshipMapping"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 49,
+        "end_line": null,
+        "symbol": "ULyraPawnData::InputConfig",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 InputConfig，类型关联 ULyraInputConfig"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 53,
+        "end_line": null,
+        "symbol": "ULyraPawnData::DefaultCameraMode",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 DefaultCameraMode，类型关联 ULyraCameraMode"
+      }
+    ],
+    "uncertainty": "类定义的行号无法从工具结果确认，只确认了文件。ue_editor_assets（kind=data_asset, class=LyraPawnData）报告 Editor 不可用：editor-unavailable，cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly。因此无法通过资产属性核对成员。ue_references 的 fields 边和图谱的 USES_TYPE 关系只记录了指向工程内类型的 4 个字段；类型为引擎类型的成员不会出现在这些结果里，所以成员列表可能不完整。",
+    "not_found": false
+  },
+  "isolation_audit": "23 Shell commands, all through mcp_call.py: 2 list, 21 calls. D_SY02.jsonl has 21 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required LyraPawnData.h 25 ULyraPawnData definition was not given a line; the answer named the file and type, which is the acceptable coarser file-level answer. Optional fields AbilitySets 41, TagRelationshipMapping 45, InputConfig 49, and DefaultCameraMode 53 match. Optional PawnClass 37 not cited.",
+  "scored": false
+}

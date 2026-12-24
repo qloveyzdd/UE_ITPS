@@ -1,0 +1,40 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA04",
+  "answerer_run": "sand-subagent-12cba5af-8a3a-50cf-f6da-678dd426ea9b",
+  "mcp_calls": {
+    "list": 2,
+    "call": 36
+  },
+  "answer": {
+    "question_id": "EA04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.h",
+        "line": 140,
+        "end_line": null,
+        "symbol": "ULyraAbilitySet.GrantedGameplayAbilities",
+        "asset": null,
+        "object": "GrantedGameplayAbilities",
+        "role": "ULyraAbilitySet 中存放所授予能力条目（FLyraAbilitySet_GameplayAbility）的数组字段；AbilitySet_ShooterHero 的能力及其 InputTag 配置就在这类条目里。这是类型定义，不是资产本身"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.h",
+        "line": 34,
+        "end_line": null,
+        "symbol": "FLyraAbilitySet_GameplayAbility.Ability",
+        "asset": null,
+        "object": "Ability",
+        "role": "能力条目结构 FLyraAbilitySet_GameplayAbility 的 Ability 字段，说明该结构定义在此处附近；同一结构中 InputTag 字段的行号工具未能给出"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 的三次调用（kind=data_asset asset=AbilitySet_ShooterHero；kind=asset_graph asset=AbilitySet_ShooterHero；kind=primary_assets；kind=data_asset class=LyraAbilitySet）都返回 editor-unavailable，所以读不到资产里的属性和值。ue_graph_query 搜索 AbilitySet_ShooterHero 和 ShooterHero 都是 0 条，ue_config_refs 搜 ShooterHero 也是 0 条。因此无法确定该资产的工程相对路径和包路径，也确定不了它配置的 InputTag。Config/DefaultGameplayTags.ini:78-87 和 Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini:27-35 只是 InputTag.* 的声明，不能说明这个资产配置了哪些，所以没有列为位置。",
+    "not_found": false
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets calls failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed AbilitySet field definitions only and did not give Plugins/GameFeatures/ShooterCore/Content/Game/AbilitySet_ShooterHero.uasset or its InputTag values.",
+  "isolation_audit": "mcp_call.py only, 35 Shell commands: 2 list + 36 calls. Literal call occurrences are 34, including both calls in one command; a 3-item for-loop adds 2, giving 36. D_EA04.jsonl has 36 calls (ue_graph_query 19, ue_references 7, ue_editor_assets 4, ue_config_refs 4, ue_project_overview 1, ue_message_flow 1), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3. No project file reads. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Cited LyraAbilitySet.h 140 is GrantedGameplayAbilities and cpp-header line 34 is Ability; both match 5.8. The required asset AbilitySet_ShooterHero.uasset and its InputTag values were not cited. Status is editor_unavailable rather than a scored miss.",
+  "scored": false
+}

@@ -1,0 +1,72 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "SY02",
+  "answerer_run": "sand-subagent-701dc2aa-ca8f-e933-c9fb-265411377d2c",
+  "answer": {
+    "question_id": "SY02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 25,
+        "end_line": null,
+        "symbol": "ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "类型定义：class ULyraPawnData，基类 UPrimaryDataAsset（唯一一处定义）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 37,
+        "end_line": null,
+        "symbol": "ULyraPawnData::PawnClass",
+        "asset": null,
+        "object": null,
+        "role": "成员字段，类型 TSubclassOf<APawn>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 41,
+        "end_line": null,
+        "symbol": "ULyraPawnData::AbilitySets",
+        "asset": null,
+        "object": null,
+        "role": "成员字段，类型 TArray<TObjectPtr<ULyraAbilitySet>>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": null,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "成员字段，类型 TObjectPtr<ULyraAbilityTagRelationshipMapping>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 49,
+        "end_line": null,
+        "symbol": "ULyraPawnData::InputConfig",
+        "asset": null,
+        "object": null,
+        "role": "成员字段，类型 TObjectPtr<ULyraInputConfig>"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 53,
+        "end_line": null,
+        "symbol": "ULyraPawnData::DefaultCameraMode",
+        "asset": null,
+        "object": null,
+        "role": "成员字段，类型 TSubclassOf<ULyraCameraMode>"
+      }
+    ],
+    "uncertainty": "工具没有返回类定义的结束行，所以 end_line 为 null。工具列出 6 个成员：除上面 5 个字段外，还有构造函数 ULyraPawnData(const FObjectInitializer&)，在第 31 行，它不是字段。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "isolation_audit": "mcp_call.py only; truncated list output was piped to python3, no file reads.",
+  "scored": false
+}

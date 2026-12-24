@@ -1,0 +1,25 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "MS06",
+  "answerer_run": "sand-subagent-049bdccf-bcbf-3f01-1cd2-83f96cdc59d9",
+  "answer": {
+    "question_id": "MS06",
+    "locations": [
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 102,
+        "end_line": 102,
+        "symbol": "ShooterGame.GamePhase.MatchBeginCountdown"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 54,
+        "end_line": 56,
+        "symbol": "ShooterGame.GamePhase.Playing / ShooterGame.GamePhase.PostGame / ShooterGame.GamePhase.Warmup"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "command_count": 5
+}

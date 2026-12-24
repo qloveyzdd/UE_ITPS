@@ -1,0 +1,30 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "XR06",
+  "answerer_run": "sand-subagent-fd68dc69-80fd-5de8-671d-8dac4fe7bdd6",
+  "snapshot": "lyra58_full",
+  "command_count": 5,
+  "mcp_calls": {
+    "list": 3,
+    "call": 2
+  },
+  "answer": {
+    "question_id": "XR06",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 297,
+        "end_line": 297,
+        "symbol": "ALyraGameMode::OnMatchAssignmentGiven",
+        "asset": null,
+        "object": null,
+        "role": "唯一调用点：在 ALyraGameMode::OnMatchAssignmentGiven（定义于第 289 行）中执行 ExperienceComponent->SetCurrentExperience(ExperienceId);"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "10 Shell commands: 5 a_shell_full invocations, 3 list, 2 calls. C_XR06.jsonl has 2 calls, both ue_references, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required LyraGameMode.cpp 297 OnMatchAssignmentGiven matches.",
+  "scored": false
+}

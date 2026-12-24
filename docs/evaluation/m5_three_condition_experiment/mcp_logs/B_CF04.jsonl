@@ -1,0 +1,6 @@
+{"time": "2026-12-24T13:02:43", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "AbilitySystemGlobals", "detail": "full"}, "is_error": false, "returned_bytes": 4494, "seconds": 0.79}
+{"time": "2026-12-24T13:02:44", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GameplayCueManager", "detail": "full"}, "is_error": false, "returned_bytes": 704, "seconds": 0.8}
+{"time": "2026-12-24T13:02:46", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "ULyraAbilitySystemGlobals", "kind": "type", "detail": "full"}, "is_error": false, "returned_bytes": 834, "seconds": 1.15}
+{"time": "2026-12-24T13:02:47", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGameplayCueManager", "kind": "type", "detail": "full"}, "is_error": false, "returned_bytes": 4858, "seconds": 1.15}
+{"time": "2026-12-24T13:02:47", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "GlobalsClassName", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 734, "seconds": 0.87}
+{"time": "2026-12-24T13:02:49", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "CueManagerClass", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 725, "seconds": 0.81}

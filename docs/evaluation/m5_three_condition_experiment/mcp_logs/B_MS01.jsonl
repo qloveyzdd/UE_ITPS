@@ -1,0 +1,5 @@
+{"time": "2026-12-24T12:36:30", "condition": "B", "tool": "ue_message_flow", "arguments": {"channel": "Lyra.Elimination.Message", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 1099, "seconds": 1.0}
+{"time": "2026-12-24T12:36:34", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "ULyraHealthComponent::HandleOutOfHealth", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 2939, "seconds": 1.14}
+{"time": "2026-12-24T12:36:38", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "TAG_Lyra_Elimination_Message", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 262, "seconds": 1.04}
+{"time": "2026-12-24T12:36:41", "condition": "B", "tool": "ue_references", "arguments": {"symbol": "TAG_Lyra_Elimination_Message", "direction": "both", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 14761, "seconds": 1.19}
+{"time": "2026-12-24T12:36:41", "condition": "B", "tool": "ue_message_flow", "arguments": {"channel": "Lyra.Elimination", "tags": true, "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 1228, "seconds": 1.03}

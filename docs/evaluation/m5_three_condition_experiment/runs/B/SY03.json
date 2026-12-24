@@ -1,0 +1,73 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "SY03",
+  "answerer_run": "sand-subagent-13ca8298-329e-8490-8a7c-2a594e47ff8f",
+  "mcp_calls": {
+    "list": 2,
+    "call": 17
+  },
+  "answer": {
+    "question_id": "SY03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 305,
+        "end_line": null,
+        "symbol": "ALyraGameMode::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的函数定义：void ALyraGameMode::OnExperienceLoaded(const ULyraExperienceDefinition* CurrentExperience)"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 109,
+        "end_line": null,
+        "symbol": "ALyraPlayerState::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的函数定义：void ALyraPlayerState::OnExperienceLoaded(const ULyraExperienceDefinition* /*CurrentExperience*/)"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraBotCreationComponent.cpp",
+        "line": 32,
+        "end_line": null,
+        "symbol": "ULyraBotCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的函数定义：void ULyraBotCreationComponent::OnExperienceLoaded(const ULyraExperienceDefinition* Experience)"
+      },
+      {
+        "path": "Source/LyraGame/UI/Frontend/LyraFrontendStateComponent.cpp",
+        "line": 67,
+        "end_line": null,
+        "symbol": "ULyraFrontendStateComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的函数定义：void ULyraFrontendStateComponent::OnExperienceLoaded(const ULyraExperienceDefinition* Experience)"
+      },
+      {
+        "path": "Source/LyraGame/Settings/LyraSettingsLocal.cpp",
+        "line": 537,
+        "end_line": null,
+        "symbol": "ULyraSettingsLocal::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的函数定义：void ULyraSettingsLocal::OnExperienceLoaded()"
+      },
+      {
+        "path": "Source/LyraGame/Teams/LyraTeamCreationComponent.cpp",
+        "line": 46,
+        "end_line": null,
+        "symbol": "ULyraTeamCreationComponent::OnExperienceLoaded",
+        "asset": null,
+        "object": null,
+        "role": "名为 OnExperienceLoaded 的函数定义：void ULyraTeamCreationComponent::OnExperienceLoaded(const ULyraExperienceDefinition* Experience)"
+      }
+    ],
+    "uncertainty": "ue_symbol（kind=function 和 kind=auto）与 ue_graph_query search 都只返回这 6 个名为 OnExperienceLoaded 的定义。名称中包含该字符串的 ULyraExperienceManagerComponent::CallOrRegister_OnExperienceLoaded（LyraExperienceManagerComponent.cpp:82）及其 _HighPriority（:70）、_LowPriority（:94）变体不算同名，已排除。工具没有提供函数结束行。ue_editor_assets 两次调用都返回 editor-unavailable，因此蓝图资产中是否存在同名函数或事件未能核查。头文件中的声明不属于定义，未列入。",
+    "not_found": false
+  },
+  "isolation_audit": "11 Shell commands, all through mcp_call.py. One loop issued 6 ue_symbol calls, and three commands each issued 2 calls. Counting those, the transcript has 2 list and 17 call invocations, matching B_SY03.jsonl (17 calls). Truncated list output was piped to python3. No project file reads and no saved output files opened. ue_editor_assets returned editor-unavailable; the answerer recorded that in uncertainty and did not switch to reading files. The answerer posted a completion note into the task thread despite the instruction not to message the user; that note read nothing.",
+  "line_check_5_8": "All six required expected definitions match 5.8: LyraGameMode.cpp 305, LyraPlayerState.cpp 109, LyraTeamCreationComponent.cpp 46, LyraBotCreationComponent.cpp 32, LyraFrontendStateComponent.cpp 67, and LyraSettingsLocal.cpp 537 (moved from 532 in 5.7). Source search finds these six definitions and no others with that exact name.",
+  "scored": false
+}

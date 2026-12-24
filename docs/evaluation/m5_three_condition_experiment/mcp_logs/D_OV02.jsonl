@@ -1,0 +1,1 @@
+{"time": "2026-12-24T14:18:54", "condition": "D", "tool": "ue_project_overview", "arguments": {"include": ["plugins"], "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 4525, "seconds": 0.88}

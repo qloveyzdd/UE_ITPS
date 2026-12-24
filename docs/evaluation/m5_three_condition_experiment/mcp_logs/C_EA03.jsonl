@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:46:46", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "data_asset", "asset": "/ShooterCore/Game/HeroData_ShooterGame", "detail": "full"}, "is_error": true, "returned_bytes": 351, "seconds": 0.71}

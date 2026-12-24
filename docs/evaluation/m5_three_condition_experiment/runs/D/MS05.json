@@ -1,0 +1,64 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "MS05",
+  "answerer_run": "sand-subagent-d8f6efbe-b210-612f-ed8a-b0a8828f7695",
+  "mcp_calls": {
+    "list": 2,
+    "call": 37
+  },
+  "answer": {
+    "question_id": "MS05",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 77,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::BroadcastChangeMessage",
+        "asset": null,
+        "object": null,
+        "role": "发出位置：在这里调用 UGameplayMessageSubsystem::BroadcastMessage，向 Lyra.Inventory.Message.StackChanged 通道发布消息，payload 类型为 FLyraInventoryChangeMessage"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 68,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::BroadcastChangeMessage",
+        "asset": null,
+        "object": null,
+        "role": "发出该消息的函数的定义处"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 42,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::PreReplicatedRemove",
+        "asset": null,
+        "object": null,
+        "role": "间接触发：调用 BroadcastChangeMessage（函数定义在第 37 行）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 52,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::PostReplicatedAdd",
+        "asset": null,
+        "object": null,
+        "role": "间接触发：调用 BroadcastChangeMessage（函数定义在第 47 行）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 63,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::PostReplicatedChange",
+        "asset": null,
+        "object": null,
+        "role": "间接触发：调用 BroadcastChangeMessage（函数定义在第 57 行）"
+      }
+    ],
+    "uncertainty": "定义位置未能确定。ue_config_refs 查询 StackChanged 在配置中没有匹配（DefaultGameplayTags.ini 里也没有），知识图谱中 gameplay_tag 节点 Lyra.Inventory.Message.StackChanged 没有文件位置，按 TAG_Lyra_Inventory_Message_StackChanged 查 ue_references 也没有结果。带 include_editor=true 的 ue_message_flow 和 ue_editor_assets 都返回 editor-unavailable（cannot resolve project/engine for Editor discovery），所以蓝图或其他 Editor 资产里的定义和发出点没有检查。以上发出位置只覆盖离线 C++ 扫描的结果。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 39 Shell commands: 2 list + 37 calls. D_MS05.jsonl has 37 calls (ue_message_flow 3, ue_config_refs 7, ue_graph_query 20, ue_references 6, ue_editor_assets 1), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3. No project file reads and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required broadcast LyraInventoryManagerComponent.cpp 77 matches 5.8. Optional tag definition at LyraInventoryManagerComponent.cpp 18, UE_DEFINE_GAMEPLAY_TAG_STATIC TAG_Lyra_Inventory_Message_StackChanged, was not cited; the answer says the definition could not be determined. Other cited lines 68, 42, 52 and 63 match the function definition and indirect callers in 5.8.",
+  "scored": false
+}

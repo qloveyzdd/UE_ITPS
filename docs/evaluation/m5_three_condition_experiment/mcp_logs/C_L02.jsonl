@@ -1,0 +1,6 @@
+{"time": "2026-12-24T13:59:47", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "class": "LyraGamePhaseAbility", "detail": "compact", "max_bytes": 32768}, "is_error": true, "returned_bytes": 351, "seconds": 0.73}
+{"time": "2026-12-24T13:59:48", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "ULyraGamePhaseSubsystem", "kinds": ["calls", "fields"], "direction": "callers", "detail": "compact"}, "is_error": false, "returned_bytes": 2786, "seconds": 1.29}
+{"time": "2026-12-24T14:00:35", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGamePhaseAbility", "detail": "compact"}, "is_error": false, "returned_bytes": 933, "seconds": 1.17}
+{"time": "2026-12-24T14:00:35", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "GamePhase", "detail": "compact"}, "is_error": false, "returned_bytes": 1093, "seconds": 0.82}
+{"time": "2026-12-24T14:00:35", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGamePhaseSubsystem::OnBeginPhase", "detail": "compact"}, "is_error": false, "returned_bytes": 5576, "seconds": 1.36}
+{"time": "2026-12-24T14:00:39", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "GamePhase", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 1497, "seconds": 0.84}

@@ -1,0 +1,24 @@
+{
+  "pilot": true,
+  "condition": "A_grep_read",
+  "question_id": "OV01",
+  "answerer": "fresh knowledgeWork session, no parent conversation",
+  "isolation_audit": "transcript shows 3 Shell calls, all through sandbox/a_shell; no Read, no other file access; SendToUser only posted progress to the task thread",
+  "answer": {
+    "question_id": "OV01",
+    "locations": [
+      {"path": "LyraStarterGame.uproject", "line": 6, "end_line": 21, "symbol": "Modules"},
+      {"path": "LyraStarterGame.uproject", "line": 7, "end_line": 15, "symbol": "LyraGame"},
+      {"path": "Source/LyraGame/LyraGame.Build.cs", "line": 5, "end_line": 5, "symbol": "LyraGame"},
+      {"path": "LyraStarterGame.uproject", "line": 16, "end_line": 20, "symbol": "LyraEditor"},
+      {"path": "Source/LyraEditor/LyraEditor.Build.cs", "line": 5, "end_line": 5, "symbol": "LyraEditor"}
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "commands": [
+    "find . -name \"*.uproject\" -not -path \"*/Intermediate/*\"",
+    "cat -n LyraStarterGame.uproject; find . -name \"*.uproject\" -o -name \"*.Build.cs\" -o -name \"*.Target.cs\"; ls",
+    "ls Source Source/LyraGame Source/LyraEditor; grep -n \"class \\|ExtraModuleNames\" Source/LyraGame/LyraGame.Build.cs Source/LyraEditor/LyraEditor.Build.cs Source/*.Target.cs; grep -rn \"\\\"Modules\\\"\" --include=*.uplugin Plugins | grep -v Intermediate"
+  ]
+}

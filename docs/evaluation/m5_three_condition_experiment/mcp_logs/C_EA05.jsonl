@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:43:24", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "level_actors", "asset": "/ShooterExplorer/Maps/L_InteractionTestMap", "max_actors": 0, "detail": "full", "max_bytes": 65536}, "is_error": true, "returned_bytes": 351, "seconds": 0.71}

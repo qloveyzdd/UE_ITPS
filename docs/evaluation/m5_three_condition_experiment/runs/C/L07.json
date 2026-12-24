@@ -1,0 +1,129 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "L07",
+  "answerer_run": "sand-subagent-05589741-17f2-0ed8-ed1c-d97def457d22",
+  "snapshot": "lyra58_full",
+  "command_count": 10,
+  "mcp_calls": {
+    "list": 4,
+    "call": 5
+  },
+  "answer": {
+    "question_id": "L07",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 148,
+        "end_line": 165,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "装备入口：调用 EquipmentList.AddEntry 创建实例（:153），随后调用 Result->OnEquipped()（:156），并将实例注册为复制子对象（:160）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 68,
+        "end_line": 107,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "创建装备实例：按装备定义的 InstanceType 确定类型，为空时用 ULyraEquipmentInstance（:78-82）；在 :86 用 NewObject<ULyraEquipmentInstance>(OwnerComponent->GetOwner(), InstanceType) 创建，以所属 Actor 为 Outer；授予能力集（:89-95）；生成装备 Actor（:101）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 167,
+        "end_line": 179,
+        "symbol": "ULyraEquipmentManagerComponent::UnequipItem",
+        "asset": null,
+        "object": null,
+        "role": "卸下入口：移除复制子对象（:173），调用 ItemInstance->OnUnequipped()（:176），再调用 EquipmentList.RemoveEntry（:177）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 109,
+        "end_line": 128,
+        "symbol": "FLyraEquipmentList::RemoveEntry",
+        "asset": null,
+        "object": null,
+        "role": "卸下时的清理：收回授予的能力（:118），调用 Instance->DestroyEquipmentActors()（:121），用 EntryIt.RemoveCurrent() 移除条目（:124）。实例 UObject 本身不在这里显式销毁"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 69,
+        "end_line": 89,
+        "symbol": "ULyraEquipmentInstance::SpawnEquipmentActors",
+        "asset": null,
+        "object": null,
+        "role": "装备时按 ActorsToSpawn 生成装备 Actor，挂到角色网格上，并存入 SpawnedActors"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 91,
+        "end_line": 100,
+        "symbol": "ULyraEquipmentInstance::DestroyEquipmentActors",
+        "asset": null,
+        "object": null,
+        "role": "卸下时销毁 SpawnedActors 中的装备 Actor"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+        "line": 102,
+        "end_line": 110,
+        "symbol": "ULyraEquipmentInstance::OnEquipped / OnUnequipped",
+        "asset": null,
+        "object": null,
+        "role": "装备和卸下时的回调，转发给蓝图事件 K2_OnEquipped / K2_OnUnequipped"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 86,
+        "end_line": 121,
+        "symbol": "ULyraQuickBarComponent::EquipItemInSlot / UnequipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "C++ 调用方：快捷栏在 :100 调用 EquipItem，在 :117 调用 UnequipItem"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 205,
+        "end_line": 216,
+        "symbol": "ULyraEquipmentManagerComponent::UninitializeComponent",
+        "asset": null,
+        "object": null,
+        "role": "组件反初始化时，对所有装备实例逐个调用 UnequipItem（:215）"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentDefinition.h",
+        "line": 47,
+        "end_line": 55,
+        "symbol": "ULyraEquipmentDefinition::InstanceType / ActorsToSpawn",
+        "asset": null,
+        "object": null,
+        "role": "装备定义中指定实例类型和要生成的 Actor"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Weapons/Rifle/WID_Rifle.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "InstanceType",
+        "asset": "/ShooterCore/Weapons/Rifle/WID_Rifle",
+        "object": "InstanceType",
+        "role": "装备定义资产，其 InstanceType 指向 B_WeaponInstance_Rifle_C，决定实际创建的实例类型。依据是 strings 输出"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Content/Weapons/B_WeaponInstance_Base.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_WeaponInstance_Base",
+        "asset": "/ShooterCore/Weapons/B_WeaponInstance_Base",
+        "object": "K2_OnEquipped / K2_OnUnequipped",
+        "role": "武器实例蓝图，父类是 LyraRangedWeaponInstance。strings 输出中含 K2_OnEquipped 和 K2_OnUnequipped 事件名"
+      }
+    ],
+    "uncertainty": "ue_editor_assets（kind=blueprint_references）返回 editor-unavailable，原因是无法解析 Engine 安装路径。所以蓝图资产内部的图表和节点没有用 Editor 核实；WID_Rifle 与 B_WeaponInstance_Base 的内容只来自 strings 字符串。对资产文件做二进制搜索时没有找到含 'EquipItem' 的资产。另外，卸下后实例 UObject 的回收交给 UE 垃圾回收，代码里没有显式销毁调用。",
+    "not_found": false
+  },
+  "isolation_audit": "18 Shell commands containing 10 a_shell_full invocations, 4 list, and 5 calls. C_L07.jsonl has 5 calls, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. Two slow scans were killed by the answerer. AwaitShell was used once and no later read of a saved terminal file was seen. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing. A later completion message only restated the same answer.",
+  "line_check_5_8": "Required LyraEquipmentManagerComponent.cpp 86 AddEntry is inside cited 68-107, and the role names line 86. Required cpp 109 RemoveEntry matches the start of cited 109-128. Optional cpp 148 EquipItem, cpp 121 RemoveEntry, cpp 167 UnequipItem, and LyraEquipmentInstance.cpp 91 DestroyEquipmentActors are all cited.",
+  "scored": false
+}

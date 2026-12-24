@@ -1,0 +1,172 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "L06",
+  "answerer_run": "sand-subagent-2d653dcb-de13-b0eb-6213-8cc976d9491b",
+  "mcp_calls": {
+    "list": 2,
+    "call": 153
+  },
+  "answer": {
+    "question_id": "L06",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+        "line": 170,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::InventoryList",
+        "asset": null,
+        "object": null,
+        "role": "Inventory 管理器组件，持有复制的 FastArray 列表 FLyraInventoryList（InventoryList）；FLyraInventoryList::NetDeltaSerialize 在同文件 :91"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 145,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::ULyraInventoryManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "构造函数（:145）在 :149 调用 SetIsReplicatedByDefault，开启组件复制"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 152,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": ":156 用无条件 DOREPLIFETIME 注册 InventoryList，没有 COND_OwnerOnly"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 267,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::ReadyForReplication",
+        "asset": null,
+        "object": null,
+        "role": "Iris 注册子对象列表时，在 :280 用 AddReplicatedSubObject 注册物品实例"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 286,
+        "end_line": null,
+        "symbol": "ULyraInventoryManagerComponent::ReplicateSubobjects",
+        "asset": null,
+        "object": null,
+        "role": ":296 用 Channel.ReplicateSubobject 复制物品实例 UObject 子对象"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 80,
+        "end_line": null,
+        "symbol": "FLyraInventoryList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": ":92 以 OwnerComponent.GetOwner()（拥有该组件的 Actor）为 Outer 创建 ULyraInventoryItemInstance，并在 :105 调用 MarkItemDirty"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryItemInstance.h",
+        "line": 29,
+        "end_line": null,
+        "symbol": "ULyraInventoryItemInstance::IsSupportedForNetworking",
+        "asset": null,
+        "object": null,
+        "role": "物品实例声明支持网络复制；其 GetLifetimeReplicatedProps 在 Source/LyraGame/Inventory/LyraInventoryItemInstance.cpp:19，:23-24 用 DOREPLIFETIME"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/Abilities/LyraAbilityCost_InventoryItem.cpp",
+        "line": 19,
+        "end_line": null,
+        "symbol": "ULyraAbilityCost_InventoryItem::CheckCost",
+        "asset": null,
+        "object": null,
+        "role": "所有权证据：从 GetControllerFromActorInfo 得到的 Controller（PC）上用 GetComponentByClass<ULyraInventoryManagerComponent> 取 Inventory 组件，说明它挂在 PlayerController 上"
+      },
+      {
+        "path": "Source/LyraGame/Tests/LyraGameplayRpcRegistrationComponent.cpp",
+        "line": 215,
+        "end_line": null,
+        "symbol": "ULyraGameplayRpcRegistrationComponent::HttpGetPlayerVitalsCommand",
+        "asset": null,
+        "object": null,
+        "role": "所有权证据：LPC.GetComponentByClass<ULyraInventoryManagerComponent>，即从 LyraPlayerController 上取 Inventory 组件"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.h",
+        "line": 155,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::EquipmentList",
+        "asset": null,
+        "object": null,
+        "role": "Equipment 管理器组件，持有复制的 FastArray 列表 FLyraEquipmentList（EquipmentList）；FLyraEquipmentList::NetDeltaSerialize 在同文件 :74"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 133,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::ULyraEquipmentManagerComponent",
+        "asset": null,
+        "object": null,
+        "role": "构造函数（:133）在 :137 调用 SetIsReplicatedByDefault"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 141,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::GetLifetimeReplicatedProps",
+        "asset": null,
+        "object": null,
+        "role": ":145 用无条件 DOREPLIFETIME 注册 EquipmentList"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 181,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::ReplicateSubobjects",
+        "asset": null,
+        "object": null,
+        "role": ":191 用 Channel.ReplicateSubobject 复制装备实例"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 221,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::ReadyForReplication",
+        "asset": null,
+        "object": null,
+        "role": ":234 用 AddReplicatedSubObject 注册装备实例"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 68,
+        "end_line": null,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": ":86 以 OwnerComponent.GetOwner() 为 Outer 创建 ULyraEquipmentInstance，并在 :104 调用 MarkItemDirty"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.h",
+        "line": 28,
+        "end_line": null,
+        "symbol": "ULyraEquipmentInstance::IsSupportedForNetworking",
+        "asset": null,
+        "object": null,
+        "role": "装备实例声明支持网络复制；GetLifetimeReplicatedProps 在 Source/LyraGame/Equipment/LyraEquipmentInstance.cpp:35（:39-40 用 DOREPLIFETIME），OnRep_Instigator 在同 .cpp:112"
+      },
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 123,
+        "end_line": 129,
+        "symbol": "ULyraQuickBarComponent::FindEquipmentManager",
+        "asset": null,
+        "object": null,
+        "role": "所有权证据：QuickBar 的 Owner 被 Cast 成 AController（:125），再取其 Pawn，在 Pawn 上 FindComponentByClass<ULyraEquipmentManagerComponent>（:129），说明 EquipmentManager 挂在 Pawn 上、QuickBar 挂在 Controller 上"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 返回 editor-unavailable（“cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for .../LyraStarterGame.uproject”），所以没有核对把 ULyraInventoryManagerComponent 加到 Controller、把 ULyraEquipmentManagerComponent 加到 Pawn 的资产（通常是 GameFeature AddComponents 数据）。所有权是从 C++ 的组件查找调用推断的。工具也不显示 UPROPERTY 的复制说明符，因此“Inventory 只复制给拥有者”这一点依赖 PlayerController 本身只对拥有它的连接相关这一引擎行为，而不是代码里写明的复制条件。能看到的注册都是无条件 DOREPLIFETIME。函数或类型声明的起止行大多无法确认，所以只给了能确认的调用或字段行，end_line 只在 FindEquipmentManager 给出。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 26 Shell commands: 2 list + 153 calls after expanding for-loops. D_L06.jsonl has 153 calls (ue_graph_query 59, ue_references 86, ue_editor_assets 4, ue_config_refs 4), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3. No project file reads and no saved output files opened. The last Shell command was echo done. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required replicated lists match 5.8: LyraInventoryManagerComponent.h 170 and LyraEquipmentManagerComponent.h 155. Required instance creation lines are named in the roles rather than as the location line: inventory AddEntry is cited at function start cpp 80, and the role names cpp 92; equipment AddEntry is cited at function start cpp 68, and the role names cpp 86. Both cpp 92 and cpp 86 are the NewObject lines. Optional replication registration lines are likewise named in roles: inventory GetLifetimeReplicatedProps cited at 152 with role naming 156, equipment cited at 141 with role naming 145, inventory item instance cpp 19 and equipment instance cpp 35 named in the instance-header roles. Other cited lines checked match 5.8.",
+  "scored": false
+}

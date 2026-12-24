@@ -1,0 +1,28 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "XR01",
+  "answerer_run": "sand-subagent-774803f9-49d5-5b91-64ca-159b9606e86a",
+  "mcp_calls": {
+    "list": 2,
+    "call": 9
+  },
+  "answer": {
+    "question_id": "XR01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 100,
+        "end_line": null,
+        "symbol": "ULyraQuickBarComponent::EquipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "这个函数在第 100 行通过 EquipmentManager.EquipItem 直接调用 ULyraEquipmentManagerComponent::EquipItem，是项目 C++ 代码里唯一解析出的调用方"
+      }
+    ],
+    "uncertainty": "ue_editor_assets（kind=blueprint_references，target=ULyraEquipmentManagerComponent::EquipItem）报错 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject\"。所以蓝图里有没有调用 EquipItem 没有核对。C++ 方面，ue_references 的 unresolved_summary 里的未解析调用是全局列表（共 13557 条），不是按符号筛选的，其中看不到和 EquipItem 有关的条目。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 11 Shell commands: 2 list + 9 calls. D_XR01.jsonl has 9 calls (ue_graph_query 5, ue_references 3, ue_editor_assets 1), matching. ue_symbol was not listed or called. Truncated outputs were piped to python3 and no saved output files were opened. No project file reads. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "The only required call site matches 5.8: LyraQuickBarComponent.cpp 100, EquippedItem = EquipmentManager->EquipItem(EquipDef). A search of Source found no other EquipItem( call outside LyraEquipmentManagerComponent.",
+  "scored": false
+}

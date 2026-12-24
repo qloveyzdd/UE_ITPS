@@ -1,0 +1,55 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "OV01",
+  "answerer_run": "sand-subagent-55b4473f-cfa1-7aa7-997e-a633297bca2e",
+  "mcp_calls": {
+    "list": 3,
+    "call": 8
+  },
+  "answer": {
+    "question_id": "OV01",
+    "locations": [
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "工程 .uproject 的 Modules 中声明的模块 LyraGame（Type: Runtime）"
+      },
+      {
+        "path": "Source/LyraGame/LyraGame.Build.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraGame",
+        "asset": null,
+        "object": null,
+        "role": "LyraGame 模块的 Build.cs（规则类 LyraGame），模块根目录为 Source/LyraGame"
+      },
+      {
+        "path": "LyraStarterGame.uproject",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "工程 .uproject 的 Modules 中声明的模块 LyraEditor（Type: Editor）"
+      },
+      {
+        "path": "Source/LyraEditor/LyraEditor.Build.cs",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraEditor",
+        "asset": null,
+        "object": null,
+        "role": "LyraEditor 模块的 Build.cs（规则类 LyraEditor），模块根目录为 Source/LyraEditor"
+      }
+    ],
+    "uncertainty": "ue_project_overview 只给出模块名、类型、所属 .uproject（LyraStarterGame.uproject，位于工程根目录）和 Build.cs 路径，没有给出 .uproject 里 Modules 声明的行号，也没有给出 Build.cs 的行号，所以行号为 null。Plugins/ 下的各个 Build.cs 属于插件模块，在 .uplugin 中声明，不在 .uproject 中声明，因此没有列入。",
+    "not_found": false
+  },
+  "isolation_audit": "11 Shell commands, all through mcp_call.py: 3 list, 8 calls. D_OV01.jsonl has 8 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required LyraStarterGame.uproject lines 8 LyraGame and 17 LyraEditor are the module declarations, but the answer named the file and both modules without line numbers. Both required Build.cs files are cited at file level, which matches their file granularity.",
+  "scored": false
+}

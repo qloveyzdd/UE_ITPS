@@ -1,0 +1,79 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "L08",
+  "answerer_run": "sand-subagent-f3c29410-0472-0f60-07ea-8d54bd02a241",
+  "answer": {
+    "question_id": "L08",
+    "locations": [
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+        "line": 15,
+        "end_line": 52,
+        "symbol": "ULyraExperienceDefinition"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": 36,
+        "end_line": 37,
+        "symbol": "ALyraGameMode"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 80,
+        "end_line": 86,
+        "symbol": "ALyraGameMode::InitGame"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 88,
+        "end_line": 165,
+        "symbol": "ALyraGameMode::HandleMatchAssignmentIfNotExpectingOne"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 289,
+        "end_line": 303,
+        "symbol": "ALyraGameMode::OnMatchAssignmentGiven"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 413,
+        "end_line": 421,
+        "symbol": "ALyraGameMode::InitGameState"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 305,
+        "end_line": 321,
+        "symbol": "ALyraGameMode::OnExperienceLoaded"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 391,
+        "end_line": 399,
+        "symbol": "ALyraGameMode::HandleStartingNewPlayer_Implementation"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 59,
+        "end_line": 77,
+        "symbol": "ALyraGameMode::GetPawnDataForController"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameState.cpp",
+        "line": 32,
+        "end_line": 32,
+        "symbol": "ALyraGameState::ExperienceManagerComponent"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraWorldSettings.h",
+        "line": 35,
+        "end_line": 35,
+        "symbol": "ALyraWorldSettings::DefaultGameplayExperience"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "command_count": 8
+}

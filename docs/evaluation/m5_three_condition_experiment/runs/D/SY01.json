@@ -1,0 +1,28 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "SY01",
+  "answerer_run": "sand-subagent-d894c6e6-2e58-f9d4-a956-2ff8a1e67042",
+  "mcp_calls": {
+    "list": 2,
+    "call": 8
+  },
+  "answer": {
+    "question_id": "SY01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 148,
+        "end_line": null,
+        "symbol": "ULyraEquipmentManagerComponent::EquipItem",
+        "asset": null,
+        "object": null,
+        "role": "ULyraEquipmentManagerComponent::EquipItem 的定义位置（.cpp 中的函数体）"
+      }
+    ],
+    "uncertainty": "工具没有给出函数体的结束行，所以 end_line 为 null。从调用边看，函数体内的调用出现在第 153、156、158 和 160 行；在图谱里，上一个函数 GetLifetimeReplicatedProps 位于第 141 行，下一个函数 UnequipItem 位于第 167 行。这些都和第 148 行是定义的起点相符。图谱里这个函数只有这一处记录，文件是 .cpp。",
+    "not_found": false
+  },
+  "isolation_audit": "8 Shell commands, all through mcp_call.py: 2 list, 8 calls after counting two calls in each of two commands. D_SY01.jsonl has 8 calls, 3 ue_references and 5 ue_graph_query, matching. No project files read and no saved output files opened. ue_symbol was not used. One ue_references call failed argument validation.",
+  "line_check_5_8": "Required LyraEquipmentManagerComponent.cpp 148 EquipItem definition matches. Optional header declaration line 123 not cited.",
+  "scored": false
+}

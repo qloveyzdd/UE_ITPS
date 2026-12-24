@@ -1,0 +1,2 @@
+{"time": "2026-12-24T14:13:05", "condition": "C", "tool": "ue_message_flow", "arguments": {"channel": "Lyra.Damage", "include_editor": true, "tags": true, "detail": "full", "max_bytes": 65536}, "is_error": true, "returned_bytes": 351, "seconds": 1.12}
+{"time": "2026-12-24T14:13:35", "condition": "C", "tool": "ue_message_flow", "arguments": {"channel": "Lyra.Damage", "tags": true, "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 988, "seconds": 1.07}

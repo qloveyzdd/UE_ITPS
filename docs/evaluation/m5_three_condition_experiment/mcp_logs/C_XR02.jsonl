@@ -1,0 +1,1 @@
+{"time": "2026-12-24T13:35:07", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem"}, "is_error": false, "returned_bytes": 5677, "seconds": 1.1}

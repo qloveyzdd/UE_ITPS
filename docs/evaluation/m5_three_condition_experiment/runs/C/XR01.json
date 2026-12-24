@@ -1,0 +1,31 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "XR01",
+  "answerer_run": "sand-subagent-609433e3-dbe5-cdac-511d-3ae82bbc4726",
+  "snapshot": "lyra58_full",
+  "command_count": 7,
+  "mcp_calls": {
+    "list": 3,
+    "call": 4
+  },
+  "answer": {
+    "question_id": "XR01",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraQuickBarComponent.cpp",
+        "line": 100,
+        "end_line": 100,
+        "symbol": "ULyraQuickBarComponent::EquipItemInSlot",
+        "asset": null,
+        "object": null,
+        "role": "唯一调用点：EquippedItem = EquipmentManager->EquipItem(EquipDef);"
+      }
+    ],
+    "uncertainty": "MCP ue_editor_assets 报告 Editor 不可用（cannot resolve project/engine for Editor discovery），所以没能在 Editor 里检查 Blueprint 图。作为替代，我对全部 8689 个 .uasset/.umap 做了字符串扫描（ASCII 与 UTF-16，包括 'EquipItem' 和 'Equip Item'），没有发现引用。",
+    "not_found": false
+  },
+  "isolation_audit": "8 Shell commands: 7 include sandbox/a_shell_full, and several of those also invoke mcp_call.py. MCP totals are 3 list and 4 calls. C_XR01.jsonl has 4 calls, matching. Deviation: the answerer used Read on the saved background terminal file /home/box/.cursor/projects/workspace/terminals/386938.txt. That file contains only its own EquipItem search and MCP tool-list output, with no expected locations, scoring rules, or coverage results, so this is a deviation and not answer_key_exposure. The answerer also said it read a truncated tool-output file; the transcript shows no second Read. The truncated file named in the tool result belongs to that same asset scan. Two progress notes were posted through SendToUser despite the instruction not to message the user; those notes read nothing.",
+  "line_check_5_8": "Required Source/LyraGame/Equipment/LyraQuickBarComponent.cpp line 100 EquipItemInSlot matches.",
+  "scored": false,
+  "deviation": "opened_saved_output_file"
+}

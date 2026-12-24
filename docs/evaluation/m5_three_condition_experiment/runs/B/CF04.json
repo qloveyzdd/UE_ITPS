@@ -1,0 +1,55 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF04",
+  "answerer_run": "sand-subagent-8b6d13e3-e214-7757-0814-8d2290215bd2",
+  "answer": {
+    "question_id": "CF04",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 15,
+        "end_line": null,
+        "symbol": "AbilitySystemGlobalsClassName",
+        "asset": null,
+        "object": null,
+        "role": "配置项：在 [/Script/GameplayAbilities.AbilitySystemGlobals] 节中把 AbilitySystemGlobals 替换为 /Script/LyraGame.LyraAbilitySystemGlobals"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 18,
+        "end_line": null,
+        "symbol": "GlobalGameplayCueManagerClass",
+        "asset": null,
+        "object": null,
+        "role": "配置项：在 [/Script/GameplayAbilities.AbilitySystemGlobals] 节中把 GameplayCueManager 替换为 /Script/LyraGame.LyraGameplayCueManager"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemGlobals.h",
+        "line": 13,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemGlobals",
+        "asset": null,
+        "object": null,
+        "role": "替换 AbilitySystemGlobals 的项目类的类定义（继承 UAbilitySystemGlobals）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": 21,
+        "end_line": null,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "替换 GameplayCueManager 的项目类的类定义（继承 UGameplayCueManager）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 6
+  },
+  "isolation_audit": "mcp_call.py only. Transcript has 2 list and 6 call invocations, matching B_CF04.jsonl (6 calls). No project file reads and no saved output files opened. The answerer posted a completion note into the task thread despite the instruction not to message the user; that note read nothing.",
+  "line_check_5_8": "All four required expected locations match 5.8: DefaultGame.ini lines 15 and 18, LyraAbilitySystemGlobals.h line 13, LyraGameplayCueManager.h line 21.",
+  "scored": false
+}

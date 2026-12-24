@@ -1,0 +1,64 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "L04",
+  "answerer_run": "sand-subagent-6729b1e6-76a3-f0d9-86e8-5ebebf5ce32f",
+  "answer": {
+    "question_id": "L04",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": null,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "配置位置：ULyraPawnData（PrimaryDataAsset）上的字段 TObjectPtr<ULyraAbilityTagRelationshipMapping> TagRelationshipMapping，在 PawnData 资产里指定该 Pawn 使用哪个 Ability Tag Relationship Mapping"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": 49,
+        "end_line": null,
+        "symbol": "ULyraAbilityTagRelationshipMapping::AbilityTagRelationships",
+        "asset": null,
+        "object": null,
+        "role": "映射内容的配置位置：ULyraAbilityTagRelationshipMapping 数据资产（类定义在同文件第 42 行）里的 TArray<FLyraAbilityTagRelationship> AbilityTagRelationships，用来填写各条 tag 关系"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": 14,
+        "end_line": null,
+        "symbol": "FLyraAbilityTagRelationship",
+        "asset": null,
+        "object": null,
+        "role": "单条关系的结构体，字段有 AbilityTag(20)、AbilityTagsToBlock(24)、AbilityTagsToCancel(28)、ActivationRequiredTags(32)、ActivationBlockedTags(36)"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.h",
+        "line": 95,
+        "end_line": null,
+        "symbol": "ULyraAbilitySystemComponent::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "运行时保存位置：ASC 上持有当前映射的字段，不是编辑器里的配置入口"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnExtensionComponent.cpp",
+        "line": 146,
+        "end_line": null,
+        "symbol": "ULyraPawnExtensionComponent::InitializeAbilitySystem",
+        "asset": null,
+        "object": null,
+        "role": "运行时应用位置：调用 InASC.SetTagRelationshipMapping（定义在 Source/LyraGame/AbilitySystem/LyraAbilitySystemComponent.cpp:387）"
+      }
+    ],
+    "uncertainty": "Editor 不可用：ue_editor_assets 报错 editor-unavailable（Cannot resolve one Engine installation ... pass --engine-root explicitly），ue_project_overview 显示 matching_sessions=0。因此无法确认具体是哪些 PawnData 资产、哪些 ULyraAbilityTagRelationshipMapping 资产实例配置了映射，也无法给出资产包路径。配置文件里没有 AbilityTagRelationship/Relationship 相关声明（ue_config_refs 匹配数为 0）。Config/DefaultGame.ini:56 的 DefaultPawnData 指向 /Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn，但它的 TagRelationshipMapping 取值无法核实。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 28
+  },
+  "isolation_audit": "mcp_call.py only, 30 Shell calls: 2 list + 28 calls. Call log B_L04.jsonl has 28 calls (ue_graph_query 9, ue_references 8, ue_symbol 6, ue_config_refs 3, ue_editor_assets 1, ue_project_overview 1). Truncated outputs were piped to python3. No project file reads and no saved output files opened.",
+  "line_check_5_8": "All cited lines match 5.8: LyraPawnData.h 45 TagRelationshipMapping (required expected), LyraPawnExtensionComponent.cpp 146 SetTagRelationshipMapping (required expected), LyraAbilityTagRelationshipMapping.h 14, 42 (optional expected class definition, mentioned in role) and 49, LyraAbilitySystemComponent.h 95, LyraAbilitySystemComponent.cpp 387. Not cited: optional asset HeroData_ShooterGame TagRelationshipMapping = TagRelationships_ShooterHero, because Editor was unavailable. L04 is not an Editor-set question, so it stays scored later.",
+  "scored": false
+}

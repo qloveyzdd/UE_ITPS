@@ -1,0 +1,67 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA03",
+  "answerer_run": "sand-subagent-1271f30b-bca4-6812-d94d-119f0c2fca58",
+  "mcp_calls": {
+    "list": 2,
+    "call": 28
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets data_asset, asset_graph, and primary_assets, and ue_message_flow with include_editor, failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer cited the C++ field declarations in LyraPawnData.h lines 41 and 45, and said it could not determine which assets HeroData_ShooterGame references.",
+  "answer": {
+    "question_id": "EA03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 41,
+        "end_line": null,
+        "symbol": "ULyraPawnData::AbilitySets",
+        "asset": null,
+        "object": "AbilitySets",
+        "role": "ULyraPawnData 中类型为 ULyraAbilitySet 的字段声明；HeroData_ShooterGame 是 PawnData 资产，其 AbilitySet 引用应存放在这里"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": null,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": "TagRelationshipMapping",
+        "role": "ULyraPawnData 中类型为 ULyraAbilityTagRelationshipMapping 的字段声明；HeroData_ShooterGame 的 AbilityTagRelationshipMapping 引用应存放在这里"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilityTagRelationshipMapping.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAbilityTagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "AbilityTagRelationshipMapping 资产的 C++ 类型定义"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySet.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "ULyraAbilitySet",
+        "asset": null,
+        "object": null,
+        "role": "AbilitySet 资产的 C++ 类型定义"
+      },
+      {
+        "path": null,
+        "line": null,
+        "end_line": null,
+        "symbol": "HeroData_ShooterGame",
+        "asset": null,
+        "object": null,
+        "role": "问题所指的资产；它的包路径和磁盘路径都没能通过工具确认"
+      }
+    ],
+    "uncertainty": "无法确定 HeroData_ShooterGame 具体引用了哪个 AbilityTagRelationshipMapping 资产和哪个 AbilitySet。ue_editor_assets（kind=data_asset，参数 asset=HeroData_ShooterGame；kind=asset_graph；kind=primary_assets）和 ue_message_flow（include_editor=true）都返回 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject\"。ue_project_overview 也显示 engine resolution=unresolved、matching_sessions=0。离线工具里也查不到这个资产：图中搜索 HeroData_ShooterGame、HeroData、ShooterHero 都是 0 条；config 中搜索 HeroData_ShooterGame 是 0 条；图中的 88 个 asset 节点不包含它。所以它的资产路径没有确认，按限制也没有去读工程文件。上面列出的只是 C++ 字段声明的位置，不是资产里实际引用的位置。",
+    "not_found": false
+  },
+  "isolation_audit": "30 Shell commands, all through mcp_call.py: 2 list, 28 calls. D_EA03.jsonl has 28 calls, matching. Truncated output was piped to python3; no saved output files were opened. No project files read. ue_symbol was not used.",
+  "line_check_5_8": "Not scored at save time. Editor-set question; status editor_unavailable.",
+  "scored": false
+}

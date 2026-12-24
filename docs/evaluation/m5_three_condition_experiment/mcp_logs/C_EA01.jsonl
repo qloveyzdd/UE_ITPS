@@ -1,0 +1,4 @@
+{"time": "2026-12-24T13:40:47", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "asset": "/Game/B_LyraGameMode"}, "is_error": true, "returned_bytes": 351, "seconds": 0.74}
+{"time": "2026-12-24T13:40:52", "condition": "C", "tool": "ue_graph_query", "arguments": {"operation": "search", "query": "B_LyraGameMode"}, "is_error": false, "returned_bytes": 517, "seconds": 0.82}
+{"time": "2026-12-24T13:40:51", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ALyraGameMode", "kind": "type"}, "is_error": false, "returned_bytes": 5510, "seconds": 1.18}
+{"time": "2026-12-24T13:40:55", "condition": "C", "tool": "ue_graph_query", "arguments": {"operation": "neighbors", "select": "node:395ec5233dde51402c89a553c8b0ad30", "detail": "full"}, "is_error": false, "returned_bytes": 644, "seconds": 0.77}

@@ -1,0 +1,4 @@
+{"time": "2026-12-24T12:49:09", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "AssetManager", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 7973, "seconds": 0.78}
+{"time": "2026-12-24T12:49:10", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "ULyraAssetManager", "kind": "type", "detail": "full"}, "is_error": false, "returned_bytes": 5078, "seconds": 1.13}
+{"time": "2026-12-24T12:49:14", "condition": "B", "tool": "ue_config_refs", "arguments": {"query": "AssetManagerClassName", "only_references": false, "detail": "full"}, "is_error": false, "returned_bytes": 643, "seconds": 0.79}
+{"time": "2026-12-24T12:49:15", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "LyraAssetManager", "kind": "auto", "detail": "compact"}, "is_error": false, "returned_bytes": 755, "seconds": 1.04}

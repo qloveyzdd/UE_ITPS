@@ -1,0 +1,44 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "XR03",
+  "answerer_run": "sand-subagent-8f3070aa-603a-10bb-dc36-f977a8d741f3",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "command_count": 7,
+  "answer": {
+    "question_id": "XR03",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 93,
+        "end_line": 93,
+        "symbol": "FLyraEquipmentList::AddEntry",
+        "asset": null,
+        "object": null,
+        "role": "调用位置：装备条目添加时，遍历 EquipmentCDO->AbilitySetsToGrant，调用 AbilitySet->GiveToAbilitySystem(ASC, &NewEntry.GrantedHandles, Result)"
+      },
+      {
+        "path": "Source/LyraGame/Player/LyraPlayerState.cpp",
+        "line": 207,
+        "end_line": 207,
+        "symbol": "ALyraPlayerState::SetPawnData",
+        "asset": null,
+        "object": null,
+        "role": "调用位置：设置 PawnData 时，遍历 PawnData->AbilitySets，调用 AbilitySet->GiveToAbilitySystem(AbilitySystemComponent, nullptr)"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddAbilities.cpp",
+        "line": 219,
+        "end_line": 219,
+        "symbol": "UGameFeatureAction_AddAbilities::AddActorAbilities",
+        "asset": null,
+        "object": null,
+        "role": "调用位置：GameFeature 给 Actor 添加能力时，遍历 AbilitiesEntry.GrantedAbilitySets，调用 Set->GiveToAbilitySystem(LyraASC, &AddedExtensions.AbilitySetHandles.AddDefaulted_GetRef())"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "All 7 Shell calls went through sandbox/a_shell_full. No reads outside the sandbox and no saved output files opened. The answerer listed all 7 commands. The answerer posted a completion note into the task thread despite the instruction not to message the user; that note read nothing. The third command's extension filter matched no asset files; the sixth command rescanned assets and is the scan the answer relies on.",
+  "line_check_5_8": "All three required expected call sites match 5.8: LyraEquipmentManagerComponent.cpp 93, LyraPlayerState.cpp 207, GameFeatureAction_AddAbilities.cpp 219. Text search of the 5.8 snapshot finds only these three calls plus the declaration at LyraAbilitySet.h 134 and the definition at LyraAbilitySet.cpp 73, which the answerer mentioned separately and correctly excluded as non-calls.",
+  "scored": false
+}

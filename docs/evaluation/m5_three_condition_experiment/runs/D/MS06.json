@@ -1,0 +1,64 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "MS06",
+  "answerer_run": "sand-subagent-0b047344-44e4-173a-fbc6-0ff85349b2e9",
+  "mcp_calls": {
+    "list": 2,
+    "call": 13
+  },
+  "answer": {
+    "question_id": "MS06",
+    "locations": [
+      {
+        "path": "Config/DefaultGameplayTags.ini",
+        "line": 102,
+        "end_line": 102,
+        "symbol": "ShooterGame.GamePhase.MatchBeginCountdown",
+        "asset": null,
+        "object": "[/Script/GameplayTags.GameplayTagsSettings] +GameplayTagList",
+        "role": "声明阶段 Tag ShooterGame.GamePhase.MatchBeginCountdown"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 54,
+        "end_line": 56,
+        "symbol": "ShooterGame.GamePhase.Playing / ShooterGame.GamePhase.PostGame / ShooterGame.GamePhase.Warmup",
+        "asset": null,
+        "object": "[/Script/GameplayTags.GameplayTagsList] GameplayTagList",
+        "role": "声明阶段 Tag：第 54 行 Playing，第 55 行 PostGame，第 56 行 Warmup"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 54,
+        "end_line": 54,
+        "symbol": "ShooterGame.GamePhase.Playing",
+        "asset": null,
+        "object": "[/Script/GameplayTags.GameplayTagsList] GameplayTagList",
+        "role": "声明阶段 Tag ShooterGame.GamePhase.Playing"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 55,
+        "end_line": 55,
+        "symbol": "ShooterGame.GamePhase.PostGame",
+        "asset": null,
+        "object": "[/Script/GameplayTags.GameplayTagsList] GameplayTagList",
+        "role": "声明阶段 Tag ShooterGame.GamePhase.PostGame"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Config/Tags/ShooterCoreTags.ini",
+        "line": 56,
+        "end_line": 56,
+        "symbol": "ShooterGame.GamePhase.Warmup",
+        "asset": null,
+        "object": "[/Script/GameplayTags.GameplayTagsList] GameplayTagList",
+        "role": "声明阶段 Tag ShooterGame.GamePhase.Warmup"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "12 Shell commands, all through mcp_call.py: 2 list, 13 calls after expanding one loop of 4 tag files. Literal call count is 10. D_MS06.jsonl has 13 calls, matching. Output was piped to python3; no saved output files were opened. No project files read. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "All four required declarations match: ShooterCoreTags.ini lines 54 Playing, 55 PostGame, and 56 Warmup, and DefaultGameplayTags.ini line 102 MatchBeginCountdown.",
+  "scored": false
+}

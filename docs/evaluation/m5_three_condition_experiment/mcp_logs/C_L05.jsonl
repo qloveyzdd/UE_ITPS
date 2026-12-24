@@ -1,0 +1,4 @@
+{"time": "2026-12-24T14:03:08", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint", "asset": "/ShooterExplorer/Interact/GA_Interaction_Collect"}, "is_error": true, "returned_bytes": 351, "seconds": 0.78}
+{"time": "2026-12-24T14:03:14", "condition": "C", "tool": "ue_config_refs", "arguments": {"query": "Ability.Interaction"}, "is_error": false, "returned_bytes": 1103, "seconds": 0.85}
+{"time": "2026-12-24T14:03:15", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraGameplayAbility_Interact::TriggerInteraction"}, "is_error": false, "returned_bytes": 3451, "seconds": 1.21}
+{"time": "2026-12-24T14:03:25", "condition": "C", "tool": "ue_message_flow", "arguments": {"tags": true, "channel": "Ability.Interaction"}, "is_error": false, "returned_bytes": 406, "seconds": 1.1}

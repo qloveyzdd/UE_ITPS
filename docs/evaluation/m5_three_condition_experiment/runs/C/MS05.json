@@ -1,0 +1,93 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "MS05",
+  "answerer_run": "sand-subagent-5d7e16c5-ed6f-606b-fd87-d9dd544ac559",
+  "snapshot": "lyra58_full",
+  "command_count": 8,
+  "mcp_calls": {
+    "list": 2,
+    "call": 2
+  },
+  "answer": {
+    "question_id": "MS05",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 18,
+        "end_line": 18,
+        "symbol": "TAG_Lyra_Inventory_Message_StackChanged",
+        "asset": null,
+        "object": null,
+        "role": "定义处：UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_Lyra_Inventory_Message_StackChanged, \"Lyra.Inventory.Message.StackChanged\")"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 77,
+        "end_line": 77,
+        "symbol": "FLyraInventoryList::BroadcastChangeMessage",
+        "asset": null,
+        "object": null,
+        "role": "发出处：MessageSystem.BroadcastMessage(TAG_Lyra_Inventory_Message_StackChanged, Message)，payload 为 FLyraInventoryChangeMessage（函数体第 68-78 行）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 42,
+        "end_line": 42,
+        "symbol": "FLyraInventoryList::PreReplicatedRemove",
+        "asset": null,
+        "object": null,
+        "role": "调用 BroadcastChangeMessage 的触发点（复制端移除条目，NewCount=0）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 52,
+        "end_line": 52,
+        "symbol": "FLyraInventoryList::PostReplicatedAdd",
+        "asset": null,
+        "object": null,
+        "role": "调用 BroadcastChangeMessage 的触发点（复制端新增条目，OldCount=0）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 63,
+        "end_line": 63,
+        "symbol": "FLyraInventoryList::PostReplicatedChange",
+        "asset": null,
+        "object": null,
+        "role": "调用 BroadcastChangeMessage 的触发点（复制端条目数量变化）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.h",
+        "line": 23,
+        "end_line": 39,
+        "symbol": "FLyraInventoryChangeMessage",
+        "asset": null,
+        "object": null,
+        "role": "该消息的 payload 结构体定义"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/UserInterface/W_ItemAcquiredList.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/ShooterExplorer/UserInterface/W_ItemAcquiredList",
+        "object": "K2Node_AsyncAction_ListenForGameplayMessages / ListenForGameplayMessages，Channel=(TagName=\"Lyra.Inventory.Message.StackChanged\")",
+        "role": "监听方（接收该消息），不是定义或发出处；依据是资产里的 strings"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/UserInterface/W_InventoryGrid.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": null,
+        "asset": "/ShooterExplorer/UserInterface/W_InventoryGrid",
+        "object": "K2Node_AsyncAction_ListenForGameplayMessages / ListenForGameplayMessages，Channel=(TagName=\"Lyra.Inventory.Message.StackChanged\")",
+        "role": "监听方（接收该消息），不是定义或发出处；依据是资产里的 strings"
+      }
+    ],
+    "uncertainty": "ue_message_flow 加 include_editor=true、tags=true 时报告 Editor 不可用：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject; pass --engine-root explicitly\"。所以没有拿到 Editor 的 Blueprint 消息扫描结果。不带 Editor 的 ue_message_flow 只返回一个发布点：Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp:77。用大小写不敏感的二进制搜索查 StackChanged，只找到上面 3 个文件。两个 Widget 里出现的是 ListenForGameplayMessages / K2Node_AsyncAction_ListenForGameplayMessages，所以判断它们是监听方。这一点只靠 strings 推断，没有经过 Editor 确认。两个 Widget 内部节点的具体名称也没有确认。",
+    "not_found": false
+  },
+  "isolation_audit": "12 Shell commands: 8 a_shell_full invocations, 2 list, 2 calls. C_MS05.jsonl has 2 calls, both ue_message_flow, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer noted it did not post a thread message.",
+  "line_check_5_8": "Required LyraInventoryManagerComponent.cpp 77 BroadcastChangeMessage matches. Optional cpp 18 TAG_Lyra_Inventory_Message_StackChanged matches.",
+  "scored": false
+}

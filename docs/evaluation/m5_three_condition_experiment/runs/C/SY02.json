@@ -1,0 +1,93 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "SY02",
+  "answerer_run": "sand-subagent-f8a16d81-0dc6-da3b-3f1c-3db778893ba7",
+  "snapshot": "lyra58_full",
+  "command_count": 4,
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "SY02",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 25,
+        "end_line": 54,
+        "symbol": "ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "UCLASS 定义在第 24 行；类声明为 class ULyraPawnData : public UPrimaryDataAsset，类体结束于第 54 行"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 37,
+        "end_line": 37,
+        "symbol": "ULyraPawnData::PawnClass",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TSubclassOf<APawn> PawnClass（UPROPERTY 在第 36 行）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 41,
+        "end_line": 41,
+        "symbol": "ULyraPawnData::AbilitySets",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TArray<TObjectPtr<ULyraAbilitySet>> AbilitySets（UPROPERTY 在第 40 行）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 45,
+        "end_line": 45,
+        "symbol": "ULyraPawnData::TagRelationshipMapping",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TObjectPtr<ULyraAbilityTagRelationshipMapping> TagRelationshipMapping（UPROPERTY 在第 44 行）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 49,
+        "end_line": 49,
+        "symbol": "ULyraPawnData::InputConfig",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TObjectPtr<ULyraInputConfig> InputConfig（UPROPERTY 在第 48 行）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 53,
+        "end_line": 53,
+        "symbol": "ULyraPawnData::DefaultCameraMode",
+        "asset": null,
+        "object": null,
+        "role": "成员字段 TSubclassOf<ULyraCameraMode> DefaultCameraMode（UPROPERTY 在第 52 行）"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.h",
+        "line": 31,
+        "end_line": 31,
+        "symbol": "ULyraPawnData::ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "构造函数声明，属于成员函数，不是字段"
+      },
+      {
+        "path": "Source/LyraGame/Character/LyraPawnData.cpp",
+        "line": 7,
+        "end_line": 13,
+        "symbol": "ULyraPawnData::ULyraPawnData",
+        "asset": null,
+        "object": null,
+        "role": "构造函数定义，把 PawnClass、InputConfig、DefaultCameraMode 初始化为 nullptr"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "7 Shell commands: 4 a_shell_full invocations, 2 list, 1 call. C_SY02.jsonl has 1 call (ue_symbol), matching. No direct file reads outside the allowed paths and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required type definition matches 5.8: LyraPawnData.h 25. All five optional member fields match: h 37 PawnClass, 41 AbilitySets, 45 TagRelationshipMapping, 49 InputConfig, 53 DefaultCameraMode. Constructor declaration h 31 and definition cpp 7-13 also match.",
+  "scored": false
+}

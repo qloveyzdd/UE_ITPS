@@ -1,0 +1,46 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "CF01",
+  "answerer_run": "sand-subagent-4b06c1e8-6ed1-85ae-8f6d-90b4ad8677a3",
+  "answer": {
+    "question_id": "CF01",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 31,
+        "end_line": 31,
+        "symbol": "AssetManagerClassName",
+        "asset": null,
+        "object": "[/Script/Engine.Engine] AssetManagerClassName=/Script/LyraGame.LyraAssetManager",
+        "role": "配置项，指定项目使用的 AssetManager 类为 /Script/LyraGame.LyraAssetManager（全工程唯一一处 AssetManagerClassName 声明）"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.h",
+        "line": 31,
+        "end_line": null,
+        "symbol": "ULyraAssetManager",
+        "asset": null,
+        "object": null,
+        "role": "ULyraAssetManager 类的 C++ 定义所在位置（class，基类为 UAssetManager）"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 35,
+        "end_line": null,
+        "symbol": "ULyraAssetManager::ULyraAssetManager",
+        "asset": null,
+        "object": null,
+        "role": "实现文件，包含构造函数定义；不是类定义本身，仅作补充"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 4
+  },
+  "isolation_audit": "mcp_call.py only. Truncated list output was piped to python3. Call log B_CF01.jsonl has 4 calls. No project file reads and no saved output files opened.",
+  "line_check_5_8": "DefaultEngine.ini line 31 is AssetManagerClassName=/Script/LyraGame.LyraAssetManager, the 5.8 line after the move from 26. LyraAssetManager.h line 31 is class ULyraAssetManager : public UAssetManager. LyraAssetManager.cpp line 35 is the constructor.",
+  "scored": false
+}

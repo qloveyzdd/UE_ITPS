@@ -1,0 +1,199 @@
+{
+  "condition": "B_mcp_only",
+  "question_id": "OV02",
+  "answerer_run": "sand-subagent-e4c0c79d-45ce-3f84-1e62-17466b4e1587",
+  "answer": {
+    "question_id": "OV02",
+    "locations": [
+      {
+        "path": "Plugins/AsyncMixin/AsyncMixin.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "AsyncMixin",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/CommonGame/CommonGame.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "CommonGame",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/CommonLoadingScreen/CommonLoadingScreen.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "CommonLoadingScreen",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/CommonStartupLoadingScreen/CommonStartupLoadingScreen.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "CommonStartupLoadingScreen",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/CommonUser/CommonUser.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "CommonUser",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/ShooterCore.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "ShooterCore",
+        "asset": null,
+        "object": null,
+        "role": "本地插件，且位于 Plugins/GameFeatures 下，是 GameFeature 插件"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/ShooterExplorer.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "ShooterExplorer",
+        "asset": null,
+        "object": null,
+        "role": "本地插件，且位于 Plugins/GameFeatures 下，是 GameFeature 插件"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterMaps/ShooterMaps.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "ShooterMaps",
+        "asset": null,
+        "object": null,
+        "role": "本地插件，且位于 Plugins/GameFeatures 下，是 GameFeature 插件"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterTests/ShooterTests.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "ShooterTests",
+        "asset": null,
+        "object": null,
+        "role": "本地插件，且位于 Plugins/GameFeatures 下，是 GameFeature 插件"
+      },
+      {
+        "path": "Plugins/GameFeatures/TopDownArena/TopDownArena.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "TopDownArena",
+        "asset": null,
+        "object": null,
+        "role": "本地插件，且位于 Plugins/GameFeatures 下，是 GameFeature 插件"
+      },
+      {
+        "path": "Plugins/GameplayMessageRouter/GameplayMessageRouter.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "GameplayMessageRouter",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/GameSettings/GameSettings.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "GameSettings",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/GameSubtitles/GameSubtitles.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "GameSubtitles",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/GreenRoom/GreenRoom.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "GreenRoom",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/LyraExampleContent/LyraExampleContent.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraExampleContent",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/LyraExtTool/LyraExtTool.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "LyraExtTool",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/ModularGameplayActors/ModularGameplayActors.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "ModularGameplayActors",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/PocketWorlds/PocketWorlds.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "PocketWorlds",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/RedRoom/RedRoom.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "RedRoom",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      },
+      {
+        "path": "Plugins/UIExtension/UIExtension.uplugin",
+        "line": null,
+        "end_line": null,
+        "symbol": "UIExtension",
+        "asset": null,
+        "object": null,
+        "role": "本地插件（非 GameFeature）"
+      }
+    ],
+    "uncertainty": "共找到 20 个本地插件，其中 5 个位于 Plugins/GameFeatures 下：ShooterCore、ShooterExplorer、ShooterMaps、ShooterTests、TopDownArena。工具只返回了 .uplugin 文件路径，没有行号，所以 line 和 end_line 都填 null。我没有检查每个 .uplugin 的内容（例如是否有 ExplicitlyLoaded 或 GameFeature 相关设置），GameFeature 的判断只依据目录位置。",
+    "not_found": false
+  },
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "isolation_audit": "mcp_call.py only, plus one echo done that read nothing. Truncated list piped to python3.",
+  "scored": false,
+  "scoring_note": "5.8 has 20 local plugins including CommonStartupLoadingScreen, GreenRoom and RedRoom. Listing those 3 is not a false positive and they are not required. Hit still means at least 15 of the original 17 and correctly distinguishing the 5 GameFeature plugins."
+}

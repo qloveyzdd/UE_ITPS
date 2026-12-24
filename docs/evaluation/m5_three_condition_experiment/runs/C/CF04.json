@@ -1,0 +1,66 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "CF04",
+  "answerer_run": "sand-subagent-5cc85c9d-54e8-448b-1265-fc8acb351260",
+  "snapshot": "lyra58_full",
+  "command_count": 5,
+  "mcp_calls": {
+    "list": 2,
+    "call": 3
+  },
+  "answer": {
+    "question_id": "CF04",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 14,
+        "end_line": 14,
+        "symbol": "/Script/GameplayAbilities.AbilitySystemGlobals",
+        "asset": null,
+        "object": null,
+        "role": "配置节：两项替换都在这一节"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 15,
+        "end_line": 15,
+        "symbol": "AbilitySystemGlobalsClassName",
+        "asset": null,
+        "object": null,
+        "role": "配置：AbilitySystemGlobals 被替换为 /Script/LyraGame.LyraAbilitySystemGlobals"
+      },
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 18,
+        "end_line": 18,
+        "symbol": "GlobalGameplayCueManagerClass",
+        "asset": null,
+        "object": null,
+        "role": "配置：GameplayCueManager 被替换为 /Script/LyraGame.LyraGameplayCueManager"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraAbilitySystemGlobals.h",
+        "line": 12,
+        "end_line": 20,
+        "symbol": "ULyraAbilitySystemGlobals",
+        "asset": null,
+        "object": null,
+        "role": "类定义：class ULyraAbilitySystemGlobals : public UAbilitySystemGlobals（第 12 行 UCLASS，第 13 行类声明，第 20 行结束）"
+      },
+      {
+        "path": "Source/LyraGame/AbilitySystem/LyraGameplayCueManager.h",
+        "line": 20,
+        "end_line": 79,
+        "symbol": "ULyraGameplayCueManager",
+        "asset": null,
+        "object": null,
+        "role": "类定义：class ULyraGameplayCueManager : public UGameplayCueManager（第 20 行 UCLASS，第 21 行类声明，第 79 行结束）"
+      }
+    ],
+    "uncertainty": null,
+    "not_found": false
+  },
+  "isolation_audit": "9 Shell commands: 5 a_shell_full invocations, 2 list, 3 calls. C_CF04.jsonl has 3 calls, matching. Only the allowed sandbox and MCP wrapper were used. No saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required DefaultGame.ini 15 AbilitySystemGlobalsClassName and 18 GlobalGameplayCueManagerClass match. Required LyraAbilitySystemGlobals.h 13 is inside cited 12-20, and the role names line 13. Required LyraGameplayCueManager.h 21 is inside cited 20-79, and the role names line 21.",
+  "scored": false
+}

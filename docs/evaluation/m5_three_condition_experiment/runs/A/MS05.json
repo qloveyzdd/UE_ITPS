@@ -1,0 +1,79 @@
+{
+  "condition": "A_grep_read",
+  "question_id": "MS05",
+  "answerer_run": "sand-subagent-43018b99-2226-06ef-1af3-d7af99df802b",
+  "snapshot": "lyra58_full via sandbox/a_shell_full",
+  "answer": {
+    "question_id": "MS05",
+    "locations": [
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 18,
+        "end_line": 18,
+        "symbol": "TAG_Lyra_Inventory_Message_StackChanged",
+        "asset": null,
+        "object": null,
+        "role": "定义：UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_Lyra_Inventory_Message_StackChanged, \"Lyra.Inventory.Message.StackChanged\")"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 77,
+        "end_line": 77,
+        "symbol": "FLyraInventoryList::BroadcastChangeMessage",
+        "asset": null,
+        "object": null,
+        "role": "发出：MessageSystem.BroadcastMessage(TAG_Lyra_Inventory_Message_StackChanged, Message)，位于 BroadcastChangeMessage（第 68–78 行）内"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 42,
+        "end_line": 42,
+        "symbol": "FLyraInventoryList::PreReplicatedRemove",
+        "asset": null,
+        "object": null,
+        "role": "触发发出：复制端移除条目时调用 BroadcastChangeMessage（NewCount=0）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 52,
+        "end_line": 52,
+        "symbol": "FLyraInventoryList::PostReplicatedAdd",
+        "asset": null,
+        "object": null,
+        "role": "触发发出：复制端新增条目时调用 BroadcastChangeMessage（OldCount=0）"
+      },
+      {
+        "path": "Source/LyraGame/Inventory/LyraInventoryManagerComponent.cpp",
+        "line": 63,
+        "end_line": 63,
+        "symbol": "FLyraInventoryList::PostReplicatedChange",
+        "asset": null,
+        "object": null,
+        "role": "触发发出：复制端条目变化时调用 BroadcastChangeMessage"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/UserInterface/W_InventoryGrid.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "W_InventoryGrid",
+        "asset": "/ShooterExplorer/UserInterface/W_InventoryGrid",
+        "object": "EventGraph / K2Node_AsyncAction_ListenForGameplayMessages",
+        "role": "监听（非发出）：蓝图中 ListenForGameplayMessages 的 Channel 为 Lyra.Inventory.Message.StackChanged"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterExplorer/Content/UserInterface/W_ItemAcquiredList.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "W_ItemAcquiredList",
+        "asset": "/ShooterExplorer/UserInterface/W_ItemAcquiredList",
+        "object": "EventGraph / K2Node_AsyncAction_ListenForGameplayMessages",
+        "role": "监听（非发出）：蓝图中 ListenForGameplayMessages 的 Channel 为 Lyra.Inventory.Message.StackChanged"
+      }
+    ],
+    "uncertainty": "两个控件资产里的具体节点实例编号无法从 strings 输出确认，图表按资产中出现的 EventGraph 名称给出。资产包路径按 ShooterExplorer 插件挂载点 /ShooterExplorer/ 推断。",
+    "not_found": false
+  },
+  "command_count": 7,
+  "audit": "transcript commands went through sandbox/a_shell_full only",
+  "scored": false
+}

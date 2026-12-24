@@ -1,0 +1,55 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "CF05",
+  "answerer_run": "sand-subagent-ff360085-ef01-3382-0d9f-fb903721dbef",
+  "mcp_calls": {
+    "list": 2,
+    "call": 6
+  },
+  "answer": {
+    "question_id": "CF05",
+    "locations": [
+      {
+        "path": "Config/DefaultGame.ini",
+        "line": 56,
+        "end_line": 56,
+        "symbol": "DefaultPawnData",
+        "asset": "/Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn",
+        "object": "[/Script/LyraGame.LyraAssetManager] DefaultPawnData",
+        "role": "兜底 DefaultPawnData 的配置处，指向 /Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.DefaultPawnData_EmptyPawn"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.h",
+        "line": 97,
+        "end_line": 97,
+        "symbol": "ULyraAssetManager::DefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "DefaultPawnData 字段（类型 ULyraPawnData）的 C++ 声明，配置值对应这个字段"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 73,
+        "end_line": 73,
+        "symbol": "ALyraGameMode::GetPawnDataForController",
+        "asset": null,
+        "object": null,
+        "role": "调用 ULyraAssetManager::GetDefaultPawnData 作为兜底的位置"
+      },
+      {
+        "path": "Source/LyraGame/System/LyraAssetManager.cpp",
+        "line": 141,
+        "end_line": 141,
+        "symbol": "ULyraAssetManager::GetDefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "GetDefaultPawnData 内部调用 GetAsset 的位置"
+      }
+    ],
+    "uncertainty": "ue_editor_assets（kind=data_asset）报告 editor-unavailable：Cannot resolve one Engine installation for the .uproject。所以资产 /Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn 本身没有在 Editor 中核实，但配置值和它指向的目标已由 ue_config_refs 确认。",
+    "not_found": false
+  },
+  "isolation_audit": "mcp_call.py only, 8 Shell commands: 2 list + 6 calls. D_CF05.jsonl has 6 calls (ue_references 3, ue_config_refs 2, ue_editor_assets 1), matching. ue_symbol was not listed or called. No project file reads and no saved output files opened. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required Config/DefaultGame.ini 56 DefaultPawnData matches 5.8 and names /Game/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn. The optional asset file path Content/Characters/Heroes/EmptyPawnData/DefaultPawnData_EmptyPawn.uasset was not cited as a path; the package path was given on the config location. Supporting lines LyraAssetManager.h 97, LyraGameMode.cpp 73, and LyraAssetManager.cpp 141 match 5.8.",
+  "scored": false
+}

@@ -1,0 +1,391 @@
+{
+ "schema": "ue-itps.expected-asset-content-recheck.v1",
+ "created": "2026-12-24",
+ "status": "评分前核对；未答题，未产生任何答题结果",
+ "question_set": "docs/evaluation/location_questions.json（未修改）",
+ "previous_recheck": "expected_location_recheck_5_8.json（快照核对，15 个资产内容期望未核对）",
+ "target_project": "E:\\UEProject5.8\\LyraStarterGame（UE 5.8.4 Editor，运行中）",
+ "tool_version": "E:\\UE_ITPS 1e55255（git archive 导出到 C:\\Users\\Qlovey\\ue_itps_eval_tmp\\uea11_repo 后运行，E:\\UE_ITPS 未改动）",
+ "method": [
+  "通过 MCP ue_editor_assets 只读查询：blueprint_structure、blueprint、data_asset（默认紧凑输出和 format=cli）、level_actors。",
+  "EA02 的 Actions[].Layout 和 L05 的 AbilityTriggers 在 ue_editor_assets 中读不到具体值（前者的 instanced 子对象不递归展开，后者的 AbilityTriggerData 结构体字段不暴露），因此另外用 UE_ITPS 自带的 remote_execution（edittools/ue_editor_tools/vendor/remote_execution.py）在 Editor 内执行一段只读 Python：load_asset、读取 CDO 属性和子对象、调用 export_text。该脚本不保存、不编译、不修改资产，不打开或切换关卡。",
+  "只读核对：Editor 内脏包列表在探测前后都为空；当前打开的关卡为 /Game/System/DefaultEditorMap/L_DefaultEditorOverview。"
+ ],
+ "editor": {
+  "node_id": "8E3351F14F997C469A4F04B81B0EDAEB",
+  "engine_version": "5.8.4-0+UE5",
+  "project": "E:/UEProject5.8/LyraStarterGame",
+  "loaded_world": "/Game/System/DefaultEditorMap/L_DefaultEditorOverview.L_DefaultEditorOverview",
+  "dirty_packages_before": [],
+  "dirty_packages_after": []
+ },
+ "summary": {
+  "questions": 10,
+  "asset_content_expectations": 15,
+  "consistent": 13,
+  "inconsistent": 0,
+  "not_verified": 2,
+  "questions_all_consistent": [
+   "EA01",
+   "EA02",
+   "EA03",
+   "EA04",
+   "EA06",
+   "EA07",
+   "L02",
+   "L04",
+   "L05"
+  ],
+  "questions_not_verified": [
+   "EA05"
+  ]
+ },
+ "questions": [
+  {
+   "id": "EA01",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/Game/B_LyraGameMode",
+     "object": "ParentClass",
+     "expected": "LyraGameMode",
+     "required": true,
+     "read_via": "ue_editor_assets kind=blueprint_structure",
+     "actual": "parent = /Script/LyraGame.LyraGameMode",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "EA02",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+     "object": "DefaultPawnData",
+     "expected": "SimplePawnData",
+     "required": true,
+     "read_via": "ue_editor_assets kind=data_asset property=DefaultPawnData；Editor 内只读探测复核",
+     "actual": "/Game/Characters/Heroes/SimplePawnData/SimplePawnData.SimplePawnData",
+     "status": "consistent"
+    },
+    {
+     "index": 1,
+     "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+     "object": "Actions[].Layout (GameFeatureAction_AddWidgets)",
+     "expected": "W_DefaultHUDLayout",
+     "required": false,
+     "read_via": "ue_editor_assets 只返回 Actions[0] = GameFeatureAction_AddWidgets_0（类 /Script/LyraGame.GameFeatureAction_AddWidgets），不展开子对象；Layout 由 Editor 内只读探测读取",
+     "actual": "Actions 只有 1 项 GameFeatureAction_AddWidgets_0；其 Layout 只有 1 项，export_text = (LayoutClass=\"/Game/UI/Hud/W_DefaultHUDLayout.W_DefaultHUDLayout_C\",LayerID=(TagName=\"UI.Layer.Game\"))；Widgets 为空",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "EA03",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+     "object": "TagRelationshipMapping",
+     "expected": "TagRelationships_ShooterHero",
+     "required": true,
+     "read_via": "ue_editor_assets kind=data_asset",
+     "actual": "/ShooterCore/Game/TagRelationships_ShooterHero.TagRelationships_ShooterHero",
+     "status": "consistent"
+    },
+    {
+     "index": 1,
+     "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+     "object": "AbilitySets",
+     "expected": "AbilitySet_ShooterHero",
+     "required": true,
+     "read_via": "ue_editor_assets kind=data_asset",
+     "actual": "[/ShooterCore/Game/AbilitySet_ShooterHero.AbilitySet_ShooterHero]",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "EA04",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/ShooterCore/Game/AbilitySet_ShooterHero",
+     "object": "GrantedGameplayAbilities[].InputTag",
+     "expected": [
+      "InputTag.Jump",
+      "InputTag.Weapon.ADS",
+      "InputTag.Weapon.Grenade",
+      "InputTag.Ability.Dash",
+      "InputTag.Ability.Melee",
+      "InputTag.Ability.Emote",
+      "InputTag.Ability.Quickslot.Drop",
+      "InputTag.Ability.Quickslot"
+     ],
+     "required": true,
+     "read_via": "ue_editor_assets kind=data_asset property=GrantedGameplayAbilities",
+     "actual": [
+      "GA_Hero_Jump -> InputTag.Jump",
+      "GA_Hero_Death -> None",
+      "GA_Hero_Dash -> InputTag.Ability.Dash",
+      "GA_Emote -> InputTag.Ability.Emote",
+      "GA_QuickbarSlots -> InputTag.Ability.Quickslot",
+      "GA_ADS -> InputTag.Weapon.ADS",
+      "GA_Grenade -> InputTag.Weapon.Grenade",
+      "GA_DropWeapon -> InputTag.Ability.Quickslot.Drop",
+      "GA_Melee -> InputTag.Ability.Melee",
+      "GA_SpawnEffect -> None",
+      "LyraGameplayAbility_Reset -> None"
+     ],
+     "note": "非 None 的 InputTag 共 8 个，与期望的 8 个完全相同；另有 3 项 InputTag 为 None，期望中未列出 None，不影响一致性。",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "EA05",
+   "question_result": "not_verified",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+     "object": "B_InteractableRock3, B_InteractableRock6（B_InteractableRock）",
+     "required": true,
+     "read_via": "ue_editor_assets kind=level_actors asset=/ShooterExplorer/Maps/L_InteractionTestMap",
+     "actual": null,
+     "status": "not_verified",
+     "reason": "level_actors 返回 unavailable（level-actors-world-mismatch）：当前打开的关卡是 /Game/System/DefaultEditorMap/L_DefaultEditorOverview，不是 L_InteractionTestMap。按要求没有打开或切换关卡，也没有用 asset_graph 依赖代替 Actor 列表。"
+    },
+    {
+     "index": 1,
+     "asset": "/ShooterExplorer/Maps/L_InteractionTestMap",
+     "object": "B_InteractableChair 类的 Actor（实例名未从字符串确认）",
+     "required": false,
+     "read_via": "ue_editor_assets kind=level_actors asset=/ShooterExplorer/Maps/L_InteractionTestMap",
+     "actual": null,
+     "status": "not_verified",
+     "reason": "同上：当前打开的关卡不是 L_InteractionTestMap。"
+    }
+   ],
+   "supplementary_check": {
+    "method": "Read the map file L_InteractionTestMap.umap (72228 bytes) as bytes on the user's computer and list printable strings. No level was opened or switched.",
+    "strings_found": [
+     "/ShooterExplorer/Items/B_InteractableChair",
+     "/ShooterExplorer/Items/B_InteractableRock",
+     "B_InteractableChair_C",
+     "B_InteractableRock_C",
+     "B_InteractableRock3",
+     "B_InteractableRock6"
+    ],
+    "status": "consistent_by_file_strings",
+    "note": "B_InteractableRock3 and B_InteractableRock6 are present, and the B_InteractableChair class is referenced. The chair instance name is not separately confirmed. This shows the names are stored in the map, not the live actor list."
+   }
+  },
+  {
+   "id": "EA06",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/ShooterExplorer/Items/B_InteractableRock",
+     "object": "InteractionOption.InteractionAbilityToGrant",
+     "expected": "GA_Interaction_Collect",
+     "required": true,
+     "read_via": "ue_editor_assets kind=data_asset property=Option（InteractionOption 的别名）",
+     "actual": "Option（InteractionOption）：interaction_ability_to_grant = /ShooterExplorer/Interact/GA_Interaction_Collect.GA_Interaction_Collect_C，text = \"Collect\"；blueprint_structure 父类 /Script/ShooterCoreRuntime.LyraWorldCollectable",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "EA07",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 0,
+     "asset": "/ShooterCore/Game/TagRelationships_ShooterHero",
+     "object": "AbilityTagRelationships",
+     "expected": "Ability.Type.Action(.ADS/.Dash/.Drop/.Emote/.Grenade/.Melee/.Reload/.WeaponFire), Movement.Mode.Falling, Status.Death.Dead, Status.Death.Dying",
+     "required": true,
+     "read_via": "ue_editor_assets kind=data_asset property=AbilityTagRelationships",
+     "actual": {
+      "entries": [
+       {
+        "ability_tag": "Ability.Type.Action",
+        "activation_blocked_tags": [
+         "Status.Death.Dead",
+         "Status.Death.Dying"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.WeaponFire",
+        "ability_tags_to_block": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload"
+        ],
+        "ability_tags_to_cancel": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.ADS"
+       },
+       {
+        "ability_tag": "Ability.Type.Action.Melee",
+        "ability_tags_to_block": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload",
+         "Ability.Type.Action.WeaponFire"
+        ],
+        "ability_tags_to_cancel": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.Dash",
+        "ability_tags_to_block": [
+         "Ability.Type.Action"
+        ],
+        "ability_tags_to_cancel": [
+         "Ability.Type.Action"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.Drop",
+        "ability_tags_to_block": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload",
+         "Ability.Type.Action.WeaponFire"
+        ],
+        "ability_tags_to_cancel": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.Grenade",
+        "ability_tags_to_block": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload",
+         "Ability.Type.Action.WeaponFire"
+        ],
+        "ability_tags_to_cancel": [
+         "Ability.Type.Action.Emote",
+         "Ability.Type.Action.Reload"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.Reload",
+        "ability_tags_to_block": [
+         "Ability.Type.Action.Emote"
+        ]
+       },
+       {
+        "ability_tag": "Ability.Type.Action.Emote",
+        "activation_blocked_tags": [
+         "Movement.Mode.Falling"
+        ]
+       }
+      ],
+      "tags_seen": [
+       "Ability.Type.Action",
+       "Ability.Type.Action.ADS",
+       "Ability.Type.Action.Dash",
+       "Ability.Type.Action.Drop",
+       "Ability.Type.Action.Emote",
+       "Ability.Type.Action.Grenade",
+       "Ability.Type.Action.Melee",
+       "Ability.Type.Action.Reload",
+       "Ability.Type.Action.WeaponFire",
+       "Movement.Mode.Falling",
+       "Status.Death.Dead",
+       "Status.Death.Dying"
+      ]
+     },
+     "note": "期望列出的 12 个 Tag 全部出现，没有出现期望之外的 Tag。",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 2,
+     "asset": "/ShooterCore/Experiences/Phases/Phase_Playing",
+     "object": "GamePhaseTag",
+     "expected": "ShooterGame.GamePhase.Playing",
+     "required": false,
+     "read_via": "ue_editor_assets kind=data_asset property=GamePhaseTag",
+     "actual": "ShooterGame.GamePhase.Playing",
+     "status": "consistent"
+    },
+    {
+     "index": 3,
+     "asset": "/ShooterCore/Experiences/Phases/Phase_Warmup",
+     "object": "GamePhaseTag",
+     "expected": "ShooterGame.GamePhase.Warmup",
+     "required": false,
+     "read_via": "ue_editor_assets kind=data_asset property=GamePhaseTag",
+     "actual": "ShooterGame.GamePhase.Warmup",
+     "status": "consistent"
+    },
+    {
+     "index": 4,
+     "asset": "/ShooterCore/Experiences/Phases/Phase_PostGame",
+     "object": "GamePhaseTag",
+     "expected": "ShooterGame.GamePhase.PostGame",
+     "required": false,
+     "read_via": "ue_editor_assets kind=data_asset property=GamePhaseTag",
+     "actual": "ShooterGame.GamePhase.PostGame",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 3,
+     "asset": "/ShooterCore/Game/HeroData_ShooterGame",
+     "object": "TagRelationshipMapping",
+     "expected": "TagRelationships_ShooterHero",
+     "required": false,
+     "read_via": "ue_editor_assets kind=data_asset（与 EA03 同一次读取）",
+     "actual": "/ShooterCore/Game/TagRelationships_ShooterHero.TagRelationships_ShooterHero",
+     "status": "consistent"
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "question_result": "consistent",
+   "expectations": [
+    {
+     "index": 3,
+     "asset": "/ShooterExplorer/Interact/GA_Interaction_Collect",
+     "object": "AbilityTriggers",
+     "expected": "Ability.Interaction.Activate",
+     "required": false,
+     "read_via": "ue_editor_assets kind=data_asset 只返回 AbilityTriggers 有 1 项 AbilityTriggerData，字段不可读（unavailable）；具体值由 Editor 内只读探测读取",
+     "actual": "AbilityTriggers 有 1 项；export_text = (TriggerTag=(TagName=\"Ability.Interaction.Activate\"),TriggerSource=GameplayEvent)；trigger_tag.tag_name = Ability.Interaction.Activate",
+     "status": "consistent"
+    }
+   ]
+  }
+ ],
+ "not_done": [
+  "没有答题，没有生成答题结果。",
+  "没有修改问题集、Lyra 工程或 E:\\UE_ITPS；没有提交，没有推送。",
+  "没有启动、关闭 Editor，没有打开或切换关卡。"
+ ]
+}

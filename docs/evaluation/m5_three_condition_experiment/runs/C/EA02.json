@@ -1,0 +1,75 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "EA02",
+  "answerer_run": "sand-subagent-ae177301-cc30-d7d5-c9c3-5dab4cf663e5",
+  "snapshot": "lyra58_full",
+  "command_count": 45,
+  "mcp_calls": {
+    "list": 2,
+    "call": 1
+  },
+  "answer": {
+    "question_id": "EA02",
+    "locations": [
+      {
+        "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "DefaultPawnData",
+        "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+        "object": "Default__B_LyraDefaultExperience_C.DefaultPawnData",
+        "role": "默认 Experience 的 DefaultPawnData 属性，值为 SimplePawnData（/Game/Characters/Heroes/SimplePawnData/SimplePawnData，导入表 -9）"
+      },
+      {
+        "path": "Content/System/Experiences/B_LyraDefaultExperience.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "LayoutClass",
+        "asset": "/Game/System/Experiences/B_LyraDefaultExperience",
+        "object": "Actions[GameFeatureAction_AddWidgets].Layout[0].LayoutClass (LayerID=UI.Layer.Game)",
+        "role": "HUD 布局请求的 LayoutClass，软类路径为 /Game/UI/Hud/W_DefaultHUDLayout.W_DefaultHUDLayout_C（名称表索引 0）"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraExperienceDefinition.h",
+        "line": 43,
+        "end_line": 43,
+        "symbol": "ULyraExperienceDefinition::DefaultPawnData",
+        "asset": null,
+        "object": null,
+        "role": "DefaultPawnData 字段的 C++ 声明"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddWidget.h",
+        "line": 21,
+        "end_line": 21,
+        "symbol": "FLyraHUDLayoutRequest::LayoutClass",
+        "asset": null,
+        "object": null,
+        "role": "HUD 布局类字段的 C++ 声明"
+      },
+      {
+        "path": "Source/LyraGame/GameFeatures/GameFeatureAction_AddWidget.h",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "UGameFeatureAction_AddWidgets::Layout",
+        "asset": null,
+        "object": null,
+        "role": "存放 HUD 布局请求数组的字段声明"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.cpp",
+        "line": 160,
+        "end_line": 160,
+        "symbol": "ALyraGameMode",
+        "asset": null,
+        "object": null,
+        "role": "最终回退时把 B_LyraDefaultExperience 选为默认 Experience"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 报告 Editor 不可用（editor-unavailable：无法为工程解析 Engine 安装）。属性值是通过解析 .uasset 二进制得到的：名称表、导入表，以及序列化的属性标签。DefaultPawnData 的值是对象索引 -9，即 SimplePawnData；LayoutClass 的软路径是名称索引 0。该资产是二进制文件，所以没有行号。",
+    "not_found": false
+  },
+  "isolation_audit": "45 Shell commands: 42 commands invoked a_shell_full, three of them twice, so 45 a_shell_full invocations, plus 3 mcp_call.py commands (2 list, 1 call). C_EA02.jsonl has 1 call, matching. The answerer listed 42 a_shell commands and noted one inner command did not run because of a path error. Asset parsing used read-only python3 open(...,'rb') inside the sandbox. No writes and no saved output files opened.",
+  "line_check_5_8": "Required asset Content/System/Experiences/B_LyraDefaultExperience.uasset is given, with DefaultPawnData = SimplePawnData. Optional HUD layout W_DefaultHUDLayout is given. Asset strings contain SimplePawnData and /Game/UI/Hud/W_DefaultHUDLayout.W_DefaultHUDLayout_C, and the asset-content recheck is consistent for both.",
+  "scored": false
+}

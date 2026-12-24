@@ -1,0 +1,39 @@
+{
+  "condition": "C_grep_and_mcp",
+  "question_id": "EA01",
+  "answerer_run": "sand-subagent-fbb6740f-abe7-3ef8-a453-d636c2519d9a",
+  "snapshot": "lyra58_full",
+  "command_count": 5,
+  "mcp_calls": {
+    "list": 2,
+    "call": 4
+  },
+  "answer": {
+    "question_id": "EA01",
+    "locations": [
+      {
+        "path": "Content/B_LyraGameMode.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode",
+        "asset": "/Game/B_LyraGameMode",
+        "object": "ParentClass / NativeParentClass = Class'/Script/LyraGame.LyraGameMode'",
+        "role": "蓝图资产本身。资产里的 ParentClass 和 NativeParentClass 都是 Class'/Script/LyraGame.LyraGameMode'，也就是 C++ 类 ALyraGameMode。这是二进制文件，所以没有行号，内容是用 strings 看到的。"
+      },
+      {
+        "path": "Source/LyraGame/GameModes/LyraGameMode.h",
+        "line": 37,
+        "end_line": 37,
+        "symbol": "ALyraGameMode",
+        "asset": null,
+        "object": null,
+        "role": "父类 ALyraGameMode 的 C++ 定义（class ALyraGameMode : public AModularGameModeBase）。"
+      }
+    ],
+    "uncertainty": "MCP 的 ue_editor_assets 报告 Editor 不可用：\"editor-unavailable: cannot resolve project/engine for Editor discovery\"。所以父类是从 .uasset 里的字符串确认的。",
+    "not_found": false
+  },
+  "isolation_audit": "11 Shell commands: 5 a_shell_full invocations, 2 list, 4 calls. C_EA01.jsonl has 4 calls, matching. Asset strings were read with strings inside a_shell_full. No direct file reads outside the allowed paths and no saved output files opened. The answerer posted a completion note in the task thread despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Required asset Content/B_LyraGameMode.uasset is cited, and its strings contain ParentClass Class'/Script/LyraGame.LyraGameMode'. Optional parent definition LyraGameMode.h 37 matches 5.8. Editor was unavailable, but condition C also had the asset file, and the answer was produced rather than left empty.",
+  "scored": false
+}

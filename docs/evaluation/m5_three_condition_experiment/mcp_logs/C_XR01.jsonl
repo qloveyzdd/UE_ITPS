@@ -1,0 +1,4 @@
+{"time": "2026-12-24T14:26:11", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "ULyraEquipmentManagerComponent::EquipItem"}, "is_error": false, "returned_bytes": 1727, "seconds": 1.14}
+{"time": "2026-12-24T14:26:21", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "blueprint_references", "target": "EquipItem"}, "is_error": true, "returned_bytes": 351, "seconds": 0.69}
+{"time": "2026-12-24T14:26:59", "condition": "C", "tool": "ue_references", "arguments": {"symbol": "EquipItem", "direction": "callers", "detail": "full"}, "is_error": false, "returned_bytes": 14829, "seconds": 1.12}
+{"time": "2026-12-24T14:27:01", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraEquipmentManagerComponent::EquipItem"}, "is_error": false, "returned_bytes": 1550, "seconds": 1.21}

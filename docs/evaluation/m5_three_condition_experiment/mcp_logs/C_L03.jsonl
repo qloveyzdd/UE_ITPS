@@ -1,0 +1,2 @@
+{"time": "2026-12-24T13:38:22", "condition": "C", "tool": "ue_editor_assets", "arguments": {"kind": "data_asset", "asset": "/Game/Input/InputData_Hero", "include_values": true}, "is_error": true, "returned_bytes": 351, "seconds": 0.7}
+{"time": "2026-12-24T13:38:23", "condition": "C", "tool": "ue_symbol", "arguments": {"symbol": "ULyraAbilitySystemComponent::AbilityInputTagPressed", "detail": "full"}, "is_error": false, "returned_bytes": 2391, "seconds": 1.33}

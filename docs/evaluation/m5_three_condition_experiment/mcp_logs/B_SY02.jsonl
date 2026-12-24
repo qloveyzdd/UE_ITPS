@@ -1,0 +1,1 @@
+{"time": "2026-12-24T12:25:44", "condition": "B", "tool": "ue_symbol", "arguments": {"symbol": "ULyraPawnData", "kind": "type", "detail": "full", "max_bytes": 65536}, "is_error": false, "returned_bytes": 1399, "seconds": 1.12}

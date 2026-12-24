@@ -1,0 +1,49 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "EA06",
+  "answerer_run": "sand-subagent-eef13b57-eec9-8df8-0cb8-d2847fb04a4e",
+  "mcp_calls": {
+    "list": 2,
+    "call": 39
+  },
+  "status": "editor_unavailable",
+  "score": null,
+  "status_note": "ue_editor_assets blueprint, asset_graph, blueprint_structure, and blueprint_references, and ue_message_flow with include_editor, failed with editor-unavailable. Per plan 3.4 this MCP-condition Editor question is editor_unavailable, score left empty, not a miss, and not in the Editor-set denominator. The answer listed C++ interaction-option candidates and set not_found true, saying it could not determine which ability B_InteractableRock grants.",
+  "answer": {
+    "question_id": "EA06",
+    "locations": [
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Public/LyraWorldCollectable.h",
+        "line": 32,
+        "end_line": null,
+        "symbol": "ALyraWorldCollectable::Option",
+        "asset": null,
+        "object": null,
+        "role": "候选：FInteractionOption 类型的交互选项字段，由 ALyraWorldCollectable 持有；未确认 B_InteractableRock 继承自该类"
+      },
+      {
+        "path": "Plugins/GameFeatures/ShooterCore/Source/ShooterCoreRuntime/Private/LyraWorldCollectable.cpp",
+        "line": 15,
+        "end_line": 17,
+        "symbol": "ALyraWorldCollectable::GatherInteractionOptions",
+        "asset": null,
+        "object": null,
+        "role": "候选：把 Option 通过 AddInteractionOption（第 17 行）加入交互选项；与 B_InteractableRock 的关系未确认"
+      },
+      {
+        "path": "Source/LyraGame/Interaction/InteractionOption.h",
+        "line": null,
+        "end_line": null,
+        "symbol": "FInteractionOption",
+        "asset": null,
+        "object": null,
+        "role": "交互选项结构体的定义；工具没有列出其中授予能力的字段"
+      }
+    ],
+    "uncertainty": "B_InteractableRock 的资产包路径、工程相对路径以及它在交互选项里授予的能力都无法确定。ue_editor_assets 的 blueprint、asset_graph、blueprint_structure、blueprint_references 四种查询，以及 ue_message_flow include_editor=true，都报 editor-unavailable：\"cannot resolve project/engine for Editor discovery: Cannot resolve one Engine installation for /workspace/ue_itps_experiment/lyra58/LyraStarterGame.uproject\"。ue_project_overview 显示 matching_sessions=0。离线工具里，知识图搜索 B_InteractableRock、Rock，配置查询 InteractableRock、Rock，结果都是 0；图中 88 个资产节点不包含该蓝图。上面列出的 C++ 位置只是交互选项机制的相关候选，没有证据证明该蓝图与它们有关。",
+    "not_found": true
+  },
+  "isolation_audit": "36 Shell commands, all through mcp_call.py: 2 list, 39 calls. Five commands each contain two calls. D_EA06.jsonl has 39 calls, matching. Truncated output was piped or limited with head; no saved output files were opened. No project files read. ue_symbol was not used. The answerer posted a completion note through SendToUser despite the instruction not to message the user; the note read nothing.",
+  "line_check_5_8": "Not scored at save time. Editor-set question; status editor_unavailable.",
+  "scored": false
+}

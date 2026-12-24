@@ -1,0 +1,37 @@
+{
+  "condition": "D_mcp_without_ue_symbol",
+  "question_id": "CF02",
+  "answerer_run": "sand-subagent-0d6fa5c8-a473-195e-abed-55b1ed431940",
+  "mcp_calls": {
+    "list": 2,
+    "call": 14
+  },
+  "answer": {
+    "question_id": "CF02",
+    "locations": [
+      {
+        "path": "Config/DefaultEngine.ini",
+        "line": 71,
+        "end_line": 71,
+        "symbol": "GlobalDefaultGameMode",
+        "asset": null,
+        "object": "[/Script/EngineSettings.GameMapsSettings] GlobalDefaultGameMode",
+        "role": "默认 GameMode 的配置项，值为 /Game/B_LyraGameMode.B_LyraGameMode_C"
+      },
+      {
+        "path": "Content/B_LyraGameMode.uasset",
+        "line": null,
+        "end_line": null,
+        "symbol": "B_LyraGameMode_C",
+        "asset": "/Game/B_LyraGameMode",
+        "object": null,
+        "role": "GlobalDefaultGameMode 指向的 GameMode 蓝图资产（磁盘路径为推断）"
+      }
+    ],
+    "uncertainty": "ue_editor_assets 两次都返回 editor-unavailable：EngineAssociation 无法解析，ue_project_overview 也显示没有运行中的 Editor 会话（matching_sessions: 0）。可用工具都只给出资产包路径 /Game/B_LyraGameMode，没有给出磁盘文件路径。Content/B_LyraGameMode.uasset 是按 /Game → Content/ 的挂载规则推断的，没有经过验证。知识图谱确认了 Config/DefaultEngine.ini:71 的 GlobalDefaultGameMode REFERENCES /Game/B_LyraGameMode。",
+    "not_found": false
+  },
+  "isolation_audit": "16 Shell commands, all through mcp_call.py: 2 list, 14 calls. D_CF02.jsonl has 14 calls, matching. No project files read and no saved output files opened. ue_symbol was not used. The answerer posted two progress notes through SendToUser despite the instruction not to message the user; the notes read nothing. Two ue_editor_assets calls returned editor-unavailable; CF02 is not an Editor-set question.",
+  "line_check_5_8": "Required DefaultEngine.ini 71 GlobalDefaultGameMode matches the moved 5.8 line. Required Content/B_LyraGameMode.uasset is cited, though the answerer marked the disk path as inferred.",
+  "scored": false
+}
