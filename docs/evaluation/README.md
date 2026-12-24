@@ -6,6 +6,8 @@
 | [location_questions.md](location_questions.md) | 同一问题集的阅读版本 |
 | [m5_tool_coverage_report.md](m5_tool_coverage_report.md) | M5 工具覆盖检查报告：MCP 输出覆盖、grep 检索覆盖、`ue_symbol` 观察和紧凑输出抽查；第 8 节补记 UE 5.8 Editor 上 EA01–EA07 的现场覆盖检查及 Editor 输出修复前后的复核 |
 | [m5_tool_coverage_results.json](m5_tool_coverage_results.json) | 覆盖检查的逐题数据 |
+| [m5_three_condition_experiment_plan.md](m5_three_condition_experiment_plan.md) | M5 三条件 AI 对照实验的方案与记录格式（只准备了方案，实验尚未执行） |
+| [m5_three_condition_record_template.json](m5_three_condition_record_template.json)、[m5_three_condition_record_template.csv](m5_three_condition_record_template.csv)、[m5_three_condition_tool_calls_template.csv](m5_three_condition_tool_calls_template.csv) | 对照实验的空记录模板和调用日志模板，结果字段未填写 |
 
 问题集只评定位：检查能否给出相关内容所在的原始文件和位置，不评价对问题本身的解释。覆盖检查衡量的是工具输出或关键词检索中是否含有期望位置，不是 AI 答题结果。
 
@@ -18,3 +20,5 @@
 ## Editor 资产题的现场覆盖检查
 
 离线 M5 覆盖检查时本机没有运行 Editor，EA01–EA07 标为未测，这一记录保留不变。之后在用户运行中的 UE 5.8 Lyra Editor 上做了现场覆盖检查，并在 Editor 输出修复（`510676a`、`b3cb677`、`db2402f`）前后复核，结果记在 [m5_tool_coverage_report.md](m5_tool_coverage_report.md) 第 8 节。这些是工具覆盖检查，不是 AI 答题结果；M5 的三条件 AI 对照实验没有进行。
+
+三条件 AI 对照实验的做法、各条件限制和记录格式见 [m5_three_condition_experiment_plan.md](m5_three_condition_experiment_plan.md)；该实验尚未执行。
