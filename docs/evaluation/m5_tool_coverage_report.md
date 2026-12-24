@@ -140,3 +140,77 @@ Editor 资产题（EA01–EA07）需要运行中的 Editor。本机没有运行 
 按原评分口径：修复前 **35.0 / 37**，修复后 **37.0 / 37**（命中 37、部分命中 0、未命中 0；仍不含 7 道 Editor 资产题）。
 
 逐题数据见 [m5_coverage_rescore_after_fixes.json](m5_coverage_rescore_after_fixes.json)，其中已改为复核结论，并保留每题在 `4e6a932` 中的自动分数以便对照。
+
+## 8. Editor 资产题 EA01–EA07 的现场覆盖检查（UE 5.8 Editor）
+
+本节补记离线检查之后，在用户运行中的 Lyra Editor 上对 EA01–EA07 做的现场覆盖检查，以及 Editor 输出修复前后的复核。**这些仍然是工具覆盖检查**：按事先选定的资产和属性调用 `ue_editor_assets`，再检查返回内容里是否出现期望位置，按问题集各题的 `scoring.rule` 打分。它不是 AI 答题结果。
+
+设计第 8 节 M5 要求的三条件对照实验（grep 加读文件、MCP、两者结合；比较找到正确文件和位置的比例、读取的文件数、token 用量和调用次数，以及 `ue_symbol` 带来的收益）**没有进行**，因为没有可以独立答题的设置。本节没有 AI 答题结果，也没有 token 用量记录。
+
+版本说明：现场检查使用的 Editor 为 engine `5.8.4-0+UE5`，项目 `E:/UEProject5.8/LyraStarterGame`。问题集的题目和期望位置仍对照 Lyra 5.7 镜像，没有按 5.8 重写。第 1 节中“EA01–EA07 标为未测”的说法仍然成立，它描述的是离线 M5 覆盖检查：那次检查本机没有运行 Editor，没有连接用户的 Editor。
+
+评分：命中 1、部分命中 0.5、未命中 0。“默认紧凑输出”指不带 `format` 的 MCP 紧凑输出；“含 `format: "cli"`”指在默认紧凑输出之外，也允许使用同一工具加 `format: "cli"` 的输出。
+
+### 8.1 各阶段得分汇总
+
+| 阶段 | 默认紧凑输出 | 含 `format: "cli"` |
+| --- | --- | --- |
+| 离线 M5 覆盖检查（`fd03f4f`，Lyra 5.7 镜像，无 Editor） | 未测 | 未测 |
+| 修复前现场检查（Editor 输出修复之前） | 4.5 / 7 | 6.5 / 7 |
+| `510676a` / `b3cb677` 之后、`db2402f` 之前（`b3cb677` 复核） | 6.0 / 7 | 7.0 / 7 |
+| `db2402f` 之后（EA07 修复后复核） | 7.0 / 7 | 7.0 / 7 |
+
+EA05 在修复后的两个阶段按依赖证据记为命中，见 8.4 的说明；如果只看 Actor 列表，EA05 在这两个阶段只能记为部分命中，两个阶段的得分都要各减 0.5。
+
+### 8.2 修复前现场检查
+
+默认紧凑输出中，EA02、EA03、EA04 的 `data_asset` 条目只给出资产路径和属性名，没有属性值，例如 EA02 为 `{"asset": "/Game/System/Experiences/B_LyraDefaultExperience", "property": "DefaultPawnData", "at": "/Game/System/Experiences/B_LyraDefaultExperience :: DefaultPawnData"}`，没有 `SimplePawnData`。EA05 请求 `level_actors` 时返回的是当时打开的 `/Game/System/DefaultEditorMap/L_DefaultEditorOverview` 中的 Actor，`asset_graph` 默认输出只有 `"dependency_count": 48`，没有依赖名。EA06 的 `blueprint_structure` 默认输出只有资产路径和父类。EA01 默认输出给出 `"parent": "/Script/LyraGame.LyraGameMode"`；EA07 默认输出给出资产路径 `/ShooterCore/Game/TagRelationships_ShooterHero` 和属性 `AbilityTagRelationships`。
+
+| 题号 | 默认紧凑输出 | 含 `format: "cli"` | 依据 |
+| --- | --- | --- | --- |
+| EA01 | 1.0 | 1.0 | 父类 LyraGameMode 和资产路径都给出 |
+| EA02 | 0.5 | 1.0 | 默认只给出资产路径和属性名；`format: "cli"` 的 `DefaultPawnData` 给出 `SimplePawnData` |
+| EA03 | 0.5 | 1.0 | 默认只给出 HeroData 资产路径和属性名；`format: "cli"` 给出 `TagRelationships_ShooterHero` 和 `AbilitySet_ShooterHero` |
+| EA04 | 0.5 | 0.5 | 默认只给出资产路径；`format: "cli"` 中结构体数组没有展开，元素是 `"<Struct 'LyraAbilitySet_GameplayAbility' (0x...) {}>"`，没有 InputTag |
+| EA05 | 0.5 | 1.0 | 默认只给出关卡路径，依赖名没有列出；`format: "cli"` 的 `asset_graph` 依赖中有 `B_InteractableChair` 和 `B_InteractableRock`（依赖证据，不是 Actor 列表） |
+| EA06 | 0.5 | 1.0 | 默认只给出资产路径；`format: "cli"` 的 `asset_graph` 依赖中有 `GA_Interaction_Collect` |
+| EA07 | 1.0 | 1.0 | 给出资产路径即满足命中的最低要求；`format: "cli"` 中数组元素同样是未展开的结构体字符串 |
+| 合计 | 4.5 / 7 | 6.5 / 7 | |
+
+### 8.3 `510676a` / `b3cb677` 之后、`db2402f` 之前
+
+`510676a` 让紧凑投影保留属性值和依赖，让 MCP 展开结构体数组，并在 `level_actors` 请求的关卡不是当前打开的关卡时标明 unavailable；`b3cb677` 修正了数据资产序列化把 Map 当成数组、以及关卡不匹配时 `problem_count` 未更新的问题。这一阶段的复核保存结果中，EA02、EA03、EA04、EA06 的默认紧凑输出已给出属性值，EA04 的 `format: "cli"` 已展开结构体数组并列出 InputTag。
+
+| 题号 | 默认紧凑输出 | 含 `format: "cli"` | 依据 |
+| --- | --- | --- | --- |
+| EA01 | 1.0 | 1.0 | `"parent": "/Script/LyraGame.LyraGameMode"` |
+| EA02 | 1.0 | 1.0 | `DefaultPawnData` 的 `"value": "/Game/Characters/Heroes/SimplePawnData/SimplePawnData.SimplePawnData"` |
+| EA03 | 1.0 | 1.0 | `AbilitySets` 给出 `AbilitySet_ShooterHero`，`TagRelationshipMapping` 给出 `TagRelationships_ShooterHero` |
+| EA04 | 1.0 | 1.0 | 列出 8 个期望 InputTag；此时仍有值相同的大小写重复字段（`AbilityLevel`、`InputTag`） |
+| EA05 | 1.0（依赖证据） | 1.0（依赖证据） | `asset_graph` 的 `"dependencies"` 含 `/ShooterExplorer/Items/B_InteractableChair` 和 `/ShooterExplorer/Items/B_InteractableRock`；`level_actors` 返回 `unavailable` |
+| EA06 | 1.0 | 1.0 | `Option` 的 `"interaction_ability_to_grant": "/ShooterExplorer/Interact/GA_Interaction_Collect.GA_Interaction_Collect_C"` |
+| EA07 | 0.0 | 1.0 | 默认输出为 `"page": {"returned": 0, "total": 1, "next_cursor": "eyJvIjowLCJzIjoiIn0="}`、`"truncated": true`，没有 `items`，资产路径没有出现，游标解码为 `{"o":0,"s":""}`，停在起点；`format: "cli"` 给出资产路径，但容器内的 Tag 是 `"<Struct 'GameplayTag' (0x...) {}>"` |
+| 合计 | 6.0 / 7 | 7.0 / 7 | |
+
+### 8.4 `db2402f` 之后
+
+`db2402f` 修复了 EA07：默认紧凑输出在单项超出字节预算时保留资产路径并标明省略；MCP 展开容器内的 GameplayTag；去掉值相同的大小写重复字段。下表依据这次复核保存的输出，Editor 为 `5.8.4-0+UE5`，项目为 `E:/UEProject5.8/LyraStarterGame`。18 次调用都成功返回。
+
+| 题号 | 默认紧凑输出 | 含 `format: "cli"` | 依据（引自保存的输出） |
+| --- | --- | --- | --- |
+| EA01 | 1.0 | 1.0 | `blueprint_structure`：`{"asset": "/Game/B_LyraGameMode", ..., "parent": "/Script/LyraGame.LyraGameMode"}`；`format: "cli"` 同样给出 `"parent_class": "/Script/LyraGame.LyraGameMode"` |
+| EA02 | 1.0 | 1.0 | `DefaultPawnData`：`"value": "/Game/Characters/Heroes/SimplePawnData/SimplePawnData.SimplePawnData"`，资产为 `/Game/System/Experiences/B_LyraDefaultExperience`。`W_DefaultHUDLayout` 不作要求，输出中的 `Actions` 只给出 `GameFeatureAction_AddWidgets_0` 子对象 |
+| EA03 | 1.0 | 1.0 | `AbilitySets`：`"value": {"items": ["/ShooterCore/Game/AbilitySet_ShooterHero.AbilitySet_ShooterHero"]}`；`TagRelationshipMapping`：`"value": "/ShooterCore/Game/TagRelationships_ShooterHero.TagRelationships_ShooterHero"` |
+| EA04 | 1.0 | 1.0 | `GrantedGameplayAbilities` 展开为 11 项，其中 `input_tag` 依次有 `InputTag.Jump`、`InputTag.Ability.Dash`、`InputTag.Ability.Emote`、`InputTag.Ability.Quickslot`、`InputTag.Weapon.ADS`、`InputTag.Weapon.Grenade`、`InputTag.Ability.Quickslot.Drop`、`InputTag.Ability.Melee`，与期望的 8 个 InputTag 一致；另外 3 项为 `"None"`。`format: "cli"` 中为 `"input_tag": {"kind": "gameplay_tag", "type": "GameplayTag", "tag": "InputTag.Jump"}` 等。两种输出都不再有大小写重复字段 |
+| EA05 | 1.0（依赖证据） | 1.0（依赖证据） | `level_actors`：`"unavailable": true`，原因是请求的 `/ShooterExplorer/Maps/L_InteractionTestMap` 不是当前打开的 `L_DefaultEditorOverview`；`format: "cli"` 的 `level_actors` 为 `"actor_count": 0`，`problem_count` 为 1。`asset_graph` 给出 `"asset": "/ShooterExplorer/Maps/L_InteractionTestMap"` 和 `"dependencies"`，其中有 `/ShooterExplorer/Items/B_InteractableChair`、`/ShooterExplorer/Items/B_InteractableRock` |
+| EA06 | 1.0 | 1.0 | `Option`：`"interaction_ability_to_grant": "/ShooterExplorer/Interact/GA_Interaction_Collect.GA_Interaction_Collect_C"`，资产为 `/ShooterExplorer/Items/B_InteractableRock` |
+| EA07 | 1.0 | 1.0 | 默认输出 `"page": {"returned": 1, "total": 1}`，条目为 `"asset": "/ShooterCore/Game/TagRelationships_ShooterHero"`、`"property": "AbilityTagRelationships"`，并列出 Tag，例如 `"activation_blocked_tags": ["Status.Death.Dead", "Status.Death.Dying"]` 和 `["Movement.Mode.Falling"]`。`format: "cli"` 给出同一资产路径，容器内 Tag 展开为名称，例如 `"tags": ["Status.Death.Dead", "Status.Death.Dying"]`，没有结构体字符串 |
+| 合计 | 7.0 / 7 | 7.0 / 7 | |
+
+EA05 的说明：`level_actors` 只读取 Editor 当前打开的关卡，工具不会打开或加载地图。这几次现场检查时 Editor 打开的是 `L_DefaultEditorOverview`，所以 Actor 列表没有取得。上面按此前的口径，把 `asset_graph` 的依赖证据记为命中；**这些是关卡的依赖关系，不是关卡中放置的 Actor 列表**，依赖只能说明关卡引用了这些资产。要核对 Actor 列表，需要在 Editor 中打开 `L_InteractionTestMap` 后重新调用，本次没有这样做。
+
+EA04 的说明：`db2402f` 之后空的 InputTag 显示为 `"None"`；在较早一次保存的 `db2402f` 复核结果中，这 3 项曾显示为 `"unavailable": true`（“gameplay tag name is not exposed by the Unreal Python wrapper for this value”）。两种情况下 8 个期望 InputTag 都列出，得分相同。
+
+### 8.5 37 道离线题的得分
+
+第 2 节的修复前 35.0 / 37 和第 7 节的修复后 37.0 / 37 没有改动。本次核对了逐题数据：`m5_tool_coverage_results.json` 中 37 道离线题的 `mcp_coverage_score` 之和为 35.0，`m5_coverage_rescore_after_fixes.json` 中的复核得分之和为 37.0，与报告一致。两个文件中 EA01–EA07 仍记为未测或空值，现场得分只记录在本节。
