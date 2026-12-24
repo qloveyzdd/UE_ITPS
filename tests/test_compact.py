@@ -22,6 +22,9 @@ from compact.locations import from_canonical_key, from_evidence, from_node
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# inspect/evidence samples are committed so these checks also run on CI,
+# where the external evaluation directory is absent.
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 EVAL_OUT = Path(os.environ.get("UE_ITPS_EVAL_OUT", "/workspace/ue_itps_eval/out"))
 EVAL_DESIGN = Path(os.environ.get("UE_ITPS_EVAL_DESIGN", "/workspace/ue_itps_eval/design_out"))
 LYRA_ROOT = Path(
@@ -391,7 +394,7 @@ class CompactInspectEvidenceTests(unittest.TestCase):
         }
 
     def test_evidence_keeps_relation_names_kind_and_line(self) -> None:
-        doc = _load(EVAL_DESIGN / "q_evid.json")
+        doc = _load(FIXTURES / "q_evid.json")
         out = project(doc, limit=None, max_bytes=None)
         self.assertEqual(out["op"], "evidence")
         nodes = out["nodes"]
@@ -416,7 +419,7 @@ class CompactInspectEvidenceTests(unittest.TestCase):
         self.assertEqual(primary_fact_certainties(doc), primary_projected_certainties(out))
 
     def test_inspect_keeps_entity_degree_and_reports_folded_relations(self) -> None:
-        doc = _load(EVAL_DESIGN / "q_inspect.json")
+        doc = _load(FIXTURES / "q_inspect.json")
         out = project(doc, limit=None, max_bytes=None)
         self.assertEqual(out["op"], "inspect")
         ent = out["entities"][0]

@@ -1,0 +1,96 @@
+{
+  "schema_version": "ue_query_knowledge_graph",
+  "source_schema": "ue_build_knowledge_graph",
+  "project": "unknown-project",
+  "operation": "inspect",
+  "level": null,
+  "request": {
+    "operation": "inspect",
+    "level": null,
+    "select": [
+      "node:d9a0b80bab066207ad3e17b8b8f5e4e7"
+    ],
+    "query": "",
+    "kind": [],
+    "relation": [],
+    "certainty": [],
+    "direction": "both",
+    "depth": 1,
+    "max_nodes": 120,
+    "max_relations": 120
+  },
+  "result": {
+    "entities": {
+      "node:d9a0b80bab066207ad3e17b8b8f5e4e7": {
+        "project": "unknown-project",
+        "entity": {
+          "node_id": "node:d9a0b80bab066207ad3e17b8b8f5e4e7",
+          "kind": "cxx_function",
+          "name": "EquipItem",
+          "label": "EquipItem",
+          "canonical_key": "unknown-project|cxx_function|ULyraEquipmentManagerComponent::EquipItem|Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp:4244",
+          "domains": [
+            "equipment"
+          ],
+          "confidence": "observed",
+          "importance": 7.7,
+          "properties": {
+            "qualified_name": "ULyraEquipmentManagerComponent::EquipItem"
+          }
+        },
+        "node_ids": [
+          "node:d9a0b80bab066207ad3e17b8b8f5e4e7"
+        ],
+        "relation_ids": [],
+        "evidence_ids": [],
+        "neighbors": [
+          {
+            "node_id": "node:d9a0b80bab066207ad3e17b8b8f5e4e7",
+            "kind": "cxx_function",
+            "name": "EquipItem",
+            "label": "EquipItem",
+            "canonical_key": "unknown-project|cxx_function|ULyraEquipmentManagerComponent::EquipItem|Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp:4244",
+            "domains": [
+              "equipment"
+            ],
+            "confidence": "observed",
+            "importance": 7.7,
+            "properties": {
+              "qualified_name": "ULyraEquipmentManagerComponent::EquipItem"
+            }
+          }
+        ],
+        "relations": [],
+        "degree": {
+          "incoming": 1,
+          "outgoing": 2,
+          "total": 3
+        }
+      }
+    }
+  },
+  "source_graph": {
+    "schema_version": "ue_build_knowledge_graph",
+    "project": "unknown-project",
+    "counts": {
+      "nodes": 7304,
+      "relations": 8771,
+      "evidence": 10974
+    }
+  },
+  "validation": {
+    "status": "ok",
+    "problem_count": 0,
+    "problems": []
+  },
+  "limits": {
+    "responsibility": "Expose fine-grained, read-only queries over a validated UE knowledge graph without querying raw fact documents.",
+    "boundaries": [
+      "search and domain return projections and identifiers; they do not include raw evidence payloads.",
+      "inspect and neighbors expose compact entities and relations for the next LLM query step.",
+      "trace and impact follow only declared graph relations and enforce depth and result limits.",
+      "evidence expands only evidence attached to selected entities or relations.",
+      "The query reads a built graph and does not scan, modify, or infer new facts from raw project files."
+    ]
+  }
+}

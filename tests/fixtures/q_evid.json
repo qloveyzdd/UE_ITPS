@@ -1,0 +1,128 @@
+{
+  "schema_version": "ue_query_knowledge_graph",
+  "source_schema": "ue_build_knowledge_graph",
+  "project": "unknown-project",
+  "operation": "evidence",
+  "level": null,
+  "request": {
+    "operation": "evidence",
+    "level": null,
+    "select": [
+      "relation:0f1693098c688bd785d2a424ceb5cfec"
+    ],
+    "query": "",
+    "kind": [],
+    "relation": [],
+    "certainty": [],
+    "direction": "both",
+    "depth": 1,
+    "max_nodes": 120,
+    "max_relations": 120
+  },
+  "result": {
+    "nodes": [
+      {
+        "node_id": "node:d9a0b80bab066207ad3e17b8b8f5e4e7",
+        "kind": "cxx_function",
+        "name": "EquipItem",
+        "label": "EquipItem",
+        "canonical_key": "unknown-project|cxx_function|ULyraEquipmentManagerComponent::EquipItem|Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp:4244",
+        "domains": [
+          "equipment"
+        ],
+        "confidence": "observed",
+        "importance": 7.7,
+        "properties": {
+          "qualified_name": "ULyraEquipmentManagerComponent::EquipItem"
+        }
+      },
+      {
+        "node_id": "node:c4ca9452a0668f15949093b33d746433",
+        "kind": "cxx_function",
+        "name": "OnEquipped",
+        "label": "OnEquipped",
+        "canonical_key": "unknown-project|cxx_function|ULyraEquipmentInstance::OnEquipped|Source/LyraGame/Equipment/LyraEquipmentInstance.cpp:2634",
+        "domains": [
+          "equipment"
+        ],
+        "confidence": "observed",
+        "importance": 7.7,
+        "properties": {
+          "qualified_name": "ULyraEquipmentInstance::OnEquipped"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "relation:0f1693098c688bd785d2a424ceb5cfec",
+        "source_id": "node:d9a0b80bab066207ad3e17b8b8f5e4e7",
+        "source_name": "EquipItem",
+        "kind": "CALLS_FUNCTION",
+        "target_id": "node:c4ca9452a0668f15949093b33d746433",
+        "target_name": "OnEquipped",
+        "certainty": "candidate",
+        "properties": {
+          "resolution": "candidate",
+          "resolution_reasons": [
+            "virtual_dispatch"
+          ],
+          "callee": "Result.OnEquipped",
+          "candidates": [
+            "ULyraEquipmentInstance::OnEquipped"
+          ],
+          "candidate_details": [
+            {
+              "function_id": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp:2634",
+              "name": "ULyraEquipmentInstance::OnEquipped",
+              "signature": "void ULyraEquipmentInstance::OnEquipped()",
+              "path": "Source/LyraGame/Equipment/LyraEquipmentInstance.cpp",
+              "line": 102
+            }
+          ]
+        },
+        "evidence_ids": [
+          "evidence:deaefa1c2ae8733f45048674062bb8f5"
+        ],
+        "evidence_producers": [
+          "/workspace/ue_itps_eval/out/ue_analyze_cxx_dependencies.json"
+        ],
+        "evidence_count": 1
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "evidence:deaefa1c2ae8733f45048674062bb8f5",
+        "relation_id": "relation:0f1693098c688bd785d2a424ceb5cfec",
+        "producer": "/workspace/ue_itps_eval/out/ue_analyze_cxx_dependencies.json",
+        "path": "Source/LyraGame/Equipment/LyraEquipmentManagerComponent.cpp",
+        "line": 156,
+        "column": 4
+      }
+    ],
+    "evidence_count": 1
+  },
+  "source_graph": {
+    "schema_version": "ue_build_knowledge_graph",
+    "project": "unknown-project",
+    "counts": {
+      "nodes": 7304,
+      "relations": 8771,
+      "evidence": 10974
+    }
+  },
+  "validation": {
+    "status": "ok",
+    "problem_count": 0,
+    "problems": []
+  },
+  "limits": {
+    "responsibility": "Expose fine-grained, read-only queries over a validated UE knowledge graph without querying raw fact documents.",
+    "boundaries": [
+      "search and domain return projections and identifiers; they do not include raw evidence payloads.",
+      "inspect and neighbors expose compact entities and relations for the next LLM query step.",
+      "trace and impact follow only declared graph relations and enforce depth and result limits.",
+      "evidence expands only evidence attached to selected entities or relations.",
+      "The query reads a built graph and does not scan, modify, or infer new facts from raw project files."
+    ]
+  }
+}
